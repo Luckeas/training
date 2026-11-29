@@ -744,11 +744,12 @@ const LIVE = !!(API_URL && TOKEN);
 /* Demo only: ?oc adds sample paddling days (OC and PERG) to the sample week, saved apart from the normal demo,
    so the public demo used in videos stays as it is. */
 const OC_DEMO = !LIVE && /[?&]oc\b/i.test(location.search);
-/* Workout notes (pilot, Nov 17): the Training App sends athlete.wnotes from Copies column T ("Workout notes").
-   On: each exercise shows the coach's note as text with the athlete's own note box under it (saved after "✎ "
-   in column P, like paddling rows), and the end of each gym day gets a "Workout notes" card: a recap of the
-   exercise notes plus a note for the whole session, saved in column O of the "Day N" row.
-   Demo only: ?wnotes turns it on with sample data, saved apart from the normal demo. */
+/* Exercise notes (everyone since Nov 29, Martin): each gym exercise shows the coach's note as text, with the
+   athlete's own note box under it, saved in column P after the coach's note, a new line and "✎ " (same format
+   as paddling rows; a cell without ✎ is all coach's note).
+   Workout notes card (pilot, Nov 17): the Training App sends athlete.wnotes from Copies column T. On: the end of
+   each gym day gets a recap of the exercise notes plus a note for the whole session, saved in column O of the
+   "Day N" row. Demo only: ?wnotes turns the card on with sample data, saved apart from the normal demo. */
 const WN_DEMO = !LIVE && /[?&]wnotes\b/i.test(location.search);
 let WNOTES = WN_DEMO;
 // Team branding: logo + accent colour, picked from the athlete's team (Admin → Copies column B).
@@ -840,7 +841,7 @@ S.queue=S.queue||{};
 /* Paddling sessions: S.pc = logged sets by "week|day|row index|cell" ({t secs, m meters, w watts, spm, hr, done}),
    S.pnote = the athlete's own note per row, S.sess = saved sessions by "week|day", S.sessDraft = what's typed before saving. */
 S.pc=S.pc||{};S.pnote=S.pnote||{};S.sess=S.sess||{};S.sessDraft=S.sessDraft||{};
-/* Workout notes (pilot): S.wnote = the athlete's own note per gym exercise ("week|day|index"), S.dnote = the note for the whole day ("week|day"). */
+/* Exercise notes: S.wnote = the athlete's own note per gym exercise ("week|day|index"), S.dnote = the note for the whole day ("week|day"). */
 S.wnote=S.wnote||{};S.dnote=S.dnote||{};
 /* Fast open: BLOCKED holds the full-screen message once the server says this link is locked, paused or
    inactive; REFRESHING is true while the latest program is being fetched (saves wait until it's in);
@@ -1344,10 +1345,10 @@ function exCard(wn,dn,it,i){
     ${last?`<div class="last">${T("last")} (${last.w===wn?T("thisWeekLc"):T("week").toLowerCase()+" "+WN(last.w)}, ${esc(dayLabel(last.day))}): <b class="num">${esc(lastTxt)}</b></div>`:""}
     <div class="colhead"><span>#</span><span>${T("target")}</span><span>${noWt?"":T("lb")}</span><span>${T("reps")}</span><span></span></div>
     <div class="sets">${rows}</div>
-    ${WNOTES?wnBox(wn,dn,it,i):`<input class="note" id="note-${wn}-${dn.slice(-1)}-${i}" placeholder="${T("notes")}" value="${esc(S.notes[`${wn}|${dn}|${i}`]||"")}" data-note="${wn}|${dn}|${i}">`}
+    ${wnBox(wn,dn,it,i)}
   </article>`;
 }
-/* Workout notes (pilot): the coach's note as text, the athlete's own note in a box that grows as they type. */
+/* Exercise notes (everyone): the coach's note as text, the athlete's own note in a box that grows as they type. */
 const wnCoach=it=>it.coachNote!=null?it.coachNote:pcNoteSplit(it.note).coach;
 const wnOn=v=>{v=String(v==null?"":v).trim();return /^(y|yes|oui|true|on|1)\b/i.test(v)||/^\d{4}-\d{2}-\d{2}/.test(v)};
 function wnBox(wn,dn,it,i){const rk=`${wn}|${dn}|${i}`,coach=wnCoach(it),ath=S.wnote[rk]||"";
@@ -2607,7 +2608,7 @@ function render(){
   else if(v.name==="guide")html=viewGuide();
   else if(v.name==="season")html=viewSeason();
   app.innerHTML=html;renderTabs();
-  if(WNOTES)app.querySelectorAll("textarea.wn").forEach(wnSize);
+  app.querySelectorAll("textarea.wn").forEach(wnSize);
 }
 app.addEventListener("click",e=>{
   if(e.target.closest("#a2hsHow")){openA2hs();return}
@@ -2858,7 +2859,7 @@ function applyLive(data){
   applyBrand(data.athlete.team);setDragon(data.athlete.dragon);WNOTES=WN_DEMO||wnOn(data.athlete.wnotes);
   TEAM.name=data.athlete.name;EVENTS=[];SEASON=parsePeriod(data.period);if(SEASON)EVENTS=SEASON.events;
   WEEKS=data.weeks.filter(w=>w.days.length&&parseFloat(w.name)>=1).map((w,wi)=>({week:wi+1,name:w.name,label:w.label,date:w.date,tab:w.tab,
-    days:w.days.map(d=>({day:d.day,row:d.row||0,mark:d.mark||"",dnote:d.dnote||"",summary:d.summary,circuit:!!d.circuit,timer:d.timer||null,items:d.items.map(it=>!d.circuit&&isPaddle(it)?pcPrep(it):({...it,...(WNOTES?{coachNote:pcNoteSplit(it.note).coach}:{}),
+    days:w.days.map(d=>({day:d.day,row:d.row||0,mark:d.mark||"",dnote:d.dnote||"",summary:d.summary,circuit:!!d.circuit,timer:d.timer||null,items:d.items.map(it=>!d.circuit&&isPaddle(it)?pcPrep(it):({...it,coachNote:pcNoteSplit(it.note).coach,
       sets:(it.sets||[]).map(s=>{const p=parseLogged(s.load,s.reps,weekDate(w)>=STRICT_FROM);return{load:p.presc,reps:s.reps,col:s.col,_logged:p.logged}})}))}))}));
   UNIT=WEEKS.some(w=>w.days.some(d=>d.items.some(it=>(it.sets||[]).some(s=>/\d\s*kg\b/i.test(String(s.load||""))))))?"kg":"lb";
   STR.en.lb=STR.fr.lb=UNIT;
@@ -2870,14 +2871,14 @@ function applyLive(data){
   WEEKS.forEach(w=>w.days.forEach(d=>d.items.forEach((it,i)=>{
     if(it.paddle)return;
     if(it.note)S.notes[`${w.week}|${d.day}|${i}`]=it.note;
-    if(WNOTES){const a=pcNoteSplit(it.note).ath;if(a)S.wnote[`${w.week}|${d.day}|${i}`]=a}
+    {const a=pcNoteSplit(it.note).ath;if(a)S.wnote[`${w.week}|${d.day}|${i}`]=a}
     it.sets.forEach((s,si)=>{if(s._logged)S.logs[keyOf(w.week,d.day,i,si)]=s._logged})})));
   for(const q of Object.values(S.queue||{})){const f=findKey(q.tab,q.row,q.col);if(!f)continue;
     if(f.set&&q.log){S.logs[f.set]=q.log;
       // A set logged before the latest program arrived is sent with the latest prescription, so it never undoes a coach's edit.
       const st=setOf(f.set);if(st)q.value=cellValue(st,q.log)}
     if(f.note!=null&&q.note!=null)S.notes[f.note]=q.note;
-    if(f.note!=null&&q.wnote!=null&&WNOTES){S.wnote[f.note]=q.wnote;const [ww,dd,ii]=f.note.split("|");const it=WEEKS[ww-1].days.find(x=>x.day===dd).items[+ii];q.value=pcNoteJoin(wnCoach(it),q.wnote)}}
+    if(f.note!=null&&q.wnote!=null){S.wnote[f.note]=q.wnote;const [ww,dd,ii]=f.note.split("|");const it=WEEKS[ww-1].days.find(x=>x.day===dd).items[+ii];q.value=pcNoteJoin(wnCoach(it),q.wnote)}}
   WEEKS.forEach(w=>w.days.forEach(d=>{if(d.dnote)S.dnote[`${w.week}|${d.day}`]=d.dnote}));
   for(const q of Object.values(S.queue||{})){if(q.dnote==null||q.col!==15)continue;const W=WEEKS.find(x=>x.tab===q.tab);if(!W)continue;
     const d=W.days.find(x=>dayRowOf(x)===q.row);if(d)S.dnote[`${W.week}|${d.day}`]=q.dnote}
