@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Build my program · DB Speed</title>
+<meta name="description" content="Tell us about your training so we can build your DB Speed program.">
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121315;--card:#1b1d20;--raised:#24272b;--fg:#f3efe6;--muted:#9b9a93;--faint:#8e8f92;--line:#30343a;--accent:#d64124;--accent-ink:#fff;--accent-text:#ee6146;--blue:#5089e2;--amber:#f2b233;
+  --display:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;--body:"Barlow","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#eceef1;--card:#ffffff;--raised:#f5f6f8;--fg:#15171a;--muted:#5e636b;--faint:#6b7078;--line:#d9dce1;--accent:#d43b1f;--accent-text:#b02f14;--blue:#2f6fd6;--amber:#a86b00;color-scheme:light}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 var(--body);
+  padding:max(22px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+main{max-width:600px;margin:0 auto;display:grid;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:32px}
+.brand{font-family:var(--display);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:15px;color:var(--accent-text)}
+.lang{color:var(--muted);font:14px var(--body);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.lang:hover{color:var(--fg)}
+.bar{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.bar i{height:6px;border-radius:2px;background:var(--line)}
+.bar i.on{background:var(--accent)}
+.count{font-family:var(--display);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+h1{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1;font-size:clamp(38px,9vw,56px);margin:4px 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0;max-width:58ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:22px}
+.q{display:grid;gap:8px;border:0;margin:0;padding:0;min-width:0}
+.q>label,.q>legend{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:16px;padding:0}
+.q>legend{margin-bottom:8px}
+.opt-tag{color:var(--faint);font-weight:700;letter-spacing:.06em;margin-left:6px;font-size:13px}
+.help{color:var(--muted);font-size:14px;margin:-2px 0 2px}
+input[type=text],input[type=email],input[type=tel],input[type=number],textarea{width:100%;background:var(--raised);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:16px/1.35 var(--body);min-height:46px}
+textarea{min-height:92px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.choice:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.row{display:flex;gap:8px;align-items:stretch}
+.row input{flex:1}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.seg button{background:var(--raised);color:var(--muted);border:0;font:700 15px var(--display);letter-spacing:.08em;text-transform:uppercase;padding:0 14px;min-width:52px;cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.choices{display:grid;gap:8px}
+.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choices.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:460px){.choices.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.choice{position:relative;display:flex;align-items:center;gap:10px;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:48px;cursor:pointer;font-size:15px;line-height:1.3}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice .mark{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--faint)}
+.choice.box .mark{border-radius:5px}
+.choice:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.choice:has(input:checked) .mark{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--raised)}
+.choice.box:has(input:checked) .mark{box-shadow:none;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.choice small{display:block;color:var(--muted);font-size:13px}
+.big{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.04em;text-transform:uppercase;justify-content:center;min-height:64px}
+.list{margin:0;padding:12px 14px 12px 32px;background:var(--raised);border:1px solid var(--line);border-radius:12px;display:grid;gap:6px;font-size:15px}
+.err{display:none;color:var(--amber);font-size:14px}
+.q.bad .err{display:block}
+.q.bad input,.q.bad textarea,.q.bad .choices{border-color:var(--amber)}
+.q.bad input,.q.bad textarea{box-shadow:0 0 0 1px var(--amber)}
+.nav{display:flex;gap:10px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;border-radius:12px;padding:14px 16px;min-height:52px;font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{flex:0 0 auto;background:var(--raised);color:var(--fg);border-color:var(--line)}
+.btn[disabled]{opacity:1;background:var(--raised);color:var(--muted);border-color:var(--line);cursor:wait}
+.done{text-align:left}
+.done .tick{width:56px;height:56px;border-radius:14px;background:#43c08a;display:grid;place-items:center}
+.fine{color:var(--muted);font-size:13px;margin:0}
+.fine a,footer a{color:var(--muted)}
+footer{color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript><p style="max-width:600px;margin:0 auto">Please turn on JavaScript, or use <a href="https://forms.gle/iqg8iwfGiUr2J7cP7" style="color:inherit">the Google form</a>.</p></noscript>
+<script>
+(function () {
+'use strict';
+
+/* ---------- where the answers go ----------
+   The page sends every answer to the DB Speed member Google Form, so the sign-up scripts (app link, Intake tab,
+   brief to Martin, Stripe matching) work exactly as before. ?test=1 sends to the TEST copy instead (fake data only).
+   The values sent must match the Google Form's choices word for word (the scripts read them). */
+var FORMS = {
+  live: { url: 'https://docs.google.com/forms/d/e/1FAIpQLSfPgcMEGpXfEez5zqrEBFRrVAxuWjoDPTJyif-IGYVV_qw9Iw/formResponse',
+    ids: { name:1677469857, email:1627580162, program:1403912771, year:1902311976, sex:475013386, bw:659652255, units:1615856538,
+      gym:370946139, phone:1940437317, bench:1133448910, pull:1291263621, other:768235310, fit:277671188, goals:1589320576,
+      dates:586427745, week:816616523, length:1573493782, equip:1172985587, inj:892179043, injWhere:98936973, injPro:1005629691,
+      health:167095653, healthOther:1264342337, healthList:106693950, doctor:767983605, love:765448281, extra:888121126, sign:1656860457 } },
+  test: { url: 'https://docs.google.com/forms/d/e/1FAIpQLSfcQOQnr8vFYaUfK4BGNQVpJLmCwc2vReNTMtC0xviwiF1v4g/formResponse',
+    ids: { name:1677469857, email:1627580162, program:1403912771, year:1204396722, sex:475013386, bw:659652255, units:741212055,
+      gym:370946139, phone:1940437317, bench:834997397, pull:1968404799, other:638578197, fit:2133912448, goals:228688800,
+      dates:646984870, week:467223806, length:718703204, equip:268050045, inj:840864639, injWhere:1129082785, injPro:419534486,
+      health:578417937, healthOther:1120418011, healthList:414252266, doctor:2071832337, love:535945297, extra:1114309408, sign:1833536986 } }
+};
+var params = new URLSearchParams(location.search);
+var FORM = params.get('test') === '1' ? FORMS.test : FORMS.live;
+var DRY = params.get('dry') === '1';   // dry=1: build the answers but don't send them (for checking)
+// Anywhere but dbspeed.app (a preview copy), nothing is sent: the last step just shows the done screen.
+var PREVIEW = !/(^|\.)dbspeed\.app$/.test(location.hostname);
+var STORE = 'dbspeed-signup-v1' + (FORM === FORMS.test ? '-test' : '');
+
+/* ---------- choices: [value sent to the form, English label, French label] ---------- */
+var PROGRAMS = [
+  ['Premier (all ages / tous âges)', 'Premier', 'Premier', 'All ages', 'Tous âges'],
+  ['U24 (under 24 / moins de 24 ans)', 'U24', 'U24', 'Under 24', 'Moins de 24 ans'],
+  ['Senior A (40+)', 'Senior A', 'Senior A', '40+', '40+'],
+  ['Senior B (50+)', 'Senior B', 'Senior B', '50+', '50+'],
+  ['Senior C (60+)', 'Senior C', 'Senior C', '60+', '60+'],
+  ['Senior D (70+)', 'Senior D', 'Senior D', '70+', '70+'],
+  ['Junior A (17-18)', 'Junior A', 'Junior A', '17–18', '17-18 ans'],
+  ['Junior B (16 and under / 16 ans et moins)', 'Junior B', 'Junior B', '16 and under', '16 ans et moins']
+];
+var SEX = [['Female / Femme', 'Female', 'Femme'], ['Male / Homme', 'Male', 'Homme']];
+var UNITS = [['Pounds (lb) / Livres (lb)', 'Pounds (lb)', 'Livres (lb)'], ['Kilos (kg)', 'Kilos (kg)', 'Kilos (kg)']];
+var GYM = [
+  ["I'm brand new / never trained in a gym · Je suis complètement nouveau·elle", 'Brand new', 'Complètement nouveau·elle'],
+  ['Less than 6 months · Moins de 6 mois', 'Less than 6 months', 'Moins de 6 mois'],
+  ['6 months to 2 years · 6 mois à 2 ans', '6 months to 2 years', '6 mois à 2 ans'],
+  ['More than 2 years · Plus de 2 ans', 'More than 2 years', 'Plus de 2 ans']
+];
+var LENGTH = [['45 min', '45 min', '45 min'], ['60 min', '60 min', '60 min'], ['75 min', '75 min', '75 min'], ['90 min or more / 90 min ou plus', '90+ min', '90+ min']];
+var YESNO = [['Yes / Oui', 'Yes', 'Oui'], ['No / Non', 'No', 'Non']];
+var HEALTH = [['Yes, at least one / Oui, au moins un', 'Yes, at least one', 'Oui, au moins un'], ['No, none of these / Non, aucun', 'No, none of these', 'Non, aucun']];
+var HEALTH_ITEMS = [
+  ['Heart condition or high blood pressure / Problème cardiaque ou hypertension',
+   'A doctor said you have a heart condition or high blood pressure', 'Un médecin vous a dit que vous avez un problème cardiaque ou de l’hypertension'],
+  ['Chest pain / Douleur à la poitrine',
+   'Chest pain at rest, in daily life or when you exercise', 'Douleur à la poitrine au repos, au quotidien ou à l’effort'],
+  ['Dizziness or fainting in the last 12 months / Étourdissements ou évanouissement dans les 12 derniers mois',
+   'Dizziness that makes you lose your balance, or fainting, in the last 12 months', 'Des étourdissements qui vous font perdre l’équilibre, ou un évanouissement, dans les 12 derniers mois'],
+  ['Another long-term medical condition / Autre condition médicale de longue durée',
+   'Another long-term medical condition', 'Une autre condition médicale de longue durée'],
+  ['Medication for a long-term condition / Médicaments pour une condition de longue durée',
+   'Medication for a long-term condition', 'Des médicaments pour une condition de longue durée'],
+  ["Bone or joint or muscle problem / Problème d'os ou d'articulation ou de muscle",
+   'A bone, joint or muscle problem that more activity could make worse', 'Un problème d’os, d’articulation ou de muscle que plus d’activité pourrait aggraver'],
+  ['Doctor said exercise only under medical supervision / Médecin : exercice seulement sous supervision médicale',
+   'A doctor said to exercise only under medical supervision', 'Un médecin vous a dit de faire de l’exercice seulement sous supervision médicale']
+];
+var SIGN = "I answered honestly. I understand I train at my own risk, and I'll tell Martin if my health changes. / J'ai répondu honnêtement. Je comprends que je m'entraîne à mes propres risques, et j'aviserai Martin si ma santé change.";
+
+/* ---------- words ---------- */
+var T = {
+  en: {
+    other: 'Français', title: 'Build my program', step: 'Step', of: 'of', optional: 'optional',
+    next: 'Next', back: 'Back', send: 'Send', sending: 'Sending…',
+    req: 'Please answer this one.', nameErr: 'First and last name, please.', emailErr: 'That email doesn’t look right.',
+    yearErr: 'Enter the year, for example 1985.', bwErr: 'Enter your weight.', signErr: 'Please tick the box to finish.',
+    s1: 'About you', s1lead: 'About 5 minutes in all. Your app link comes by email right after, and your own program is ready within 24 hours.',
+    name: 'Full name', namePh: 'First and last name',
+    email: 'Email', emailHelp: 'Use the email you paid with. Your app link is sent here.',
+    program: 'Which program?', programHelp: 'The category you race in.',
+    year: 'Year of birth', yearPh: 'e.g. 1985',
+    sex: 'Sex', bw: 'Bodyweight', units: 'Pounds or kilos in your app?',
+    gym: 'How long have you trained in a gym?', phone: 'Phone',
+    s2: 'Your numbers', s2lead: 'Rough is fine.',
+    bench: 'Bench press: your best recent set', benchHelp: 'Weight x reps, e.g. 135 x 5. Never done it? Write “don’t know”, or something close, like “15 push-ups”.',
+    pull: 'Pull-ups: your max reps', pullHelp: '0 or banded is fine. Never tried? Write “don’t know”, or something close, like “lat pull-down 80 x 10”.',
+    other_: 'Other lifts', otherHelp: 'Rows, squats, deadlift… Leave it blank if you don’t know.',
+    fit: 'Fit test scores', fitHelp: 'e.g. PERG 2 or 4 min.',
+    s3: 'Your goals and your week', s3lead: 'Write it the way you’d tell me.',
+    goals: 'Your goals this season', goalsHelp: 'e.g. make a team, a stronger bench, faster in the boat.',
+    dates: 'Key dates coming up', datesHelp: 'Tests, tryouts, big races. “None yet” is fine.',
+    week: 'Your week', weekHelp: 'When you paddle and work, and your 3 gym days. e.g. “Paddle Tue 7 PM, gym Mon/Wed/Fri AM”.',
+    length: 'How long can a gym session be?',
+    equip: 'Where do you train, and what’s there?', equipHelp: 'e.g. rack, dumbbells up to 50, cables, pull-up bar, erg.',
+    inj: 'Any injury, pain, or exercise you can’t do right now?',
+    s4: 'Your injury', s4lead: 'So the program works around it.',
+    injWhere: 'Where is it, and which movements bother it?', injWhereHelp: 'e.g. lifting from the floor, overhead.',
+    injPro: 'Seeing a physio or doctor for it? Anything to avoid?',
+    s5: 'Your health', s5lead: 'A quick safety check before you train.',
+    health: 'Does any of these apply to you?', healthOther: 'Anything else I should know about your health?', healthOtherHelp: 'e.g. pregnancy, or a medication that affects training.',
+    s6: 'About your health check', s6lead: 'Thanks for telling me. Check with your doctor before your first session.',
+    healthList: 'Which ones?', healthListHelp: 'Tick all that apply.', doctor: 'Has your doctor cleared you for strength training?',
+    s7: 'Last things', s7lead: 'Almost done.',
+    love: 'Exercises you love or hate?', extra: 'Anything else?',
+    sign: 'I answered honestly. I understand I train at my own risk, and I’ll tell Martin if my health changes.',
+    doneTitle: 'You’re in', doneLead: 'Your app link is on its way by email. It takes a couple of minutes.',
+    done1: 'Not there? Check Spam or Promotions, and search for “Gym Program”.',
+    done2: 'Your own program is ready within 24 hours. Until then, start with the week in the app.',
+    done3: 'Your invite to the DB Speed community on Skool comes in a separate email. It’s included, so don’t pay anything there.',
+    sendErr: 'Something went wrong. Check your connection and try again, or email hello@dbspeed.app.',
+    privacy: 'By sending this, you agree that DB Speed (Martin Shih) uses your info to run your program.', privacyLink: 'Privacy',
+    questions: 'Questions?'
+  },
+  fr: {
+    other: 'English', title: 'Créer mon programme', step: 'Étape', of: 'sur', optional: 'facultatif',
+    next: 'Suivant', back: 'Retour', send: 'Envoyer', sending: 'Envoi…',
+    req: 'Merci de répondre à cette question.', nameErr: 'Prénom et nom, s’il vous plaît.', emailErr: 'Ce courriel ne semble pas valide.',
+    yearErr: 'Entrez l’année, par exemple 1985.', bwErr: 'Entrez votre poids.', signErr: 'Cochez la case pour terminer.',
+    s1: 'Vous', s1lead: 'Environ 5 minutes en tout. Votre lien vers l’application arrive par courriel tout de suite après, et votre propre programme est prêt d’ici 24 heures.',
+    name: 'Nom complet', namePh: 'Prénom et nom',
+    email: 'Courriel', emailHelp: 'Utilisez le courriel de votre paiement. Votre lien vers l’application est envoyé ici.',
+    program: 'Quel programme ?', programHelp: 'La catégorie dans laquelle vous courez.',
+    year: 'Année de naissance', yearPh: 'ex. 1985',
+    sex: 'Sexe', bw: 'Poids corporel', units: 'Livres ou kilos dans l’application ?',
+    gym: 'Depuis combien de temps vous entraînez-vous en salle ?', phone: 'Téléphone',
+    s2: 'Vos charges', s2lead: 'Approximatif, c’est correct.',
+    bench: 'Développé couché : votre meilleure série récente', benchHelp: 'Charge x répétitions, ex. 135 x 5. Jamais fait ? Écrivez « je ne sais pas », ou quelque chose de proche, comme « 15 pompes ».',
+    pull: 'Tractions : votre maximum de répétitions', pullHelp: '0 ou avec élastique, c’est correct. Jamais essayé ? Écrivez « je ne sais pas », ou quelque chose de proche, comme « tirage vertical 80 x 10 ».',
+    other_: 'Autres exercices', otherHelp: 'Rowing, squats, soulevé de terre… Laissez vide si vous ne savez pas.',
+    fit: 'Résultats de tests physiques', fitHelp: 'ex. PERG 2 ou 4 min.',
+    s3: 'Vos objectifs et votre semaine', s3lead: 'Écrivez-le comme vous me le diriez.',
+    goals: 'Vos objectifs cette saison', goalsHelp: 'ex. faire une équipe, un meilleur développé couché, plus vite dans le bateau.',
+    dates: 'Dates importantes à venir', datesHelp: 'Tests, sélections, grandes courses. « Aucune pour l’instant », c’est correct.',
+    week: 'Votre semaine', weekHelp: 'Quand vous pagayez et travaillez, et vos 3 jours de gym. ex. « Pagaie mar. 19 h, gym lun./mer./ven. AM ».',
+    length: 'Combien de temps peut durer une séance de gym ?',
+    equip: 'Où vous entraînez-vous, et qu’est-ce qu’il y a ?', equipHelp: 'ex. cage, haltères jusqu’à 50, poulies, barre de traction, rameur.',
+    inj: 'Une blessure, une douleur ou un exercice que vous ne pouvez pas faire en ce moment ?',
+    s4: 'Votre blessure', s4lead: 'Pour que le programme en tienne compte.',
+    injWhere: 'Où est-ce, et quels mouvements font mal ?', injWhereHelp: 'ex. soulever du sol, au-dessus de la tête.',
+    injPro: 'Voyez-vous un physio ou un médecin ? Quelque chose à éviter ?',
+    s5: 'Votre santé', s5lead: 'Une vérification rapide avant de commencer.',
+    health: 'Un de ces points s’applique-t-il à vous ?', healthOther: 'Autre chose à savoir sur votre santé ?', healthOtherHelp: 'ex. une grossesse, ou un médicament qui touche l’entraînement.',
+    s6: 'À propos de votre vérification santé', s6lead: 'Merci de me le dire. Parlez-en à votre médecin avant votre première séance.',
+    healthList: 'Lesquels ?', healthListHelp: 'Cochez tout ce qui s’applique.', doctor: 'Votre médecin vous a-t-il autorisé à faire de la musculation ?',
+    s7: 'Pour finir', s7lead: 'Presque terminé.',
+    love: 'Des exercices que vous aimez ou détestez ?', extra: 'Autre chose ?',
+    sign: 'J’ai répondu honnêtement. Je comprends que je m’entraîne à mes propres risques, et j’aviserai Martin si ma santé change.',
+    doneTitle: 'C’est parti', doneLead: 'Votre lien vers l’application arrive par courriel d’ici quelques minutes.',
+    done1: 'Introuvable ? Vérifiez vos dossiers Pourriels et Promotions, et cherchez « Gym Program ».',
+    done2: 'Votre propre programme est prêt d’ici 24 heures. D’ici là, commencez avec la semaine dans l’application.',
+    done3: 'Votre invitation à la communauté DB Speed sur Skool arrive dans un courriel séparé. Elle est incluse, ne payez rien sur Skool.',
+    sendErr: 'Un problème est survenu. Vérifiez votre connexion et réessayez, ou écrivez à hello@dbspeed.app.',
+    privacy: 'En envoyant ce formulaire, vous acceptez que DB Speed (Martin Shih) utilise vos renseignements pour gérer votre programme.', privacyLink: 'Confidentialité',
+    questions: 'Des questions ?'
+  }
+};
+
+/* ---------- state (kept on this device so a refresh doesn't lose answers) ---------- */
+var S = { lang: null, step: 0, bwUnit: 'lb', a: {} };
+try { var saved = JSON.parse(localStorage.getItem(STORE) || 'null'); if (saved && saved.a) S = saved; } catch (e) {}
+if (params.get('lang') === 'fr' || params.get('lang') === 'en') S.lang = S.lang || params.get('lang');
+if (params.get('email') && !S.a.email) S.a.email = params.get('email');
+function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
+
+var app = document.getElementById('app');
+function t(k) { return T[S.lang || 'en'][k]; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function L(row) { return S.lang === 'fr' ? row[2] : row[1]; }
+
+/* ---------- the steps (same pages and branching as the Google Form) ----------
+   page = the Google Form page index, for pageHistory. */
+var STEPS = [
+  { id: 's1', page: 0, fields: function () { return [
+      text('name', t('name'), { ph: t('namePh'), auto: 'name', check: function (v) { return /^\s*\S+(\s+\S+)+\s*$/.test(v) || t('nameErr'); } }),
+      text('email', t('email'), { type: 'email', help: t('emailHelp'), auto: 'email', check: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || t('emailErr'); } }),
+      radio('program', t('program'), PROGRAMS, { help: t('programHelp'), cls: 'two', sub: true }),
+      text('year', t('year'), { type: 'number', ph: t('yearPh'), mode: 'numeric', check: function (v) { var n = +v; return (n >= 1925 && n <= 2020) || t('yearErr'); } }),
+      radio('sex', t('sex'), SEX, { cls: 'two' }),
+      bodyweight(),
+      radio('units', t('units'), UNITS, { cls: 'two' }),
+      radio('gym', t('gym'), GYM, { cls: 'two' }),
+      text('phone', t('phone'), { type: 'tel', optional: true, auto: 'tel' })
+    ]; } },
+  { id: 's2', page: 1, when: function () { return !S.a.gym || S.a.gym !== GYM[0][0]; }, fields: function () { return [
+      text('bench', t('bench'), { help: t('benchHelp') }),
+      text('pull', t('pull'), { help: t('pullHelp') }),
+      area('other', t('other_'), { help: t('otherHelp'), optional: true }),
+      text('fit', t('fit'), { help: t('fitHelp'), optional: true })
+    ]; } },
+  { id: 's3', page: 2, fields: function () { return [
+      area('goals', t('goals'), { help: t('goalsHelp') }),
+      area('dates', t('dates'), { help: t('datesHelp') }),
+      area('week', t('week'), { help: t('weekHelp') }),
+      radio('length', t('length'), LENGTH, { cls: 'four' }),
+      area('equip', t('equip'), { help: t('equipHelp') }),
+      radio('inj', t('inj'), YESNO, { cls: 'two' })
+    ]; } },
+  { id: 's4', page: 3, when: function () { return !S.a.inj || S.a.inj === YESNO[0][0]; }, fields: function () { return [
+      area('injWhere', t('injWhere'), { help: t('injWhereHelp') }),
+      area('injPro', t('injPro'), { optional: true })
+    ]; } },
+  { id: 's5', page: 4, fields: function () { return [
+      '<ul class="list">' + HEALTH_ITEMS.map(function (h) { return '<li>' + esc(L(h)) + '</li>'; }).join('') + '</ul>',
+      radio('health', t('health'), HEALTH, { cls: 'two' }),
+      area('healthOther', t('healthOther'), { help: t('healthOtherHelp'), optional: true })
+    ]; } },
+  { id: 's6', page: 5, when: function () { return !S.a.health || S.a.health === HEALTH[0][0]; }, fields: function () { return [
+      checks('healthList', t('healthList'), HEALTH_ITEMS, { help: t('healthListHelp') }),
+      area('doctor', t('doctor'))
+    ]; } },
+  { id: 's7', page: 6, last: true, fields: function () { return [
+      text('love', t('love'), { optional: true }),
+      area('extra', t('extra'), { optional: true }),
+      checks('sign', '', [[SIGN, t('sign'), t('sign')]], { single: true, err: t('signErr') })
+    ]; } }
+];
+var RULES = {};   // field name -> check function, filled while rendering
+
+/* ---------- field builders ---------- */
+function head(name, label, o) {
+  o = o || {};
+  return label ? '<label for="f-' + name + '">' + esc(label) + (o.optional ? '<span class="opt-tag">' + esc(t('optional')) + '</span>' : '') + '</label>' +
+    (o.help ? '<p class="help">' + esc(o.help) + '</p>' : '') : '';
+}
+function rule(name, o, kind) {
+  RULES[name] = function () {
+    var v = S.a[name];
+    var empty = kind === 'checks' ? !(v && v.length) : !String(v || '').trim();
+    if (empty) return o.optional ? true : (o.err || t('req'));
+    return o.check ? o.check(String(v)) : true;
+  };
+}
+function text(name, label, o) {
+  o = o || {};
+  rule(name, o, 'text');
+  return '<div class="q" data-q="' + name + '">' + head(name, label, o) +
+    '<input id="f-' + name + '" name="' + name + '" type="' + (o.type === 'number' ? 'text' : (o.type || 'text')) + '"' +
+    (o.mode ? ' inputmode="' + o.mode + '"' : o.type === 'number' ? ' inputmode="numeric"' : '') +
+    (o.auto ? ' autocomplete="' + o.auto + '"' : ' autocomplete="off"') +
+    (o.ph ? ' placeholder="' + esc(o.ph) + '"' : '') + ' value="' + esc(S.a[name] || '') + '">' +
+    '<span class="err"></span></div>';
+}
+function area(name, label, o) {
+  o = o || {};
+  rule(name, o, 'text');
+  return '<div class="q" data-q="' + name + '">' + head(name, label, o) +
+    '<textarea id="f-' + name + '" name="' + name + '" rows="3">' + esc(S.a[name] || '') + '</textarea><span class="err"></span></div>';
+}
+function radio(name, label, rows, o) {
+  o = o || {};
+  rule(name, o, 'radio');
+  return '<fieldset class="q" data-q="' + name + '"><legend>' + esc(label) + '</legend>' + (o.help ? '<p class="help">' + esc(o.help) + '</p>' : '') +
+    '<div class="choices ' + (o.cls || '') + '">' + rows.map(function (r, i) {
+      var sub = o.sub ? '<small>' + esc(S.lang === 'fr' ? r[4] : r[3]) + '</small>' : '';
+      return '<label class="choice"><input type="radio" name="' + name + '" value="' + i + '"' + (S.a[name] === r[0] ? ' checked' : '') + '>' +
+        '<span class="mark"></span><span>' + esc(L(r)) + sub + '</span></label>';
+    }).join('') + '</div><span class="err"></span></fieldset>';
+}
+function checks(name, label, rows, o) {
+  o = o || {};
+  rule(name, o, 'checks');
+  var cur = S.a[name] || [];
+  return '<fieldset class="q" data-q="' + name + '">' + (label ? '<legend>' + esc(label) + '</legend>' : '') + (o.help ? '<p class="help">' + esc(o.help) + '</p>' : '') +
+    '<div class="choices">' + rows.map(function (r, i) {
+      return '<label class="choice box"><input type="checkbox" name="' + name + '" value="' + i + '"' + (cur.indexOf(r[0]) >= 0 ? ' checked' : '') + '>' +
+        '<span class="mark"></span><span>' + esc(L(r)) + '</span></label>';
+    }).join('') + '</div><span class="err"></span></fieldset>';
+}
+function bodyweight() {
+  rule('bw', { check: function (v) {
+    var n = parseFloat(String(v).replace(',', '.')); var lb = S.bwUnit === 'kg' ? n * 2.20462 : n;
+    return (lb >= 60 && lb <= 500) || t('bwErr');
+  } }, 'text');
+  return '<div class="q" data-q="bw"><label for="f-bw">' + esc(t('bw')) + '</label><div class="row">' +
+    '<input id="f-bw" name="bw" type="text" inputmode="decimal" autocomplete="off" value="' + esc(S.a.bw || '') + '">' +
+    '<div class="seg" role="group" aria-label="' + esc(t('bw')) + '">' +
+    ['lb', 'kg'].map(function (u) { return '<button type="button" data-unit="' + u + '" class="' + (S.bwUnit === u ? 'on' : '') + '" aria-pressed="' + (S.bwUnit === u) + '">' + u + '</button>'; }).join('') +
+    '</div></div><span class="err"></span></div>';
+}
+var ROWS = { program: PROGRAMS, sex: SEX, units: UNITS, gym: GYM, length: LENGTH, inj: YESNO, health: HEALTH, healthList: HEALTH_ITEMS, sign: [[SIGN]] };
+
+/* ---------- screens ---------- */
+function visible() { return STEPS.filter(function (s) { return !s.when || s.when(); }); }
+function shell(inner) {
+  return '<div class="top"><div class="brand">DB Speed</div>' +
+    (S.lang ? '<button class="lang" type="button" data-act="lang" lang="' + (S.lang === 'en' ? 'fr' : 'en') + '">' + esc(t('other')) + '</button>' : '') +
+    '</div>' + inner +
+    '<footer><span>' + esc(S.lang ? t('questions') : 'Questions?') + ' <a href="mailto:hello@dbspeed.app">hello@dbspeed.app</a></span><a href="/privacy/">' + esc(S.lang ? t('privacyLink') : 'Privacy') + '</a></footer>';
+}
+function render() {
+  RULES = {};
+  if (!S.lang) {
+    document.documentElement.lang = 'en';
+    app.innerHTML = shell('<header><h1>Build my program<br><span style="color:var(--muted)">Créer mon programme</span></h1>' +
+      '<p class="lead">Pick your language. · Choisissez votre langue.</p></header>' +
+      '<div class="choices two"><button class="choice big" type="button" data-act="pick" data-lang="en">English</button>' +
+      '<button class="choice big" type="button" data-act="pick" data-lang="fr" lang="fr">Français</button></div>');
+    return;
+  }
+  document.documentElement.lang = S.lang;
+  document.title = t('title') + ' · DB Speed';
+  if (S.done) {
+    app.innerHTML = shell('<section class="card done"><div class="tick"><svg width="30" height="30" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#06150e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+      '<h1 style="margin:0">' + esc(t('doneTitle')) + '</h1><p class="lead" style="color:var(--fg)">' + esc(t('doneLead')) + '</p>' +
+      '<p class="lead">' + esc(t('done1')) + '</p><p class="lead">' + esc(t('done2')) + '</p><p class="lead">' + esc(t('done3')) + '</p>' +
+      (S.preview ? '<p class="fine">Preview: nothing was sent. <button class="lang" type="button" data-act="restart">Start over</button></p>' : '') + '</section>');
+    return;
+  }
+  var steps = visible();
+  if (S.step >= steps.length) S.step = steps.length - 1;
+  var st = steps[S.step];
+  var bar = '<div class="bar" aria-hidden="true">' + steps.map(function (s, i) { return '<i class="' + (i <= S.step ? 'on' : '') + '"></i>'; }).join('') + '</div>';
+  app.innerHTML = shell(
+    '<div style="display:grid;gap:10px">' + bar + '<div class="count">' + esc(t('step')) + ' ' + (S.step + 1) + ' ' + esc(t('of')) + ' ' + steps.length + '</div></div>' +
+    '<header><h1>' + esc(t(st.id)) + '</h1><p class="lead">' + esc(t(st.id + 'lead')) + '</p></header>' +
+    '<form class="card" novalidate>' + st.fields().join('') + '</form>' +
+    (st.last ? '<p class="fine">' + esc(t('privacy')) + ' <a href="/privacy/">' + esc(t('privacyLink')) + '</a></p>' : '') +
+    '<p class="fine err-send" hidden style="color:var(--amber)"></p>' +
+    '<div class="nav">' + (S.step > 0 ? '<button class="btn ghost" type="button" data-act="back">' + esc(t('back')) + '</button>' : '') +
+    '<button class="btn" type="button" data-act="' + (st.last ? 'send' : 'next') + '">' + esc(st.last ? t('send') : t('next')) + '</button></div>');
+}
+
+/* ---------- input ---------- */
+function onField(e) {
+  var el = e.target, name = el.name;
+  if (!name) return;
+  if (el.type === 'radio') S.a[name] = ROWS[name][+el.value][0];
+  else if (el.type === 'checkbox') {
+    S.a[name] = [].slice.call(app.querySelectorAll('input[name="' + name + '"]:checked')).map(function (c) { return ROWS[name][+c.value][0]; });
+  } else S.a[name] = el.value;
+  var q = el.closest('.q'); if (q && q.classList.contains('bad')) check(name);
+  if (name === 'gym' || name === 'inj' || name === 'health') refreshBar();
+  save();
+}
+app.addEventListener('input', onField);
+app.addEventListener('change', onField);
+app.addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.unit) { S.bwUnit = b.dataset.unit; save(); render(); focusQ('bw'); return; }
+  var act = b.dataset.act;
+  if (act === 'pick') { S.lang = b.dataset.lang; S.step = 0; save(); render(); window.scrollTo(0, 0); }
+  if (act === 'restart') { S = { lang: null, step: 0, bwUnit: 'lb', a: {} }; save(); render(); return; }
+  if (act === 'lang') { S.lang = S.lang === 'en' ? 'fr' : 'en'; save(); render(); }
+  if (act === 'back') { S.step = Math.max(0, S.step - 1); save(); render(); window.scrollTo(0, 0); }
+  if (act === 'next') { if (checkAll()) { S.step++; save(); render(); window.scrollTo(0, 0); } }
+  if (act === 'send') { if (checkAll()) send(b); }
+});
+function refreshBar() {
+  var n = visible().length, bar = app.querySelector('.bar'), cnt = app.querySelector('.count');
+  if (!bar) return;
+  bar.innerHTML = Array.from({ length: n }, function (_, i) { return '<i class="' + (i <= S.step ? 'on' : '') + '"></i>'; }).join('');
+  cnt.textContent = t('step') + ' ' + (S.step + 1) + ' ' + t('of') + ' ' + n;
+}
+function check(name) {
+  var r = RULES[name] ? RULES[name]() : true, q = app.querySelector('[data-q="' + name + '"]');
+  if (!q) return true;
+  q.classList.toggle('bad', r !== true);
+  q.querySelector('.err').textContent = r === true ? '' : r;
+  return r === true;
+}
+function checkAll() {
+  var first = null;
+  Object.keys(RULES).forEach(function (n) { if (!check(n) && !first) first = n; });
+  if (first) focusQ(first);
+  return !first;
+}
+function focusQ(name) {
+  var q = app.querySelector('[data-q="' + name + '"]'); if (!q) return;
+  q.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  var i = q.querySelector('input,textarea'); if (i) i.focus({ preventScroll: true });
+}
+
+/* ---------- send to the Google Form ---------- */
+function payload() {
+  var a = S.a, id = FORM.ids, p = new URLSearchParams();
+  var steps = visible();
+  // Only answers from pages actually shown are sent, like the Google Form itself.
+  var shown = {}; steps.forEach(function (s) { RULES = {}; s.fields(); Object.keys(RULES).forEach(function (k) { shown[k] = true; }); });
+  shown.bw = true;
+  Object.keys(id).forEach(function (k) {
+    if (!shown[k]) return;
+    var v = a[k];
+    if (k === 'bw') { var n = parseFloat(String(v).replace(',', '.')); if (S.bwUnit === 'kg') n = n * 2.20462; v = String(Math.round(n * 10) / 10); }
+    if (Array.isArray(v)) v.forEach(function (x) { p.append('entry.' + id[k], x); });
+    else if (v != null && String(v).trim() !== '') p.append('entry.' + id[k], String(v).trim());
+  });
+  if (shown.year) { p.set('entry.' + id.year, String(parseInt(a.year, 10))); }
+  p.append('pageHistory', steps.map(function (s) { return s.page; }).join(','));
+  p.append('fvv', '1');
+  return p;
+}
+function send(btn) {
+  btn.disabled = true; btn.textContent = t('sending');
+  var body = payload();
+  window.__lastPayload = body.toString();
+  if (DRY) { console.log('[dry run]', decodeURIComponent(body.toString())); btn.disabled = false; btn.textContent = t('send'); return; }
+  if (PREVIEW) { S.done = true; S.preview = true; save(); render(); window.scrollTo(0, 0); return; }
+  fetch(FORM.url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
+    .then(function () { S.done = true; S.a = {}; save(); try { localStorage.removeItem(STORE); } catch (e) {} render(); window.scrollTo(0, 0); })
+    .catch(function () {
+      btn.disabled = false; btn.textContent = t('send');
+      var m = app.querySelector('.err-send'); m.textContent = t('sendErr'); m.hidden = false;
+    });
+}
+
+render();
+})();
+</script>
+</body>
+</html>
