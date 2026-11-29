@@ -195,7 +195,7 @@ textarea.note.wn{display:block;resize:none;overflow:hidden;font:inherit;font-siz
 textarea.note.wn:focus{max-height:none}
 textarea.note.wn.long:not(:focus){overflow-y:auto}
 .cnote{margin:0;font-size:13px;line-height:1.4;color:var(--muted);white-space:pre-line}
-.cnote b{font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-right:6px}
+.cnote b{display:block;margin-bottom:2px;font-family:var(--display);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
 .wncard{display:grid;gap:12px;padding:16px}
 .wncard h3{margin:0}
 .wnrecap{display:grid;gap:8px}
@@ -802,7 +802,7 @@ const STR = {
   ocSession:"OC session",ergSession:"PERG session",fTime:"Time",fDist:"Meters",fSpm:"SPM",fHr:"HR",fW:"Watts",addSet:"+ Add a set",yourSet:"Your set",
   typeFirst:"Type your time or distance first.",checkVal:"That number looks off. Type it again?",session:"Session",sesTime:"Total min",sesDist:"km",sesHr:"Avg HR",
   sesRpe:"How hard was it? (RPE)",sesLink:"Strava or Garmin link (optional)",saveSes:"Save session",updSes:"Update session",sesSaved:"Session saved",
-  load:"Load",loadHow:"Load = minutes × RPE",water:"On the water",sessionsWk:"Sessions this week",kmWk:"km this week",pNoteFree:"What did you do? (optional)",wnMine:"Your notes (optional)",wnTitle:"Workout notes",wnDay:"How did today go? Anything for your coach?",wnEmpty:"Notes you add on each exercise show up here.",wnCoach:"Coach",
+  load:"Load",loadHow:"Load = minutes × RPE",water:"On the water",sessionsWk:"Sessions this week",kmWk:"km this week",pNoteFree:"What did you do? (optional)",wnMine:"Your notes (optional)",wnTitle:"Workout notes",wnDay:"How did today go? Anything for your coach?",wnEmpty:"Notes you add on each exercise show up here.",wnCoach:"Marti’s notes",
   logHint:"Log each set from your watch: time, meters, stroke rate (SPM), heart rate. Leave blank what you don't have.",badLink:"Paste a full link that starts with https://",
   shotBtn:"Fill from a screenshot",shotTip:"Works best with the Laps screen (Garmin Connect or Strava). The app fills your sets, you check them.",shotReading:"Reading your screenshot…",shotTitle:"From your screenshot",shotFill:"Fill in my sets",shotCancel:"Cancel",shotNoLap:"no lap found",
   shotNoSets:"No interval laps found, so only the session totals. Next time, press Lap at each interval.",shotAuto:d=>`Your watch made a lap every ${d} on its own, so your intervals aren’t in the laps: only the session totals. Next time, press Lap at each interval.`,
@@ -818,7 +818,7 @@ const STR = {
   ocSession:"Séance OC",ergSession:"Séance PERG",fTime:"Temps",fDist:"Mètres",fSpm:"Cad.",fHr:"FC",fW:"Watts",addSet:"+ Ajouter une série",yourSet:"Ta série",
   typeFirst:"Écris ton temps ou ta distance d’abord.",checkVal:"Ce chiffre semble bizarre. Réessaie ?",session:"Séance",sesTime:"Min totales",sesDist:"km",sesHr:"FC moy.",
   sesRpe:"C’était dur comment ? (RPE)",sesLink:"Lien Strava ou Garmin (optionnel)",saveSes:"Enregistrer la séance",updSes:"Mettre à jour la séance",sesSaved:"Séance enregistrée",
-  load:"Charge",loadHow:"Charge = minutes × RPE",water:"Sur l’eau",sessionsWk:"Séances cette semaine",kmWk:"km cette semaine",pNoteFree:"Qu’as-tu fait ? (optionnel)",wnMine:"Tes notes (optionnel)",wnTitle:"Notes de la séance",wnDay:"Comment s’est passée la séance ? Quelque chose à dire à ton coach ?",wnEmpty:"Les notes que tu ajoutes à chaque exercice apparaissent ici.",wnCoach:"Coach",
+  load:"Charge",loadHow:"Charge = minutes × RPE",water:"Sur l’eau",sessionsWk:"Séances cette semaine",kmWk:"km cette semaine",pNoteFree:"Qu’as-tu fait ? (optionnel)",wnMine:"Tes notes (optionnel)",wnTitle:"Notes de la séance",wnDay:"Comment s’est passée la séance ? Quelque chose à dire à ton coach ?",wnEmpty:"Les notes que tu ajoutes à chaque exercice apparaissent ici.",wnCoach:"Notes de Marti",
   logHint:"Note chaque série avec ta montre : temps, mètres, cadence, fréquence cardiaque. Laisse vide ce que tu n’as pas.",badLink:"Colle un lien complet qui commence par https://",
   shotBtn:"Remplir avec une capture",shotTip:"Ça marche mieux avec l’écran des tours (Laps) de Garmin Connect ou Strava. L’app remplit tes séries, tu vérifies.",shotReading:"Lecture de ta capture…",shotTitle:"Selon ta capture",shotFill:"Remplir mes séries",shotCancel:"Annuler",shotNoLap:"aucun tour trouvé",
   shotNoSets:"Aucun intervalle trouvé dans les tours, donc seulement les totaux. La prochaine fois, appuie sur Lap à chaque intervalle.",shotAuto:d=>`Ta montre a fait un tour automatique à chaque ${d}, donc tes intervalles n’y sont pas : seulement les totaux. La prochaine fois, appuie sur Lap à chaque intervalle.`,
