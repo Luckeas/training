@@ -2877,7 +2877,10 @@ function applyLive(data){
     if(f.set&&q.log){S.logs[f.set]=q.log;
       // A set logged before the latest program arrived is sent with the latest prescription, so it never undoes a coach's edit.
       const st=setOf(f.set);if(st)q.value=cellValue(st,q.log)}
-    if(f.note!=null&&q.note!=null)S.notes[f.note]=q.note;
+    if(f.note!=null&&q.note!=null){S.notes[f.note]=q.note;
+      // A note typed in the old single box, not sent yet: it becomes the cell's text, so the next save keeps it.
+      const [ww,dd,ii]=f.note.split("|");const it=WEEKS[ww-1].days.find(x=>x.day===dd).items[+ii];const sp=pcNoteSplit(q.note);
+      it.note=q.note;it.coachNote=sp.coach;if(sp.ath)S.wnote[f.note]=sp.ath}
     if(f.note!=null&&q.wnote!=null){S.wnote[f.note]=q.wnote;const [ww,dd,ii]=f.note.split("|");const it=WEEKS[ww-1].days.find(x=>x.day===dd).items[+ii];q.value=pcNoteJoin(wnCoach(it),q.wnote)}}
   WEEKS.forEach(w=>w.days.forEach(d=>{if(d.dnote)S.dnote[`${w.week}|${d.day}`]=d.dnote}));
   for(const q of Object.values(S.queue||{})){if(q.dnote==null||q.col!==15)continue;const W=WEEKS.find(x=>x.tab===q.tab);if(!W)continue;
