@@ -1079,7 +1079,7 @@ function lastTime(name,wn,dn){const k=exKey(name);
     if(w===wn){const at=days.findIndex(x=>x.day===dn);days=at<0?[]:days.slice(0,at)}
     for(const d of [...days].reverse()){let found=null;d.items.forEach((it,i)=>{if(found||exKey(it.name)!==k)return;
       const sets=(it.sets||[]).map((_,s)=>S.logs[keyOf(w,d.day,i,s)]).filter(v=>v&&v.done&&(v.wt||v.reps));
-      if(sets.length)found={w,day:d.day,sets}});if(found)return found}}
+      if(sets.length)found={w,day:d.day,sets,toMax:(it.sets||[]).some(x=>isToMax(x.reps))}});if(found)return found}}
   return null}
 function dayStatus(w,d){const day=WEEKS[w-1].days.find(x=>x.day===d);if(S.days[`${w}|${d}`])return "done";
   if(isPaddleDay(day)){const p=`${w}|${d}|`;return Object.keys(S.pc).some(k=>k.startsWith(p)&&S.pc[k]&&S.pc[k].done)?"part":"none"}
@@ -1278,8 +1278,8 @@ function viewWorkout(wn,dn){
 }
 const CORE_LOADED=/cable|pallof|woodchop|landmine|plate|weight|med ?ball|\bdbs?\b|dumbb?ell|\bkbs?\b|kettle|barbell|carry|sandbag|backpack|machine|hyper|pull-?through|\brow\b|russian/i;
 /* Pre-filled weight box, in order: bodyweight exercise → "BW 128"; a number in the sheet ("110", "+15 lb") →
-   that number (a "~" in front is fine: "~125 lb" → 125); a % of 1RM with a logged history → % × est. max, rounded to 5; no number or % → what was lifted
-   on the same set last time; otherwise empty. (Last time used to beat the %, so a heavy single could show on a set of 5.)
+   that number (a "~" in front is fine: "~125 lb" → 125); a % of 1RM with a logged history → % × est. max, rounded to 5; any other load with a weight
+   in it ("~20 lb each") → that weight; no number or % → what was lifted on the same set last time; otherwise empty. (Last time used to beat the %, so a heavy single could show on a set of 5.)
    Sets done to max (Max, AMRAP, conti, or a time like 40s) never pre-fill reps: the athlete types what they got. */
 const isToMax=r=>/\d+\s*(?:s|sec|secs|seconds?)\b|amrap|\bmax\b|conti/i.test(String(r||""));
 function wtPick(s,p,rm,prevSet){
@@ -1292,6 +1292,8 @@ function wtPick(s,p,rm,prevSet){
   // A range like "155-165 lb": start at the low end.
   const g=L.match(/^[~≈]?\s*(\d+(?:\.\d+)?)\s*[-–]\s*\d+(?:\.\d+)?\s*(?:lbs?|kg)?$/i);if(g)return g[1];
   if(p&&rm)return String(r5(rm*p));
+  // Any other load with a weight in it ("~20 lb each", "65 lb test weight"): that weight, not last time's.
+  const any=L.match(/(\d+(?:\.\d+)?)\s*(?:lbs?|kg)\b/i);if(any)return any[1];
   if(prevSet&&prevSet.wt)return String(prevSet.wt);
   return T("lb");
 }
@@ -1322,7 +1324,9 @@ function exCard(wn,dn,it,i){
     const v=S.logs[keyOf(wn,dn,i,si)]||{};const p=pctOf(s.load);
     const sug=p&&rm?`<em>≈ ${r5(rm*p)} ${T("lb")}</em>`:"";
     const loadTxt=s.load&&s.load!=="BW"?esc(s.load.replace(" of 1RM"," 1RM")):(s.load==="BW"?"Bodyweight":"");
-    const prevSet=last?.sets[si];
+    // Last time only pre-fills when it was the same kind of set: a 30 s / AMRAP / Max set never sets the weight
+    // of a normal set, and the other way round.
+    const prevSet=last&&last.toMax===(it.sets||[]).some(x=>isToMax(x.reps))?last.sets[si]:null;
     const parts=dropParts(s.reps),drop=parts.length>1,sr=drop?{...s,reps:parts[0]}:s;
     const dropRows=drop?parts.slice(1).map((part,di)=>{const dv=(v.drops||[])[di]||{},pd=(prevSet&&prevSet.drops||[])[di]||{};
       return `<div class="set drop ${v.done?"done":""}" data-k="${keyOf(wn,dn,i,si)}" data-di="${di}">
