@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Upper-Body Warm-Up · DB Speed</title>
+<meta name="description" content="Free upper-body warm-up for dragon boat paddlers: bands first for the rotator cuff, lats and triceps, then fewer bench warm-up sets.">
+<meta property="og:title" content="The Paddler's Upper-Body Warm-Up · DB Speed">
+<meta property="og:description" content="Bands first, then a few short sets on the bench. For push days and hard paddles. Free, in English and French.">
+<meta property="og:image" content="https://app.dbspeed.app/apple-touch-icon.png">
+<meta property="og:url" content="https://app.dbspeed.app/warm/">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* DB Speed "Scoreboard" look, copied from the pull-up guide so the guides match.
+   Layout: one 720px column. Welcome -> why -> bands first -> bench warm-up sets -> before a hard paddle -> train with me. */
+:root{
+  --bg:#121315; --surface:#1b1d20; --raised:#24272b; --line:#30343a;
+  --fg:#f3efe6; --muted:#9b9a93; --faint:#64666b; --accent:#e5482b; --good:#43c08a; --amber:#f2b233;
+  --display:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--body);-webkit-text-size-adjust:100%;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 calc(40px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;display:grid;gap:40px}
+
+/* draft banner (preview only) */
+.draft{max-width:720px;margin:14px auto 0;border:1px dashed var(--amber);border-radius:12px;padding:12px 14px;color:var(--amber);font-size:14px;display:grid;gap:6px}
+.draft b{font:800 15px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.draft ol{margin:0;padding-left:18px;display:grid;gap:3px}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.top .in{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font:800 18px/1 var(--display);letter-spacing:.08em;text-decoration:none}
+.brand b{color:var(--accent);font-weight:800}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:600 14px var(--body);padding:8px 14px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+
+/* type */
+.eyebrow{font:700 14px/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(44px,9vw,72px);line-height:1;letter-spacing:.005em}
+h2{font-weight:800;font-size:clamp(30px,5.6vw,40px);line-height:1;letter-spacing:.01em}
+h3{font-weight:700;font-size:23px;line-height:1.05;letter-spacing:.02em}
+p{margin:0}
+.lead{font-size:18px;line-height:1.5;max-width:62ch}
+.muted{color:var(--muted)}
+section{display:grid;gap:16px}
+.head{display:grid;gap:8px}
+.lab{font:700 14px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+
+/* welcome (people arriving from the PULL DM) */
+.welcome{margin-top:24px;display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;padding:18px}
+.welcome h2{font-size:clamp(28px,5.4vw,36px)}
+.steps2{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps2 li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.steps2 .n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font:800 16px/1 var(--display)}
+.steps2 b{display:block;font:800 19px/1.15 var(--display);letter-spacing:.03em;text-transform:uppercase;margin-bottom:2px}
+.mail{display:grid;gap:10px;margin-top:4px}
+.mail .line{display:flex;gap:8px;flex-wrap:wrap}
+input[type=email]{flex:1 1 220px;min-width:0;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:48px;font:500 16px var(--body);padding:10px 12px}
+.consent{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:14px;color:var(--muted);align-items:start}
+.consent input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ok{font-weight:600;color:var(--good)}
+.err{font-weight:600;color:var(--accent)}
+
+/* hero */
+.hero{display:grid;gap:18px}
+.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px}
+.score .side{display:grid;gap:6px}
+.score .side:last-child{text-align:right}
+.score .lbl{font:700 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.score .big{font:800 clamp(64px,15vw,104px)/.82 var(--display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.score .arrow{font:800 34px/1 var(--display);color:var(--faint);padding-bottom:14px}
+.score .bars{grid-column:1/-1;display:grid;gap:6px;margin-top:6px}
+.score .bars i{display:block;height:10px;border-radius:3px;background:var(--raised)}
+.score .bars i b{display:block;height:100%;border-radius:3px}
+.score .bars i:first-child b{width:2%;background:var(--muted)}
+.score .bars i:last-child b{width:100%;background:var(--accent)}
+.by{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+.by b{color:var(--fg);font-weight:600}
+.jump{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.jump a{display:flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;font:600 15px var(--body);min-height:40px}
+.jump a span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--raised);font:800 14px/1 var(--display);color:var(--accent)}
+.jump a em{font-style:normal}
+
+/* calculator */
+.calc{display:grid;gap:14px}
+form{display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:460px){.row2{grid-template-columns:1fr}}
+.inp{display:grid;gap:6px;min-width:0}
+input[type=text]{width:100%;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:48px;font:700 24px/1 var(--display);letter-spacing:.02em;padding:10px 12px;font-variant-numeric:tabular-nums}
+.example{font-size:14px;color:var(--accent);font-weight:600}
+.private{font-size:13px;color:var(--muted)}
+.result{display:grid;gap:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.stats{grid-template-columns:1fr 1fr}.stats .lvlbox{grid-column:1/-1;order:-1}}
+.stat{background:var(--raised);border-radius:12px;padding:12px 14px;display:grid;gap:6px;align-content:start}
+.stat .k{font:700 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font:800 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.lvlbox .v{color:var(--accent);text-transform:uppercase}
+.lvlbox .note{font-size:14px;color:var(--muted)}
+.ladder{display:grid;gap:6px}
+.rung{display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+@media (max-width:440px){.rung{grid-template-columns:112px minmax(0,1fr) 58px;gap:8px}}
+.rung .n{font:700 15px/1.1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.rung .bar{height:12px;background:var(--raised);border-radius:3px;overflow:hidden}
+.rung .bar i{display:block;height:100%;background:var(--faint);border-radius:3px;transition:width .3s ease}
+.rung .v{text-align:right;font-weight:600;color:var(--muted);white-space:nowrap}
+.rung.hit .n,.rung.hit .v{color:var(--fg)}
+.rung.hit .bar i{background:var(--fg)}
+.rung.cur .n{color:var(--accent)}
+.rung.cur .bar i{background:var(--accent)}
+.gap{font-weight:600}
+.gap b{color:var(--accent);font-variant-numeric:tabular-nums}
+.share{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.share .line{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.share code{flex:1 1 260px;font:500 14px/1.4 var(--body);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+
+/* why */
+.why{border-left:3px solid var(--accent);padding:4px 0 4px 16px;display:grid;gap:8px}
+
+/* the three levels */
+.levers{display:grid;gap:14px}
+.lever{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px}
+.lever .no{font:800 40px/.9 var(--display);color:var(--faint);font-variant-numeric:tabular-nums}
+.lever.twist{border-color:var(--accent)}
+.lever.twist .no{color:var(--accent)}
+.lever .body{display:grid;gap:10px;min-width:0}
+.chip{display:inline-block;font:800 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#fff;padding:6px 9px;border-radius:6px}
+.how{background:var(--raised);border-radius:10px;padding:12px 14px;display:grid;gap:4px}
+.how .k{font:700 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:440px){.lever{grid-template-columns:1fr}.lever .no{font-size:34px}}
+
+/* the long road */
+.secret{background:var(--fg);color:var(--bg);border-radius:16px;padding:22px 20px;display:grid;gap:12px}
+.secret h2{font-size:clamp(34px,6.4vw,48px)}
+.secret .lead{color:var(--bg)}
+.secret ul{margin:0;padding-left:20px;display:grid;gap:6px;color:#3b3c40}
+.secret ul b{color:var(--bg)}
+.secret .eyebrow{color:var(--accent)}
+
+/* plan */
+.weektabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px}
+.weektabs button{background:none;border:0;border-radius:8px;color:var(--muted);font:800 19px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;padding:9px 4px;min-height:52px;cursor:pointer;display:grid;gap:4px;justify-items:center;align-content:center}
+.weektabs button small{font:600 11px/1 var(--body);letter-spacing:0;text-transform:none}
+.weektabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.wknote{font-weight:600}
+.wknote b{color:var(--accent)}
+.dcard{display:grid;gap:8px}
+.dhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dnum{font:800 34px/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.pill{font:800 14px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:6px}
+.pill.heavy{background:var(--accent);color:#fff}
+.pill.medium{background:var(--amber);color:#1a1405}
+.pill.light{background:var(--good);color:#06150e}
+.purpose{color:var(--muted)}
+.ex{list-style:none;margin:4px 0 0;padding:0;display:grid}
+.ex li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.exhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;font:700 12px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.exn{font-weight:600;min-width:0}
+.exn small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.sx{font:800 24px/1 var(--display);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.ex li.main .sx{color:var(--accent)}
+@media (max-width:440px){.sx{font-size:21px}}
+.week5{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--good);border-radius:12px;padding:14px 16px}
+.tips{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--muted)}
+.tips li span{color:var(--fg)}
+
+/* exercises */
+.xl{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:x}
+.xl > li{counter-increment:x;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.xl > li::before{content:counter(x);font:800 30px/1 var(--display);color:var(--faint);font-variant-numeric:tabular-nums}
+.xl .body{display:grid;gap:6px;min-width:0}
+.xl h3{font-size:21px}
+.xl .for{font-size:13px;color:var(--muted)}
+.xl ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:15px}
+.xl li.fav{border-color:var(--accent)}
+.xl li.fav::before{color:var(--accent)}
+.rr{display:flex;flex-wrap:wrap;gap:6px}
+.rr span{font:600 13px/1 var(--body);border-radius:999px;padding:6px 10px;background:var(--raised);white-space:nowrap}
+.rr b{font:800 15px/1 var(--display);margin-right:4px}
+
+/* offers */
+.offers{display:grid;gap:12px}
+.offer{display:grid;gap:10px}
+.offer.main{background:var(--fg);color:var(--bg);border-color:var(--fg);padding:22px 20px;gap:14px}
+.offer.main .eyebrow{color:var(--accent)}
+.offer.main h3{font-size:clamp(28px,5.4vw,36px);line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:800 19px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:14px 20px;min-height:48px;border-radius:12px;background:var(--accent);color:#fff;border:2px solid var(--accent);justify-self:start;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--fg)}
+.feats{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.feats li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.feats svg{width:28px;height:28px;flex:none}
+.feats b{display:block;font:800 19px/1.1 var(--display);letter-spacing:.03em;text-transform:uppercase;margin-bottom:2px}
+.feats span{color:#3b3c40}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.textlink{font-weight:600;color:var(--bg);text-underline-offset:3px;justify-self:start}
+.offer.main .fine{color:#4a4b4f;font-size:14px}
+.more p{margin:0}
+.more.small{display:grid;gap:6px;font-size:14px;color:var(--muted);padding:0 4px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px}
+.modes button{background:none;border:0;border-radius:8px;color:var(--muted);font:600 14px/1.2 var(--body);padding:10px 6px;min-height:44px;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.row3{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:12px;align-items:end}
+@media (max-width:520px){.row3{grid-template-columns:1fr 1fr}.row3 .inp:last-child{grid-column:1/-1}}
+select{width:100%;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:48px;font:600 16px var(--body);padding:10px 12px}
+.est{font-weight:600;margin:0}
+.est b{color:var(--accent);font:800 24px/1 var(--display);font-variant-numeric:tabular-nums}
+.more b{color:var(--accent)}
+.more a{color:inherit;text-underline-offset:3px}
+
+/* notes */
+.notes{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:8px;font-size:14px;color:var(--muted);max-width:68ch}
+.foot{font:700 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+@media (prefers-reduced-motion:reduce){.rung .bar i{transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.rule{background:var(--fg);color:var(--bg);border-radius:16px;padding:22px 20px;display:grid;gap:10px}
+.rule .eyebrow{color:var(--accent)}
+.rule h3{font-size:clamp(26px,5vw,32px);line-height:1}
+.rule p{color:#3b3c40}
+.ramp{list-style:none;margin:0;padding:0;display:grid}
+.ramp li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.ramp li:first-child{border-top:0}
+.ramp .w{font:800 22px/1 var(--display);font-variant-numeric:tabular-nums}
+.ramp .r{font:800 22px/1 var(--display);color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.ramp li.work .w,.ramp li.work .r{color:var(--accent)}
+.ramp small{display:block;font:400 13px/1.3 var(--body);color:var(--muted);margin-top:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+.bad{border-left:3px solid var(--faint)}
+.good{border-left:3px solid var(--accent)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="#h1">DB <b>SPEED</b></a>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button type="button" id="langEn" aria-pressed="true">English</button>
+      <button type="button" id="langFr" aria-pressed="false">Français</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="welcome" aria-labelledby="h-welcome">
+    <p class="eyebrow" data-t="wEye">Here's your warm-up</p>
+    <h2 id="h-welcome" data-t="wH">Thanks for grabbing my upper-body warm-up</h2>
+    <p class="muted" data-t="wP">It takes about 10 minutes. Do part 1 before every push day, and before a hard paddle.</p>
+  </section>
+
+  <section class="hero" aria-labelledby="h1">
+    <p class="eyebrow" data-t="heroEye">Free guide · Upper-body warm-up</p>
+    <h1 id="h1" data-t="h1">Warm up the right way for bench and paddling</h1>
+    <p class="lead" data-t="lead">Most paddlers warm up backwards: too little where it matters, and too much where it doesn't. They skip the rotator cuff, then do so many warm-up sets on the bench that they're tired before the real work starts. This is the warm-up I give the paddlers I coach.</p>
+    <p class="by"><b>Martin Shih · DB Speed</b><span data-t="cred1">Team Canada Premier world champion</span><span data-t="cred2">Strength coach of 22 Dragons, CCWC gold</span></p>
+    <ul class="jump">
+      <li><a href="#bands"><span>1</span><em data-t="nav1">Bands first</em></a></li>
+      <li><a href="#sets"><span>2</span><em data-t="nav2">Bench warm-up sets</em></a></li>
+      <li><a href="#paddle"><span>3</span><em data-t="nav3">Before a hard paddle</em></a></li>
+      <li><a href="#coach"><span>4</span><em data-t="nav4">Train with me</em></a></li>
+    </ul>
+  </section>
+
+  <section class="why" aria-labelledby="h-why">
+    <h3 id="h-why" data-t="whyH">Why the rotator cuff?</h3>
+    <p data-t="whyP">Most paddlers I coach are tight and undertrained there. If it goes in cold, it's a recipe for disaster, on the bench and in the boat. I've coached paddlers who came in with nagging shoulder or pec pain on bench and were sidelined for months. We changed their warm-up, and they haven't had a problem since.</p>
+  </section>
+
+  <section id="bands" aria-labelledby="h-bands">
+    <div class="head">
+      <p class="eyebrow" data-t="s1eye">1 · Bands first</p>
+      <h2 id="h-bands" data-t="s1h">Wake up the rotator cuff, the lats and the triceps</h2>
+      <p class="muted" data-t="s1p">Use a light band. About 2 sets of 10 to 15 of each.</p>
+    </div>
+    <div class="rule">
+      <p class="eyebrow" data-t="keyEye">The key</p>
+      <h3 data-t="keyH">Intention</h3>
+      <p data-t="keyP">Don't just go through the motions. On the external rotations, hold the contraction until you feel a deep burn inside your shoulder, right in the rotator cuff. That's how you know it's warm and ready for quality sets.</p>
+    </div>
+    <ol class="xl">
+      <li class="fav"><div class="body"><h3 data-t="x1h">External rotation, elbows up</h3><span class="for" data-t="x1f">Rotator cuff</span><ul><li data-t="x1a">Hold the band in both hands in front of you, elbows bent at 90°.</li><li data-t="x1b">Rotate both hands out and hold the contraction.</li></ul><div class="rr"><span><b>2 × 10–15</b><em data-t="hold">hold it</em></span></div></div></li>
+      <li><div class="body"><h3 data-t="x2h">External rotation, elbows down</h3><span class="for" data-t="x2f">Rotator cuff</span><ul><li data-t="x2a">Same thing with your elbows down in front of you, still at 90°.</li></ul><div class="rr"><span><b>2 × 10–15</b><em data-t="hold">hold it</em></span></div></div></li>
+      <li><div class="body"><h3 data-t="x3h">One arm, band on a pole</h3><span class="for" data-t="x3f">Rotator cuff, one side at a time</span><ul><li data-t="x3a">Tie the band to a pole and rotate out with one arm. Lighter band, as fast as you can.</li></ul><div class="rr"><span><b>2 × 10–15</b><em data-t="each">each arm, fast</em></span></div></div></li>
+      <li><div class="body"><h3 data-t="x4h">Lat pushdown</h3><span class="for" data-t="x4f">Lats, a big part of the press</span><ul><li data-t="x4a">Push the band down with straight arms and get a deep squeeze in your lats.</li></ul><div class="rr"><span><b>2 × 10–15</b><em data-t="squeeze">squeeze</em></span></div></div></li>
+      <li><div class="body"><h3 data-t="x5h">Triceps</h3><span class="for" data-t="x5f">Triceps</span><ul><li data-t="x5a">Band triceps extensions, fast.</li></ul><div class="rr"><span><b>2 × 10–15</b><em data-t="fast">fast</em></span></div></div></li>
+      <li><div class="body"><h3 data-t="x6h">Arm swings</h3><span class="for" data-t="x6f">Loosen everything up</span><ul><li data-t="x6a">A few rounds, until your shoulders feel warm.</li></ul></div></li>
+    </ol>
+  </section>
+
+  <section id="sets" aria-labelledby="h-sets">
+    <div class="head">
+      <p class="eyebrow" data-t="s2eye">2 · Bench warm-up sets</p>
+      <h2 id="h-sets" data-t="s2h">Don't burn out before the real work</h2>
+      <p class="muted" data-t="s2p">Because the bands did the work up front, the bench itself only takes a few sets to warm up.</p>
+    </div>
+    <div class="two">
+      <div class="card bad"><p class="lab" data-t="badH">What most people do</p><p data-t="badP">Set after set of 10 to 12. By the first working set they've already done a full workout. That's junk volume, and it takes quality away from the sets that matter.</p></div>
+      <div class="card good"><p class="lab" data-t="goodH">What my athletes do</p><p data-t="goodP">The empty bar for as many reps as they need. Then fewer than 3 reps per set on the way up.</p></div>
+    </div>
+    <div class="card">
+      <p class="lab" data-t="ex1H">Example: working sets at 245 lb (my bench)</p>
+      <ul class="ramp">
+        <li><span class="w" data-t="bar">Bar<small>Lats tight, feet pushing into the floor</small></span><span class="r" data-t="aFew">a few</span></li>
+        <li><span class="w">135</span><span class="r">× 1–2</span></li>
+        <li><span class="w">225</span><span class="r">× 1</span></li>
+        <li class="work"><span class="w" data-t="work245">245 · working sets</span><span class="r">&nbsp;</span></li>
+      </ul>
+      <p class="muted" style="margin-top:10px" data-t="heavier">Going heavier, like 265? Add one more single around 250.</p>
+    </div>
+    <div class="card">
+      <p class="lab" data-t="ex2H">Example: a lighter bench</p>
+      <ul class="ramp">
+        <li><span class="w" data-t="bar2">Bar</span><span class="r" data-t="asNeeded">as many as you need</span></li>
+        <li><span class="w">95</span><span class="r">× 2</span></li>
+        <li><span class="w">115</span><span class="r">× 1</span></li>
+        <li class="work"><span class="w" data-t="workSets">Working sets</span><span class="r">&nbsp;</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="paddle" class="secret" aria-labelledby="h-paddle">
+    <p class="eyebrow" data-t="s3eye">3 · Before a hard paddle</p>
+    <h2 id="h-paddle" data-t="s3h">Same bands, before you get in the boat</h2>
+    <p class="lead" data-t="s3p">Do part 1 before a hard paddling session too: the external rotations, the lat pushdowns and the arm swings. Your shoulders go in warm and ready to pull hard.</p>
+  </section>
+
+  <section id="coach" aria-labelledby="h-coach">
+    <div class="head">
+      <p class="eyebrow" data-t="s5eye">4 · Train with me</p>
+      <h2 id="h-coach" data-t="s5h">Train the rest with the DB Speed crew</h2>
+      <p class="muted" data-t="s5p">This guide covers your warm-up. DB Speed covers your whole season.</p>
+    </div>
+    <div class="offers">
+      <article class="card offer main">
+        <p class="eyebrow" data-t="o1eye">DB Speed membership</p>
+        <h3 data-t="o1h">Your program and your community, in one place</h3>
+        <ul class="feats">
+          <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#e5482b"></circle><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><p><b data-t="f1h">A full season of training</b><span data-t="f1p">Bench, pulling, legs and power, in the app. A new week every Monday, built around the race season, with suggested weights from your best logged sets.</span></p></li>
+          <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#e5482b"></circle><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><p><b data-t="f2h">The DB Speed community on Skool</b><span data-t="f2p">Post your lifts, ask questions and follow other paddlers' progress. Training is easier to keep up when your crew is watching.</span></p></li>
+          <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#e5482b"></circle><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><p><b data-t="f3h">Form Check Friday</b><span data-t="f3p">Film a lift, post it, and I send you video feedback.</span></p></li>
+          <li><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#e5482b"></circle><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg><p><b data-t="f4h">Add-ons coming</b><span data-t="f4p">PERG, OC and mobility, at no extra cost.</span></p></li>
+        </ul>
+        <p class="fine" data-t="o1fine">First 7 days free.</p>
+        <div class="btns"><a class="btn" href="https://app.dbspeed.app/join" target="_blank" rel="noopener" data-t="o1btn">Start your free week</a></div>
+      </article>
+      <div class="more small">
+        <p data-t="o3"><b>1:1 coaching:</b> a program built around you, with every lift reviewed on video. DM me DBSPEED on Instagram.</p>
+        <p data-t="o4"><b>Captains and coaches:</b> gym programs for whole crews, like the Immortals. Email hello@dbspeed.app.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="notes">
+    <p data-t="n1">I'm not a physio. If you already have shoulder pain or an injury, see one before you start. This warm-up is for prevention.</p>
+    <p class="foot">DB Speed · Montréal · dbspeed.app</p>
+  </footer>
+</main>
+
+<script>
+(function(){
+var FR={
+wEye:"Voici ton échauffement",wH:"Merci d'avoir demandé mon échauffement du haut du corps",wP:"Ça prend environ 10 minutes. Fais la partie 1 avant chaque journée de poussée, et avant une sortie difficile sur l'eau.",
+heroEye:"Guide gratuit · Échauffement du haut du corps",h1:"Bien t'échauffer pour le développé couché et la pagaie",
+lead:"La plupart des pagayeurs s'échauffent à l'envers : trop peu là où ça compte, et trop là où ça ne compte pas. Ils sautent la coiffe des rotateurs, puis font tellement de séries d'échauffement au développé couché qu'ils sont fatigués avant le vrai travail. C'est l'échauffement que je donne aux pagayeurs que j'entraîne.",
+cred1:"Champion du monde Premier avec Équipe Canada",cred2:"Préparateur physique des 22 Dragons, or aux CCWC",
+nav1:"Les élastiques d'abord",nav2:"Séries d'échauffement",nav3:"Avant une sortie difficile",nav4:"T'entraîner avec moi",
+whyH:"Pourquoi la coiffe des rotateurs?",whyP:"La plupart des pagayeurs que j'entraîne sont raides et pas assez entraînés à cet endroit. S'ils y vont à froid, c'est la recette d'un désastre, au développé couché comme dans le bateau. J'ai entraîné des pagayeurs qui arrivaient avec une douleur tenace à l'épaule ou au pectoral au développé couché, mis de côté pendant des mois. On a changé leur échauffement, et ils n'ont plus eu de problème depuis.",
+s1eye:"1 · Les élastiques d'abord",s1h:"Réveille la coiffe des rotateurs, les dorsaux et les triceps",s1p:"Prends un élastique léger. Environ 2 séries de 10 à 15 de chaque.",
+keyEye:"La clé",keyH:"L'intention",keyP:"Ne fais pas juste les mouvements. Aux rotations externes, tiens la contraction jusqu'à sentir une brûlure profonde à l'intérieur de l'épaule, directement dans la coiffe des rotateurs. C'est comme ça que tu sais qu'elle est réchauffée et prête pour des séries de qualité.",
+x1h:"Rotation externe, coudes en haut",x1f:"Coiffe des rotateurs",x1a:"Tiens l'élastique à deux mains devant toi, coudes pliés à 90°.",x1b:"Tourne les deux mains vers l'extérieur et tiens la contraction.",hold:"tiens-la",
+x2h:"Rotation externe, coudes en bas",x2f:"Coiffe des rotateurs",x2a:"La même chose avec les coudes en bas devant toi, toujours à 90°.",
+x3h:"Un bras, élastique sur un poteau",x3f:"Coiffe des rotateurs, un côté à la fois",x3a:"Attache l'élastique à un poteau et tourne vers l'extérieur avec un bras. Élastique plus léger, le plus vite possible.",each:"chaque bras, vite",
+x4h:"Tirage des dorsaux bras tendus",x4f:"Les dorsaux, une grande partie de la poussée",x4a:"Pousse l'élastique vers le bas, bras tendus, et serre fort les dorsaux.",squeeze:"serre",
+x5h:"Triceps",x5f:"Triceps",x5a:"Extensions des triceps avec élastique, vite.",fast:"vite",
+x6h:"Balancements des bras",x6f:"Pour tout délier",x6a:"Quelques rondes, jusqu'à ce que tes épaules soient réchauffées.",
+s2eye:"2 · Séries d'échauffement",s2h:"Ne t'épuise pas avant le vrai travail",s2p:"Comme les élastiques ont fait le travail d'avance, le développé couché ne prend que quelques séries pour se réchauffer.",
+badH:"Ce que la plupart font",badP:"Série après série de 10 à 12. À la première série de travail, ils ont déjà fait un entraînement complet. C'est du volume inutile, et ça enlève de la qualité aux séries qui comptent.",
+goodH:"Ce que mes athlètes font",goodP:"La barre vide pour autant de répétitions qu'il leur faut. Puis moins de 3 répétitions par série en montant.",
+ex1H:"Exemple : séries de travail à 245 lb (mon développé couché)",bar:"Barre<small>Dorsaux serrés, pieds qui poussent dans le sol</small>",aFew:"quelques-unes",work245:"245 · séries de travail",heavier:"Tu vas plus lourd, comme 265? Ajoute une répétition de plus vers 250.",
+ex2H:"Exemple : un développé couché plus léger",bar2:"Barre",asNeeded:"autant qu'il te faut",workSets:"Séries de travail",
+s3eye:"3 · Avant une sortie difficile",s3h:"Les mêmes élastiques, avant d'embarquer",s3p:"Fais la partie 1 avant une sortie difficile sur l'eau aussi : les rotations externes, le tirage des dorsaux et les balancements des bras. Tes épaules arrivent réchauffées et prêtes à tirer fort.",
+s5eye:"4 · T'entraîner avec moi",s5h:"Entraîne le reste avec l'équipe DB Speed",s5p:"Ce guide couvre ton échauffement. DB Speed couvre toute ta saison.",
+o1eye:"Abonnement DB Speed",o1h:"Ton programme et ta communauté, au même endroit",
+f1h:"Une saison complète d'entraînement",f1p:"Développé couché, tirage, jambes et puissance, dans l'application. Une nouvelle semaine chaque lundi, bâtie autour de la saison de course, avec des charges suggérées à partir de tes meilleures séries.",
+f2h:"La communauté DB Speed sur Skool",f2p:"Publie tes levées, pose tes questions et suis les progrès des autres pagayeurs. C'est plus facile de rester constant quand ton équipe te regarde.",
+f3h:"Form Check Friday",f3p:"Filme une levée, publie-la, et je t'envoie une rétroaction en vidéo.",
+f4h:"Des ajouts à venir",f4p:"PERG, OC et mobilité, sans frais supplémentaires.",
+o1fine:"Les 7 premiers jours sont gratuits.",o1btn:"Commence ta semaine gratuite",
+o3:"<b>Coaching 1:1 :</b> un programme bâti pour toi, avec chaque levée revue en vidéo. Écris-moi DBSPEED sur Instagram.",
+o4:"<b>Capitaines et entraîneurs :</b> des programmes de gym pour des équipes entières, comme les Immortals. Écrivez à hello@dbspeed.app.",
+n1:"Je ne suis pas physiothérapeute. Si tu as déjà une douleur à l'épaule ou une blessure, consulte un physio avant de commencer. Cet échauffement sert à prévenir."
+};
+var EN={}; var lang='en';
+document.querySelectorAll('[data-t]').forEach(function(el){ if(!(el.dataset.t in EN)) EN[el.dataset.t]=el.innerHTML; });
+function setLang(l){lang=l;var d=l==='fr'?FR:EN;document.querySelectorAll('[data-t]').forEach(function(el){var k=el.dataset.t;if(d[k]!=null) el.innerHTML=d[k];});
+  document.documentElement.lang=l;document.getElementById('langEn').setAttribute('aria-pressed',l==='en');document.getElementById('langFr').setAttribute('aria-pressed',l==='fr');}
+document.getElementById('langEn').addEventListener('click',function(){setLang('en');});
+document.getElementById('langFr').addEventListener('click',function(){setLang('fr');});
+if(/^#fr/i.test(location.hash)){setLang('fr');}
+})();
+</script>
+</body>
+</html>
