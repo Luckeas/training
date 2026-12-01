@@ -276,7 +276,7 @@ select{width:100%;color:var(--fg);background:var(--bg);border:1px solid var(--li
 
   <section class="hero" aria-labelledby="h1">
     <p class="eyebrow" data-t="heroEye">Free guide · Upper-body warm-up</p>
-    <h1 id="h1" data-t="h1">Warm up the right way for bench and paddling</h1>
+    <h1 id="h1" data-t="h1">Warm up in the right order for bench and paddling</h1>
     <p class="lead" data-t="lead">Most paddlers warm up backwards. They go straight to the bar and skip the muscles that support the press: the rotator cuff, the lats and the triceps. Then they do so many warm-up sets on the bench that they're tired before the real work starts. This is the warm-up I give the paddlers I coach.</p>
     <p class="by"><b>Martin Shih · DB Speed</b><span data-t="cred1">Team Canada Premier world champion</span><span data-t="cred2">Strength coach of 22 Dragons, CCWC gold</span></p>
     <ul class="jump">
@@ -306,8 +306,8 @@ select{width:100%;color:var(--fg);background:var(--bg);border:1px solid var(--li
     <ol class="xl">
       <li class="fav"><div class="body"><h3 data-t="x1h">External rotation, elbows up</h3><span class="for" data-t="x1f">Rotator cuff</span><ul><li data-t="x1a">Band in both hands, elbows up in front of you at shoulder height, like a front rack, bent at 90°.</li><li data-t="x1b">Rotate out and hold each rep for 1 to 2 seconds.</li></ul><div class="rr"><span><b>2 × 10–15</b><em data-t="hold">hold 1–2 s</em></span></div></div></li>
       <li><div class="body"><h3 data-t="x2h">External rotation, elbows at your sides</h3><span class="for" data-t="x2f">Rotator cuff</span><ul><li data-t="x2a">Same thing with your elbows down by your sides, still bent at 90°.</li></ul><div class="rr"><span><b>2 × 10–15</b><em data-t="hold">hold 1–2 s</em></span></div></div></li>
-      <li><div class="body"><h3 data-t="x3h">One arm, band on a pole</h3><span class="for" data-t="x3f">Rotator cuff, one side at a time</span><ul><li data-t="x3a">Tie the band to a pole and rotate out with one arm. An even lighter band than in 1 and 2, as fast as you can.</li></ul><div class="rr"><span><em data-t="each">each arm, fast</em></span></div></div></li>
-      <li><div class="body"><h3 data-t="x4h">Lat pushdown</h3><span class="for" data-t="x4f">Lats, a big part of the press</span><ul><li data-t="x4a">Band tied up high. Push it down with straight arms and squeeze your lats hard.</li></ul><div class="rr"><span><em data-t="squeeze">a few sets, squeeze</em></span></div></div></li>
+      <li><div class="body"><h3 data-t="x3h">One arm, band on a pole</h3><span class="for" data-t="x3f">Rotator cuff, one side at a time</span><ul><li data-t="x3a">Tie the band to a pole and rotate out with one arm. Use an even lighter band than in 1 and 2, and go fast.</li></ul><div class="rr"><span><em data-t="each">each arm, fast</em></span></div></div></li>
+      <li><div class="body"><h3 data-t="x4h">Lat pushdown</h3><span class="for" data-t="x4f">Lats, they support the press</span><ul><li data-t="x4a">Band tied up high. Push it down with straight arms and squeeze your lats hard.</li></ul><div class="rr"><span><em data-t="squeeze">a few fast sets</em></span></div></div></li>
       <li><div class="body"><h3 data-t="x5h">Triceps</h3><span class="for" data-t="x5f">Triceps</span><ul><li data-t="x5a">Band triceps extensions, fast.</li></ul><div class="rr"><span><em data-t="fast">a few fast sets</em></span></div></div></li>
       <li><div class="body"><h3 data-t="x6h">Arm swings</h3><span class="for" data-t="x6f">Loosen everything up</span><ul><li data-t="x6a">A few rounds, until your shoulders feel warm.</li></ul></div></li>
     </ol>
@@ -323,16 +323,6 @@ select{width:100%;color:var(--fg);background:var(--bg);border:1px solid var(--li
       <div class="card bad"><p class="lab" data-t="badH">What most people do</p><p data-t="badP">Set after set of 10 to 12. By the first working set they've already done a full workout. That's junk volume, and it takes quality away from the sets that matter.</p></div>
       <div class="card good"><p class="lab" data-t="goodH">What my athletes do</p><p data-t="goodP">The empty bar for as many reps as they need. Then fewer than 3 reps per set on the way up.</p></div>
     </div>
-    <div class="card calcw" id="rampcalc">
-      <p class="lab" data-t="cH">Build your warm-up</p>
-      <p class="muted" data-t="cP">Put in the weight of your first working set. You'll get your warm-up sets.</p>
-      <div class="cin">
-        <input type="text" inputmode="decimal" id="wkW" value="245" aria-label="Working weight" autocomplete="off">
-        <div class="modes unit" role="group" aria-label="Units"><button type="button" id="uLb" aria-pressed="true">lb</button><button type="button" id="uKg" aria-pressed="false">kg</button></div>
-      </div>
-      <ul class="ramp" id="rampOut" aria-live="polite"></ul>
-      <p class="muted" data-t="cNote">Every set is a percentage of your working weight. Fewer than 3 reps each, so you save your energy for the sets that count.</p>
-    </div>
     <div class="card">
       <p class="lab" data-t="ex1H">Example: how I warm up for working sets at 245&nbsp;lb</p>
       <ul class="ramp">
@@ -344,13 +334,23 @@ select{width:100%;color:var(--fg);background:var(--bg);border:1px solid var(--li
       <p class="muted" style="margin-top:10px" data-t="heavier">Going heavier, like 265? Add one more single around 250.</p>
     </div>
     <div class="card">
-      <p class="lab" data-t="ex2H">Example: a lighter bench</p>
+      <p class="lab" data-t="ex2H">Example: working sets at 135&nbsp;lb</p>
       <ul class="ramp">
-        <li><span class="w" data-t="bar2">Bar</span><span class="r" data-t="asNeeded">as many as you need</span></li>
+        <li><span class="w" data-t="bar2">Bar</span><span class="r" data-t="asNeeded">as needed</span></li>
         <li><span class="w">95</span><span class="r">× 2</span></li>
         <li><span class="w">115</span><span class="r">× 1</span></li>
-        <li class="work"><span class="w" data-t="workSets">Working sets</span><span class="r">&nbsp;</span></li>
+        <li class="work"><span class="w" data-t="workSets">135 · working sets</span><span class="r">&nbsp;</span></li>
       </ul>
+    </div>
+    <div class="card calcw" id="rampcalc">
+      <p class="lab" data-t="cH">Build your warm-up</p>
+      <p class="muted" data-t="cP">Put in the weight of your first working set. It goes by percentages, so it won't match my numbers to the pound. Same idea: fewer than 3 reps a set and no big jump at the top.</p>
+      <div class="cin">
+        <input type="text" inputmode="decimal" id="wkW" value="185" aria-label="Working weight" autocomplete="off">
+        <div class="modes unit" role="group" aria-label="Units"><button type="button" id="uLb" aria-pressed="true">lb</button><button type="button" id="uKg" aria-pressed="false">kg</button></div>
+      </div>
+      <ul class="ramp" id="rampOut" aria-live="polite"></ul>
+      <p class="muted" data-t="cNote">Every set is a percentage of your working weight. Fewer than 3 reps each, so you save your energy for the sets that count.</p>
     </div>
   </section>
 
@@ -396,7 +396,7 @@ select{width:100%;color:var(--fg);background:var(--bg);border:1px solid var(--li
 (function(){
 var FR={
 wEye:"Voici ton échauffement",wH:"Merci d'avoir demandé mon échauffement du haut du corps",wP:"Fais la partie 1 avant chaque journée de poussée et avant une sortie intense sur l'eau. Les jours de développé couché, enchaîne avec la partie 2.",
-heroEye:"Guide gratuit · Échauffement du haut du corps",h1:"Bien t'échauffer pour le développé couché et la pagaie",
+heroEye:"Guide gratuit · Échauffement du haut du corps",h1:"Échauffe-toi dans le bon ordre pour le développé couché et la pagaie",
 lead:"La plupart des pagayeurs s'échauffent à l'envers. Ils vont directement à la barre et oublient les muscles qui soutiennent la poussée : la coiffe des rotateurs, les dorsaux et les triceps. Puis ils font tellement de séries d'échauffement au développé couché qu'ils sont fatigués avant le vrai travail. C'est l'échauffement que je donne aux pagayeurs que j'entraîne.",
 cred1:"Champion du monde Premier avec Équipe Canada",cred2:"Préparateur physique des 22 Dragons, or aux CCWC",
 nav1:"Les élastiques d'abord",nav2:"Séries d'échauffement",nav3:"Avant une sortie intense",nav4:"T'entraîner avec moi",
@@ -405,40 +405,40 @@ s1eye:"1 · Les élastiques d'abord",s1h:"Réveille la coiffe des rotateurs, les
 keyEye:"La clé",keyH:"L'intention",keyP:"Ne fais pas les mouvements juste pour les faire. Aux rotations externes, tiens chaque répétition 1 à 2 secondes et sens une brûlure profonde à l'intérieur de l'épaule, directement dans la coiffe des rotateurs. C'est comme ça que tu sais qu'elle est réchauffée et prête pour des séries de qualité.",
 x1h:"Rotation externe, coudes en haut",x1f:"Coiffe des rotateurs",x1a:"L'élastique à deux mains, coudes levés devant toi à la hauteur des épaules, comme en front rack, pliés à 90°.",x1b:"Tourne vers l'extérieur et tiens chaque répétition 1 à 2 secondes.",hold:"tiens 1 à 2 s",
 x2h:"Rotation externe, coudes le long du corps",x2f:"Coiffe des rotateurs",x2a:"La même chose avec les coudes en bas, le long du corps, toujours pliés à 90°.",
-x3h:"Un bras, élastique sur un poteau",x3f:"Coiffe des rotateurs, un côté à la fois",x3a:"Attache l'élastique à un poteau et tourne vers l'extérieur avec un bras. Élastique encore plus léger qu'en 1 et 2, le plus vite possible.",each:"chaque bras, vite",
-x4h:"Tirage des dorsaux bras tendus",x4f:"Les dorsaux, une grande partie de la poussée",x4a:"Élastique attaché en hauteur. Pousse-le vers le bas, bras tendus, et contracte fort les dorsaux.",squeeze:"quelques séries, contracte",
+x3h:"Un bras, élastique sur un poteau",x3f:"Coiffe des rotateurs, un côté à la fois",x3a:"Attache l'élastique à un poteau et tourne vers l'extérieur avec un bras. Élastique encore plus léger qu'en 1 et 2, et va vite.",each:"chaque bras, vite",
+x4h:"Tirage des dorsaux bras tendus",x4f:"Les dorsaux, qui soutiennent la poussée",x4a:"Élastique attaché en hauteur. Pousse-le vers le bas, bras tendus, et contracte fort les dorsaux.",squeeze:"quelques séries rapides",
 x5h:"Triceps",x5f:"Triceps",x5a:"Extensions des triceps avec élastique, vite.",fast:"quelques séries rapides",
-x6h:"Balancements de bras",x6f:"Pour te dégourdir",x6a:"Quelques fois, jusqu'à ce que tes épaules soient réchauffées.",
+x6h:"Balancements de bras",x6f:"Pour te dégourdir",x6a:"Quelques rondes, jusqu'à ce que tes épaules soient réchauffées.",
 s2eye:"2 · Séries d'échauffement",s2h:"Ne t'épuise pas avant le vrai travail",s2p:"Comme les élastiques ont fait le travail d'avance, le développé couché ne prend que quelques séries pour se réchauffer.",
 badH:"Ce que la plupart font",badP:"Série après série de 10 à 12. À la première série de travail, ils ont déjà fait un entraînement complet. C'est du volume inutile, et ça enlève de la qualité aux séries qui comptent.",
 goodH:"Ce que mes athlètes font",goodP:"La barre vide pour autant de répétitions qu'il leur faut. Puis moins de 3 répétitions par série en montant.",
 ex1H:"Exemple : mon échauffement pour des séries de travail à 245&nbsp;lb",bar:"Barre<small>Dorsaux contractés, pieds qui poussent dans le sol</small>",aFew:"quelques-unes",work245:"245 · séries de travail",heavier:"Tu vas plus lourd, comme 265? Ajoute une autre série d'une seule répétition vers 250.",
-ex2H:"Exemple : un développé couché plus léger",bar2:"Barre",asNeeded:"autant qu'il te faut",workSets:"Séries de travail",
+ex2H:"Exemple : séries de travail à 135&nbsp;lb",bar2:"Barre",asNeeded:"au besoin",workSets:"135 · séries de travail",
 s3eye:"3 · Avant une sortie intense",s3h:"Les mêmes élastiques, avant d'embarquer",s3p:"Fais aussi la partie 1 avant une sortie intense sur l'eau, pour que tes épaules soient réchauffées et prêtes à pagayer fort.",
 s5eye:"4 · T'entraîner avec moi",s5h:"Entraîne le reste avec l'équipe DB Speed",s5p:"Ce guide couvre ton échauffement. DB Speed couvre toute ta saison.",
 o1eye:"Abonnement DB Speed",o1h:"Ton programme et ta communauté, au même endroit",
-f1h:"Une saison complète d'entraînement",f1p:"Développé couché, tirage, jambes et puissance, dans l'application. Une nouvelle semaine chaque lundi, bâtie autour de la saison de course, avec des charges suggérées à partir de tes meilleures séries.",
+f1h:"Une saison complète d'entraînement",f1p:"Développé couché, tirage, jambes et puissance, dans l'application. Une nouvelle semaine chaque lundi, bâtie autour de la saison de course, avec des charges suggérées à partir des meilleures séries que tu as enregistrées.",
 f2h:"La communauté DB Speed sur Skool",f2p:"Publie tes levées, pose tes questions et suis les progrès des autres pagayeurs. C'est plus facile de rester constant quand ton équipe te regarde.",
 f3h:"Form Check Friday",f3p:"Filme une levée, publie-la, et je t'envoie une rétroaction en vidéo.",
 f4h:"Des ajouts à venir",f4p:"PERG, OC et mobilité, sans frais supplémentaires.",
 o1fine:"Les 7 premiers jours sont gratuits.",o1btn:"Commence ta semaine gratuite",
 o3:"<b>Coaching 1:1 :</b> un programme bâti pour toi, avec chaque levée revue en vidéo. Écris-moi DBSPEED sur Instagram.",
 o4:"<b>Capitaines et entraîneurs :</b> des programmes de gym pour des équipes complètes, comme les Immortals. Écris à hello@dbspeed.app.",
-cH:"Bâtis ton échauffement",cP:"Entre la charge de ta première série de travail. Tu obtiens tes séries d'échauffement.",cNote:"Chaque série est un pourcentage de ta charge de travail. Moins de 3 répétitions chaque fois, pour garder ton énergie pour les séries qui comptent.",
+cH:"Bâtis ton échauffement",cP:"Entre la charge de ta première série de travail. Le calcul se fait en pourcentages, donc il ne donnera pas exactement mes charges. Même idée : moins de 3 répétitions par série et pas de gros saut à la fin.",cNote:"Chaque série est un pourcentage de ta charge de travail. Moins de 3 répétitions chaque fois, pour garder ton énergie pour les séries qui comptent.",
 n1:"Je ne suis pas physiothérapeute. Si tu as déjà une douleur à l'épaule ou une blessure, consulte un physio avant de commencer. Cet échauffement, c'est de la prévention."
 };
 var EN={}; var lang='en';
-var TX={en:{bar:"Bar",asMany:"as many as you need",tech:"Lats tight, feet pushing into the floor",work:"working sets",low:"Put in a weight heavier than the bar."},
-        fr:{bar:"Barre",asMany:"autant qu'il te faut",tech:"Dorsaux contractés, pieds qui poussent dans le sol",work:"séries de travail",low:"Entre une charge plus lourde que la barre."}};
+var TX={en:{bar:"Bar",asMany:"as needed",tech:"Lats tight, feet pushing into the floor",work:"working sets",low:"Put in a weight heavier than the bar.",high:"Check the number. That looks too heavy."},
+        fr:{bar:"Barre",asMany:"au besoin",tech:"Dorsaux contractés, pieds qui poussent dans le sol",work:"séries de travail",low:"Entre une charge plus lourde que la barre.",high:"Vérifie le chiffre. Ça semble trop lourd."}};
 var unit='lb';
 function rnd(x,st){return Math.round(x/st)*st;}
 function fmt(x){return (Math.round(x*10)/10).toString().replace('.',lang==='fr'?',':'.');}
 // Warm-up by percentages of the working weight (Martin, Dec 1): the usual online guideline
-// (bar, ~55%, ~75%, ~90%, e.g. aworkoutroutine.com) with Martin's low reps (fewer than 3 per set).
+// (bar, ~55%, ~75%, ~92%, e.g. aworkoutroutine.com; 92% so 300 gives his own 225, 275) with Martin's low reps (fewer than 3 per set).
 // Lighter benches (under 145 lb / 65 kg) take 2 steps at 70% and 85% (his 135 lb example: 95 x 2, 115 x 1).
 function rampOf(W,u){
   var bar=u==='lb'?45:20, st=u==='lb'?5:2.5, light=u==='lb'?145:65;
-  var plan=W<light?[[0.70,'2'],[0.85,'1']]:[[0.55,'2'],[0.75,'1'],[0.90,'1']];
+  var plan=W<light?[[0.70,'2'],[0.85,'1']]:[[0.55,'2'],[0.75,'1'],[0.92,'1']];
   var sets=[];
   plan.forEach(function(x){var w=rnd(W*x[0],st);
     if(w>bar && w<W && (!sets.length||w>sets[sets.length-1][0])) sets.push([w,x[1],x[0]]);});
@@ -448,21 +448,24 @@ function render(){
   var t=TX[lang], el=document.getElementById('rampOut'); if(!el) return;
   var raw=String(document.getElementById('wkW').value).replace(',','.').replace(/[^0-9.]/g,'');
   var W=parseFloat(raw), bar=unit==='lb'?45:20, max=unit==='lb'?800:360;
-  if(!(W>bar)||W>max){el.innerHTML='<li><span class="cwarn">'+t.low+'</span><span></span></li>';return;}
-  var h='<li><span class="w">'+t.bar+'<small>'+t.tech+'</small></span><span class="r">'+t.asMany+'</span></li>';
+  if(!raw){el.innerHTML='';return;}
+  if(!(W>bar)||W>max){el.innerHTML='<li><span class="cwarn">'+(W>max?t.high:t.low)+'</span><span></span></li>';return;}
+  var h='<li><span class="w">'+t.bar+'</span><span class="r">'+t.asMany+'</span></li>';
   rampOf(W,unit).forEach(function(x){h+='<li><span class="w">'+fmt(x[0])+'<small>'+Math.round(x[2]*100)+(lang==='fr'?'&nbsp;%':'%')+'</small></span><span class="r">× '+x[1]+'</span></li>';});
   h+='<li class="work"><span class="w">'+fmt(W)+' '+unit+' · '+t.work+'</span><span class="r">&nbsp;</span></li>';
   el.innerHTML=h;
 }
-function setUnit(u){ if(u===unit) return; var inp=document.getElementById('wkW'); var v=parseFloat(String(inp.value).replace(',','.'));
-  if(v>0){ inp.value = u==='kg' ? fmt(rnd(v/2.2046,2.5)) : fmt(rnd(v*2.2046,5)); }
+var typed=null;
+function setUnit(u){ if(u===unit) return; var inp=document.getElementById('wkW'); var v=parseFloat(String(inp.value).replace(',','.').replace(/[^0-9.]/g,''));
+  if(!typed && v>0) typed={v:v,u:unit};
+  if(typed){ inp.value = typed.u===u ? fmt(typed.v) : (u==='kg' ? fmt(rnd(typed.v/2.2046,2.5)) : fmt(rnd(typed.v*2.2046,5))); }
   unit=u; document.getElementById('uLb').setAttribute('aria-pressed',u==='lb'); document.getElementById('uKg').setAttribute('aria-pressed',u==='kg'); render(); }
-document.getElementById('wkW').addEventListener('input',render);
+document.getElementById('wkW').addEventListener('input',function(){typed=null;render();});
 document.getElementById('uLb').addEventListener('click',function(){setUnit('lb');});
 document.getElementById('uKg').addEventListener('click',function(){setUnit('kg');});
 document.querySelectorAll('[data-t]').forEach(function(el){ if(!(el.dataset.t in EN)) EN[el.dataset.t]=el.innerHTML; });
 function setLang(l){lang=l;var d=l==='fr'?FR:EN;document.querySelectorAll('[data-t]').forEach(function(el){var k=el.dataset.t;if(d[k]!=null) el.innerHTML=d[k];});
-  document.documentElement.lang=l;document.getElementById('langEn').setAttribute('aria-pressed',l==='en');document.getElementById('langFr').setAttribute('aria-pressed',l==='fr');render();}
+  document.documentElement.lang=l;document.title=l==='fr'?'Échauffement du haut du corps · DB Speed':'Upper-Body Warm-Up · DB Speed';document.getElementById('wkW').setAttribute('aria-label',l==='fr'?'Charge de travail':'Working weight');document.querySelector('.modes.unit').setAttribute('aria-label',l==='fr'?'Unités':'Units');document.getElementById('langEn').setAttribute('aria-pressed',l==='en');document.getElementById('langFr').setAttribute('aria-pressed',l==='fr');render();}
 document.getElementById('langEn').addEventListener('click',function(){setLang('en');});
 document.getElementById('langFr').addEventListener('click',function(){setLang('fr');});
 if(/^#fr/i.test(location.hash)){setLang('fr');}else{render();}
