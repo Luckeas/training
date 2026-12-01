@@ -331,7 +331,7 @@ select{width:100%;color:var(--fg);background:var(--bg);border:1px solid var(--li
         <div class="modes unit" role="group" aria-label="Units"><button type="button" id="uLb" aria-pressed="true">lb</button><button type="button" id="uKg" aria-pressed="false">kg</button></div>
       </div>
       <ul class="ramp" id="rampOut" aria-live="polite"></ul>
-      <p class="muted" data-t="cNote">Need one more set? Add it, just keep it under 3 reps.</p>
+      <p class="muted" data-t="cNote">Every set is a percentage of your working weight. Fewer than 3 reps each, so you save your energy for the sets that count.</p>
     </div>
     <div class="card">
       <p class="lab" data-t="ex1H">Example: how I warm up for working sets at 245&nbsp;lb</p>
@@ -424,7 +424,7 @@ f4h:"Des ajouts à venir",f4p:"PERG, OC et mobilité, sans frais supplémentaire
 o1fine:"Les 7 premiers jours sont gratuits.",o1btn:"Commence ta semaine gratuite",
 o3:"<b>Coaching 1:1 :</b> un programme bâti pour toi, avec chaque levée revue en vidéo. Écris-moi DBSPEED sur Instagram.",
 o4:"<b>Capitaines et entraîneurs :</b> des programmes de gym pour des équipes complètes, comme les Immortals. Écris à hello@dbspeed.app.",
-cH:"Bâtis ton échauffement",cP:"Entre la charge de ta première série de travail. Tu obtiens tes séries d'échauffement.",cNote:"Besoin d'une série de plus? Ajoute-la, mais garde-la sous 3 répétitions.",
+cH:"Bâtis ton échauffement",cP:"Entre la charge de ta première série de travail. Tu obtiens tes séries d'échauffement.",cNote:"Chaque série est un pourcentage de ta charge de travail. Moins de 3 répétitions chaque fois, pour garder ton énergie pour les séries qui comptent.",
 n1:"Je ne suis pas physiothérapeute. Si tu as déjà une douleur à l'épaule ou une blessure, consulte un physio avant de commencer. Cet échauffement, c'est de la prévention."
 };
 var EN={}; var lang='en';
@@ -433,21 +433,15 @@ var TX={en:{bar:"Bar",asMany:"as many as you need",tech:"Lats tight, feet pushin
 var unit='lb';
 function rnd(x,st){return Math.round(x/st)*st;}
 function fmt(x){return (Math.round(x*10)/10).toString().replace('.',lang==='fr'?',':'.');}
+// Warm-up by percentages of the working weight (Martin, Dec 1): the usual online guideline
+// (bar, ~55%, ~75%, ~90%, e.g. aworkoutroutine.com) with Martin's low reps (fewer than 3 per set).
+// Lighter benches (under 145 lb / 65 kg) take 2 steps at 70% and 85% (his 135 lb example: 95 x 2, 115 x 1).
 function rampOf(W,u){
-  var bar=u==='lb'?45:20, st=u==='lb'?5:2.5, margin=u==='lb'?15:7.5, gapMax=u==='lb'?25:12.5;
-  var plates=u==='lb'?[135,225,315,405,495]:[60,100,140,180,220];
+  var bar=u==='lb'?45:20, st=u==='lb'?5:2.5, light=u==='lb'?145:65;
+  var plan=W<light?[[0.70,'2'],[0.85,'1']]:[[0.55,'2'],[0.75,'1'],[0.90,'1']];
   var sets=[];
-  var m=plates.filter(function(p){return p<=W-margin;});
-  if(m.length===0){
-    var a=rnd(W*0.70,st), b=rnd(W*0.85,st);
-    if(a>bar) sets.push([a,'2']);
-    if(b>bar && b<W && (!sets.length||b>sets[sets.length-1][0])) sets.push([b,'1']);
-  } else {
-    if(m[0]/W>0.75){var c=rnd(W*0.6,st); if(c>bar) sets.push([c,'2']);}
-    m.forEach(function(p){sets.push([p,sets.length?'1':'1–2']);});
-    var last=sets[sets.length-1][0];
-    if(W-last>gapMax) sets.push([rnd(W-margin,st),'1']);
-  }
+  plan.forEach(function(x){var w=rnd(W*x[0],st);
+    if(w>bar && w<W && (!sets.length||w>sets[sets.length-1][0])) sets.push([w,x[1],x[0]]);});
   return sets;
 }
 function render(){
@@ -456,7 +450,7 @@ function render(){
   var W=parseFloat(raw), bar=unit==='lb'?45:20, max=unit==='lb'?800:360;
   if(!(W>bar)||W>max){el.innerHTML='<li><span class="cwarn">'+t.low+'</span><span></span></li>';return;}
   var h='<li><span class="w">'+t.bar+'<small>'+t.tech+'</small></span><span class="r">'+t.asMany+'</span></li>';
-  rampOf(W,unit).forEach(function(x){h+='<li><span class="w">'+fmt(x[0])+'</span><span class="r">× '+x[1]+'</span></li>';});
+  rampOf(W,unit).forEach(function(x){h+='<li><span class="w">'+fmt(x[0])+'<small>'+Math.round(x[2]*100)+(lang==='fr'?'&nbsp;%':'%')+'</small></span><span class="r">× '+x[1]+'</span></li>';});
   h+='<li class="work"><span class="w">'+fmt(W)+' '+unit+' · '+t.work+'</span><span class="r">&nbsp;</span></li>';
   el.innerHTML=h;
 }
