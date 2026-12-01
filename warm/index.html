@@ -247,6 +247,12 @@ select{width:100%;color:var(--fg);background:var(--bg);border:1px solid var(--li
 @media (max-width:560px){.two{grid-template-columns:1fr}}
 .bad{border-left:3px solid var(--faint)}
 .good{border-left:3px solid var(--accent)}
+.calcw{display:grid;gap:12px;border-top:3px solid var(--accent)}
+.cin{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.cin input{flex:1 1 140px;min-width:0;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:52px;font:800 30px/1 var(--display);letter-spacing:.02em;padding:8px 12px;font-variant-numeric:tabular-nums}
+.unit{grid-template-columns:repeat(2,minmax(0,1fr));flex:0 0 132px}
+.unit button{font:800 18px/1 var(--display);text-transform:uppercase;letter-spacing:.06em}
+.cwarn{color:var(--amber);font-weight:600}
 </style>
 </head>
 <body>
@@ -316,6 +322,16 @@ select{width:100%;color:var(--fg);background:var(--bg);border:1px solid var(--li
     <div class="two">
       <div class="card bad"><p class="lab" data-t="badH">What most people do</p><p data-t="badP">Set after set of 10 to 12. By the first working set they've already done a full workout. That's junk volume, and it takes quality away from the sets that matter.</p></div>
       <div class="card good"><p class="lab" data-t="goodH">What my athletes do</p><p data-t="goodP">The empty bar for as many reps as they need. Then fewer than 3 reps per set on the way up.</p></div>
+    </div>
+    <div class="card calcw" id="rampcalc">
+      <p class="lab" data-t="cH">Build your warm-up</p>
+      <p class="muted" data-t="cP">Put in the weight of your first working set. You'll get your warm-up sets.</p>
+      <div class="cin">
+        <input type="text" inputmode="decimal" id="wkW" value="245" aria-label="Working weight" autocomplete="off">
+        <div class="modes unit" role="group" aria-label="Units"><button type="button" id="uLb" aria-pressed="true">lb</button><button type="button" id="uKg" aria-pressed="false">kg</button></div>
+      </div>
+      <ul class="ramp" id="rampOut" aria-live="polite"></ul>
+      <p class="muted" data-t="cNote">Need one more set? Add it, just keep it under 3 reps.</p>
     </div>
     <div class="card">
       <p class="lab" data-t="ex1H">Example: how I warm up for working sets at 245&nbsp;lb</p>
@@ -408,15 +424,54 @@ f4h:"Des ajouts à venir",f4p:"PERG, OC et mobilité, sans frais supplémentaire
 o1fine:"Les 7 premiers jours sont gratuits.",o1btn:"Commence ta semaine gratuite",
 o3:"<b>Coaching 1:1 :</b> un programme bâti pour toi, avec chaque levée revue en vidéo. Écris-moi DBSPEED sur Instagram.",
 o4:"<b>Capitaines et entraîneurs :</b> des programmes de gym pour des équipes complètes, comme les Immortals. Écris à hello@dbspeed.app.",
+cH:"Bâtis ton échauffement",cP:"Entre la charge de ta première série de travail. Tu obtiens tes séries d'échauffement.",cNote:"Besoin d'une série de plus? Ajoute-la, mais garde-la sous 3 répétitions.",
 n1:"Je ne suis pas physiothérapeute. Si tu as déjà une douleur à l'épaule ou une blessure, consulte un physio avant de commencer. Cet échauffement, c'est de la prévention."
 };
 var EN={}; var lang='en';
+var TX={en:{bar:"Bar",asMany:"as many as you need",tech:"Lats tight, feet pushing into the floor",work:"working sets",low:"Put in a weight heavier than the bar."},
+        fr:{bar:"Barre",asMany:"autant qu'il te faut",tech:"Dorsaux contractés, pieds qui poussent dans le sol",work:"séries de travail",low:"Entre une charge plus lourde que la barre."}};
+var unit='lb';
+function rnd(x,st){return Math.round(x/st)*st;}
+function fmt(x){return (Math.round(x*10)/10).toString().replace('.',lang==='fr'?',':'.');}
+function rampOf(W,u){
+  var bar=u==='lb'?45:20, st=u==='lb'?5:2.5, margin=u==='lb'?15:7.5, gapMax=u==='lb'?25:12.5;
+  var plates=u==='lb'?[135,225,315,405,495]:[60,100,140,180,220];
+  var sets=[];
+  var m=plates.filter(function(p){return p<=W-margin;});
+  if(m.length===0){
+    var a=rnd(W*0.70,st), b=rnd(W*0.85,st);
+    if(a>bar) sets.push([a,'2']);
+    if(b>bar && b<W && (!sets.length||b>sets[sets.length-1][0])) sets.push([b,'1']);
+  } else {
+    if(m[0]/W>0.75){var c=rnd(W*0.6,st); if(c>bar) sets.push([c,'2']);}
+    m.forEach(function(p){sets.push([p,sets.length?'1':'1–2']);});
+    var last=sets[sets.length-1][0];
+    if(W-last>gapMax) sets.push([rnd(W-margin,st),'1']);
+  }
+  return sets;
+}
+function render(){
+  var t=TX[lang], el=document.getElementById('rampOut'); if(!el) return;
+  var raw=String(document.getElementById('wkW').value).replace(',','.').replace(/[^0-9.]/g,'');
+  var W=parseFloat(raw), bar=unit==='lb'?45:20, max=unit==='lb'?800:360;
+  if(!(W>bar)||W>max){el.innerHTML='<li><span class="cwarn">'+t.low+'</span><span></span></li>';return;}
+  var h='<li><span class="w">'+t.bar+'<small>'+t.tech+'</small></span><span class="r">'+t.asMany+'</span></li>';
+  rampOf(W,unit).forEach(function(x){h+='<li><span class="w">'+fmt(x[0])+'</span><span class="r">× '+x[1]+'</span></li>';});
+  h+='<li class="work"><span class="w">'+fmt(W)+' '+unit+' · '+t.work+'</span><span class="r">&nbsp;</span></li>';
+  el.innerHTML=h;
+}
+function setUnit(u){ if(u===unit) return; var inp=document.getElementById('wkW'); var v=parseFloat(String(inp.value).replace(',','.'));
+  if(v>0){ inp.value = u==='kg' ? fmt(rnd(v/2.2046,2.5)) : fmt(rnd(v*2.2046,5)); }
+  unit=u; document.getElementById('uLb').setAttribute('aria-pressed',u==='lb'); document.getElementById('uKg').setAttribute('aria-pressed',u==='kg'); render(); }
+document.getElementById('wkW').addEventListener('input',render);
+document.getElementById('uLb').addEventListener('click',function(){setUnit('lb');});
+document.getElementById('uKg').addEventListener('click',function(){setUnit('kg');});
 document.querySelectorAll('[data-t]').forEach(function(el){ if(!(el.dataset.t in EN)) EN[el.dataset.t]=el.innerHTML; });
 function setLang(l){lang=l;var d=l==='fr'?FR:EN;document.querySelectorAll('[data-t]').forEach(function(el){var k=el.dataset.t;if(d[k]!=null) el.innerHTML=d[k];});
-  document.documentElement.lang=l;document.getElementById('langEn').setAttribute('aria-pressed',l==='en');document.getElementById('langFr').setAttribute('aria-pressed',l==='fr');}
+  document.documentElement.lang=l;document.getElementById('langEn').setAttribute('aria-pressed',l==='en');document.getElementById('langFr').setAttribute('aria-pressed',l==='fr');render();}
 document.getElementById('langEn').addEventListener('click',function(){setLang('en');});
 document.getElementById('langFr').addEventListener('click',function(){setLang('fr');});
-if(/^#fr/i.test(location.hash)){setLang('fr');}
+if(/^#fr/i.test(location.hash)){setLang('fr');}else{render();}
 })();
 </script>
 </body>
