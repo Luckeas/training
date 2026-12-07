@@ -56,6 +56,13 @@ footer a{color:var(--muted)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .lang{color:var(--muted);font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 .lang:hover{color:var(--fg)}
+.cur-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cur-row[hidden]{display:none}
+.cur-label{color:var(--muted);font-size:14px}
+.cur{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.cur button{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.06em;text-transform:uppercase;border:0;border-radius:999px;padding:6px 16px;background:transparent;color:var(--muted);cursor:pointer}
+.cur button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.cur button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -66,34 +73,42 @@ footer a{color:var(--muted)}
     <p class="lead">L'entraînement en gym à l'année pour les pagayeurs de bateau-dragon, dans l'application DB Speed, plus notre communauté Skool. Choisissez un forfait et tout est prêt en quelques minutes. Annulez en tout temps.</p>
   </header>
 
-  <div class="founding"><b>Places fondatrices comblées</b><span>Les membres fondateurs gardent leur prix de 140&nbsp;$ tant qu'ils restent membres.</span></div>
+  <div class="founding"><b>Places fondatrices comblées</b><span data-cur-text="found">Les membres fondateurs gardent leur prix de 140&nbsp;$ tant qu'ils restent membres.</span></div>
+
+  <div class="cur-row" hidden>
+    <span class="cur-label">Afficher les prix en</span>
+    <div class="cur" role="group" aria-label="Devise">
+      <button type="button" data-cur="cad" aria-pressed="true">CAD</button>
+      <button type="button" data-cur="usd" aria-pressed="false">USD</button>
+    </div>
+  </div>
 
   <div class="plans">
     <div class="plan pick">
       <span class="tag">Le plus populaire</span>
       <div class="plan-top"><div class="name">Mensuel</div></div>
-      <div class="price">197&nbsp;$<small>/ mois</small></div>
+      <div class="price"><span data-cur-text="mPrice">197&nbsp;$</span><small data-cur-text="mPer">CAD / mois</small></div>
       <div class="note">Facturé chaque mois · 7 premiers jours gratuits</div>
       <ul class="feat">
         <li>Votre programme dans l'application DB Speed, une nouvelle semaine chaque lundi</li>
         <li>La communauté DB Speed sur Skool</li>
         <li>Form Check Friday : rétroaction vidéo sur vos levées</li>
       </ul>
-      <a class="btn" href="https://buy.stripe.com/9B66oI7DI9VM2lp3EqcV20a" rel="noopener">Essai gratuit</a>
+      <a class="btn" data-cur-link="m" href="https://buy.stripe.com/9B66oI7DI9VM2lp3EqcV20a" rel="noopener">Essai gratuit</a>
     </div>
     <div class="plan">
       <div class="plan-top"><div class="name">Annuel</div><div class="save">2 mois gratuits</div></div>
-      <div class="price">1&nbsp;970&nbsp;$<small>/ an</small></div>
-      <div class="note">≈ 164&nbsp;$ par mois · 7 premiers jours gratuits</div>
+      <div class="price"><span data-cur-text="yPrice">1&nbsp;970&nbsp;$</span><small data-cur-text="yPer">CAD / an</small></div>
+      <div class="note" data-cur-text="yNote">≈ 164&nbsp;$ par mois · 7 premiers jours gratuits</div>
       <ul class="feat">
         <li>Tout ce qui est inclus dans le forfait mensuel</li>
-        <li>Économisez 394&nbsp;$ sur l'année</li>
+        <li data-cur-text="ySave">Économisez 394&nbsp;$ sur l'année</li>
         <li>Votre prix garanti pendant 12 mois</li>
       </ul>
-      <a class="btn" href="https://buy.stripe.com/00w14obTYd7Y5xBej4cV20b" rel="noopener">Essai gratuit</a>
+      <a class="btn" data-cur-link="y" href="https://buy.stripe.com/00w14obTYd7Y5xBej4cV20b" rel="noopener">Essai gratuit</a>
     </div>
   </div>
-  <p class="fine">Prix en dollars canadiens, plus TPS/TVQ ou TVH au Canada. À l'extérieur du Canada, le paiement s'affiche en dollars américains.</p>
+  <p class="fine" data-cur-text="fine">Prix en dollars canadiens (CAD), plus TPS/TVQ ou TVH au Canada. À l'extérieur du Canada, le paiement s'affiche en dollars américains.</p>
   <p class="soon">🔜 Les volets PERG, OC et mobilité arrivent cette saison, sans frais de plus.</p>
 
   <section class="steps">
@@ -111,5 +126,62 @@ footer a{color:var(--muted)}
     <a href="/privacy/#fr">Confidentialité</a>
   </footer>
 </main>
+<script>
+// Currency switch (Dec 7, 2026). CAD for Canada, USD for everyone else.
+// Picked from ?cur=usd / ?cur=cad (or #usd / #cad), else from the phone's time zone.
+// Stripe links checked Dec 7: USD monthly $147 and yearly $1,470, both with the 7-day free week.
+(function(){
+  var T = {
+    cad: {
+      found: "Les membres fondateurs gardent leur prix de 140\u00a0$ tant qu'ils restent membres.",
+      mPrice: "197\u00a0$", mPer: "CAD / mois",
+      yPrice: "1\u00a0970\u00a0$", yPer: "CAD / an",
+      yNote: "≈ 164\u00a0$ par mois · 7 premiers jours gratuits",
+      ySave: "Économisez 394\u00a0$ sur l'année",
+      fine: "Prix en dollars canadiens (CAD), plus TPS/TVQ ou TVH au Canada. À l'extérieur du Canada? Choisissez USD plus haut.",
+      m: "https://buy.stripe.com/9B66oI7DI9VM2lp3EqcV20a",
+      y: "https://buy.stripe.com/00w14obTYd7Y5xBej4cV20b"
+    },
+    usd: {
+      found: "Les membres fondateurs gardent leur prix de 99\u00a0$ US tant qu'ils restent membres.",
+      mPrice: "147\u00a0$", mPer: "USD / mois",
+      yPrice: "1\u00a0470\u00a0$", yPer: "USD / an",
+      yNote: "≈ 123\u00a0$ par mois · 7 premiers jours gratuits",
+      ySave: "Économisez 294\u00a0$ sur l'année",
+      fine: "Prix en dollars américains (USD), pour les pagayeurs à l'extérieur du Canada. Au Canada? Choisissez CAD plus haut.",
+      m: "https://buy.stripe.com/dRm3cw2jo7NE3pta2OcV20c",
+      y: "https://buy.stripe.com/eVqfZiaPU1pg6BF7UGcV20d"
+    }
+  };
+  function fromUrl(){
+    var q = "";
+    try { q = (new URLSearchParams(location.search).get("cur") || "").toLowerCase(); } catch(e){}
+    if (!q) q = (location.hash || "").replace("#", "").toLowerCase();
+    return (q === "usd" || q === "cad") ? q : "";
+  }
+  function fromTimeZone(){
+    var tz = "";
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){}
+    if (!tz) return "cad";
+    if (tz.indexOf("Canada/") === 0) return "cad";
+    var ca = ["Toronto","Montreal","Vancouver","Edmonton","Calgary","Winnipeg","Regina","Swift_Current","Halifax","Moncton","Glace_Bay","Goose_Bay","St_Johns","Blanc-Sablon","Atikokan","Nipigon","Thunder_Bay","Rainy_River","Iqaluit","Pangnirtung","Rankin_Inlet","Resolute","Cambridge_Bay","Yellowknife","Inuvik","Whitehorse","Dawson","Dawson_Creek","Fort_Nelson","Creston"];
+    for (var i = 0; i < ca.length; i++) if (tz === "America/" + ca[i]) return "cad";
+    return "usd";
+  }
+  var lang = document.querySelector(".lang");
+  var langBase = lang ? lang.getAttribute("href") : "";
+  var buttons = document.querySelectorAll(".cur button");
+  function show(cur){
+    var t = T[cur];
+    document.querySelectorAll("[data-cur-text]").forEach(function(el){ el.textContent = t[el.getAttribute("data-cur-text")]; });
+    document.querySelectorAll("[data-cur-link]").forEach(function(el){ el.href = t[el.getAttribute("data-cur-link")]; });
+    buttons.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-cur") === cur ? "true" : "false"); });
+    if (lang) lang.setAttribute("href", langBase + "?cur=" + cur);
+  }
+  buttons.forEach(function(b){ b.addEventListener("click", function(){ show(b.getAttribute("data-cur")); }); });
+  document.querySelector(".cur-row").hidden = false;
+  show(fromUrl() || fromTimeZone());
+})();
+</script>
 </body>
 </html>
