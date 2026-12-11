@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Work with me · DB Speed</title>
+<meta name="description" content="Apply for DB Speed coaching: a gym program built for dragon boat paddlers, or 1:1 with Martin Shih.">
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121315;--card:#1b1d20;--raised:#24272b;--fg:#f3efe6;--muted:#9b9a93;--faint:#8e8f92;--line:#30343a;--accent:#d64124;--accent-ink:#fff;--accent-text:#ee6146;--blue:#5089e2;--amber:#f2b233;--good:#43c08a;
+  --display:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;--body:"Barlow","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#eceef1;--card:#ffffff;--raised:#f5f6f8;--fg:#15171a;--muted:#5e636b;--faint:#6b7078;--line:#d9dce1;--accent:#d43b1f;--accent-text:#b02f14;--blue:#2f6fd6;--amber:#a86b00;color-scheme:light}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 var(--body);
+  padding:max(22px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+main{max-width:600px;margin:0 auto;display:grid;gap:18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:32px}
+.brand{font-family:var(--display);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:15px;color:var(--accent-text)}
+.lang{color:var(--muted);font:14px var(--body);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.lang:hover{color:var(--fg)}
+h1{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1;font-size:clamp(40px,10vw,60px);margin:4px 0 6px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:24px;margin:0}
+.lead{color:var(--muted);margin:0;max-width:58ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:22px}
+.q{display:grid;gap:8px;border:0;margin:0;padding:0;min-width:0}
+.q>label,.q>legend{font-family:var(--display);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:16px;padding:0}
+.q>legend{margin-bottom:8px}
+.opt-tag{color:var(--faint);font-weight:700;letter-spacing:.06em;margin-left:6px;font-size:13px}
+.help{color:var(--muted);font-size:14px;margin:-2px 0 2px}
+input[type=text],input[type=email],textarea{width:100%;background:var(--raised);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:16px/1.35 var(--body);min-height:46px}
+textarea{min-height:84px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--faint)}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.choice:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+.choices{display:grid;gap:8px}
+.choices.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choices.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:460px){.choices.three{grid-template-columns:1fr}}
+.choice{position:relative;display:flex;align-items:center;gap:10px;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:48px;cursor:pointer;font-size:15px;line-height:1.3}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice .mark{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--faint)}
+.choice.box .mark{border-radius:5px}
+.choice:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.choice:has(input:checked) .mark{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--raised)}
+.choice.box:has(input:checked) .mark{box-shadow:none;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.choice small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.offer{align-items:flex-start;padding:14px}
+.offer .mark{margin-top:3px}
+.offer b{font-family:var(--display);font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:18px;display:block}
+.offer .price{color:var(--accent-text);font-weight:600}
+.err{display:none;color:var(--amber);font-size:14px}
+.q.bad .err{display:block}
+.q.bad input[type=text],.q.bad input[type=email]{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.btn{display:flex;align-items:center;justify-content:center;border-radius:12px;padding:14px 16px;min-height:56px;font-family:var(--display);font-weight:800;font-size:20px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);text-decoration:none;width:100%}
+.btn.ghost{background:var(--raised);color:var(--fg);border-color:var(--line)}
+.btn[disabled]{background:var(--raised);color:var(--muted);border-color:var(--line);cursor:wait}
+.done .tick{width:56px;height:56px;border-radius:14px;background:var(--good);display:grid;place-items:center}
+.done p{margin:0}
+.links{display:grid;gap:10px}
+.fine{color:var(--muted);font-size:13px;margin:0}
+.fine a,footer a{color:var(--muted)}
+footer{color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<noscript><p style="max-width:600px;margin:0 auto">Please turn on JavaScript, or DM "DBSPEED" to @martishih on Instagram.</p></noscript>
+<script>
+(function () {
+'use strict';
+
+/* ---------- where the answers go ----------
+   Answers go to the private "DB Speed Coaching Applications" Google Form (Martin's Drive). Its script sorts each one
+   (HOT / WARM / NOT NOW) and emails Martin the answers with a DM draft. Nothing is stored in this repo.
+   The values sent are the English labels below, word for word (the script reads them).
+   ?dry=1 builds the answers without sending (for checking). Off dbspeed.app (a preview copy), nothing is sent. */
+var FORM = {
+  url: 'FORM_URL_HERE',
+  ids: { name: 0, ig: 0, email: 0, cat: 0, team: 0, goal: 0, goalOther: 0, block: 0, blockOther: 0, gym: 0, days: 0, offer: 0, start: 0, extra: 0, source: 0, lang: 0 }
+};
+var params = new URLSearchParams(location.search);
+var DRY = params.get('dry') === '1';
+var PREVIEW = !/(^|\.)dbspeed\.app$/.test(location.hostname);
+
+/* ---------- choices: [value sent, English, French] ---------- */
+var CAT = [
+  ['Premier', 'Premier', 'Premier'], ['U24', 'U24', 'U24'], ['Junior', 'Junior', 'Junior'],
+  ['Senior A (40+)', 'Senior A (40+)', 'Senior A (40+)'], ['Senior B (50+)', 'Senior B (50+)', 'Senior B (50+)'],
+  ['Senior C (60+)', 'Senior C (60+)', 'Senior C (60+)'], ['Senior D (70+)', 'Senior D (70+)', 'Senior D (70+)']
+];
+var GOAL = [
+  ['Make a stronger boat or crew', 'Make a stronger boat or crew', 'Faire partie d’un bateau plus fort'],
+  ['National team trials', 'National team trials', 'Sélections de l’équipe nationale'],
+  ['Pull harder and last the whole race', 'Pull harder and last the whole race', 'Tirer plus fort et tenir toute la course'],
+  ['Come back from a break', 'Come back from a break', 'Revenir après une pause'],
+  ['Something else', 'Something else', 'Autre chose']
+];
+var BLOCK = [
+  ['No real plan', 'No real plan', 'Pas de vrai plan'],
+  ['Stuck at the same numbers', 'Stuck at the same numbers', 'Bloqué aux mêmes chiffres'],
+  ['Not much time', 'Not much time', 'Peu de temps'],
+  ['New to the gym', 'New to the gym', 'Nouveau au gym'],
+  ['Something else', 'Something else', 'Autre chose']
+];
+var GYM = [['Never', 'Never', 'Jamais'], ['Under a year', 'Under a year', 'Moins d’un an'], ['1 to 3 years', '1 to 3 years', '1 à 3 ans'], ['3+ years', '3+ years', '3 ans et plus']];
+var DAYS = [['1 to 2', '1 to 2', '1 à 2'], ['3', '3', '3'], ['4 or more', '4 or more', '4 ou plus']];
+var OFFER = [
+  ['Membership', 'Membership', 'Abonnement', '$197 CAD a month + tax', '197 $ CA par mois + taxes',
+   'Your own program in the app, built from your answers. A new week every Monday, Friday form checks, and the DB Speed group on Skool. Starts with a 7-day free week.',
+   'Votre propre programme dans l’application, bâti à partir de vos réponses. Une nouvelle semaine chaque lundi, une vérification de technique le vendredi et le groupe DB Speed sur Skool. Commence par une semaine gratuite de 7 jours.'],
+  ['1:1 VIP', '1:1 VIP', '1:1 VIP', '$699 CAD a month · 3-month minimum · 5 spots', '699 $ CA par mois · minimum 3 mois · 5 places',
+   'I program every session around you, review your training and we talk every week.',
+   'Je programme chaque séance pour vous, je révise votre entraînement et on se parle chaque semaine.'],
+  ['Not sure', 'Not sure, help me pick', 'Je ne sais pas, aidez-moi à choisir', '', '', '', '']
+];
+var START = [['This week', 'This week', 'Cette semaine'], ['This month', 'This month', 'Ce mois-ci'], ['Just looking for now', 'Just looking for now', 'Je regarde pour l’instant']];
+var SOURCE = [['A reel', 'A reel', 'Une vidéo'], ['A friend or teammate', 'A friend or teammate', 'Un ami ou coéquipier'], ['My team', 'My team', 'Mon équipe'], ['Other', 'Other', 'Autre']];
+
+/* ---------- words ---------- */
+var T = {
+  en: {
+    other: 'Français', kicker: 'DB Speed coaching', title: 'Work with me',
+    lead: 'Gym training built for dragon boat paddlers. Tell me where you are and where you want to go. About 2 minutes. I read every one myself and answer by Instagram DM within 24 hours.',
+    s1: 'About you', s2: 'Your season', s3: 'Coaching',
+    name: 'First name', ig: 'Instagram handle', igHelp: 'So I can DM you back.', igPh: '@yourname',
+    email: 'Email', cat: 'Your age category', team: 'Your team and level', teamPh: 'e.g. club crew, Senior A',
+    goal: 'What do you want from this season?', goalOther: 'Tell me more', block: 'What’s been in the way?', blockHelp: 'Pick any.',
+    gym: 'How long have you trained in a gym?', days: 'Days a week you can get to the gym',
+    offer: 'Which coaching fits you?', start: 'When do you want to start?',
+    extra: 'Anything else I should know?', source: 'Where did you find me?', optional: 'optional',
+    send: 'Send my application', sending: 'Sending…',
+    req: 'Please answer this one.', emailErr: 'That email doesn’t look right.', igErr: 'Your Instagram handle, so I can DM you.',
+    sendErr: 'Something went wrong. Check your connection and try again, or DM “DBSPEED” to @martishih on Instagram.',
+    privacy: 'Your answers go only to Martin, to reply to you.', privacyLink: 'Privacy', questions: 'Questions?',
+    doneTitle: 'Got it, ',
+    dMember: 'Your free week is ready now, so you can start today. I’ll DM you on Instagram within 24 hours to build your program.',
+    dMemberBtn: 'Start my free week',
+    dVip: 'I read every application myself. I’ll DM you on Instagram within 24 hours.',
+    dUnsure: 'I’ll DM you on Instagram within 24 hours and help you pick what fits.',
+    dLook: 'No rush. I’ll check in when you’re ready. In the meantime, these are free:',
+    bench: 'Bench guide', pull: 'Pull-up guide', dmTip: 'Check your Instagram message requests too, in case my DM lands there.'
+  },
+  fr: {
+    other: 'English', kicker: 'Coaching DB Speed', title: 'Travaillons ensemble',
+    lead: 'De l’entraînement en gym pensé pour les pagayeurs de bateau-dragon. Dites-moi où vous en êtes et où vous voulez aller. Environ 2 minutes. Je lis chaque demande moi-même et je réponds par message Instagram d’ici 24 heures.',
+    s1: 'Vous', s2: 'Votre saison', s3: 'Le coaching',
+    name: 'Prénom', ig: 'Compte Instagram', igHelp: 'Pour que je puisse vous écrire.', igPh: '@votrenom',
+    email: 'Courriel', cat: 'Votre catégorie d’âge', team: 'Votre équipe et votre niveau', teamPh: 'ex. équipe de club, Senior A',
+    goal: 'Que voulez-vous accomplir cette saison?', goalOther: 'Dites-m’en plus', block: 'Qu’est-ce qui vous a freiné?', blockHelp: 'Choisissez tout ce qui s’applique.',
+    gym: 'Depuis combien de temps vous entraînez-vous en gym?', days: 'Jours par semaine au gym',
+    offer: 'Quel coaching vous convient?', start: 'Quand voulez-vous commencer?',
+    extra: 'Autre chose que je devrais savoir?', source: 'Comment m’avez-vous trouvé?', optional: 'facultatif',
+    send: 'Envoyer ma demande', sending: 'Envoi…',
+    req: 'Merci de répondre à cette question.', emailErr: 'Ce courriel ne semble pas valide.', igErr: 'Votre compte Instagram, pour que je puisse vous écrire.',
+    sendErr: 'Un problème est survenu. Vérifiez votre connexion et réessayez, ou écrivez « DBSPEED » à @martishih sur Instagram.',
+    privacy: 'Vos réponses vont seulement à Martin, pour vous répondre.', privacyLink: 'Confidentialité', questions: 'Des questions?',
+    doneTitle: 'Bien reçu, ',
+    dMember: 'Votre semaine gratuite est prête, vous pouvez commencer aujourd’hui. Je vous écris sur Instagram d’ici 24 heures pour bâtir votre programme.',
+    dMemberBtn: 'Commencer ma semaine gratuite',
+    dVip: 'Je lis chaque demande moi-même. Je vous écris sur Instagram d’ici 24 heures.',
+    dUnsure: 'Je vous écris sur Instagram d’ici 24 heures pour vous aider à choisir.',
+    dLook: 'Rien ne presse. Je vous relancerai quand vous serez prêt. En attendant, ces guides sont gratuits :',
+    bench: 'Guide du développé couché', pull: 'Guide des tractions', dmTip: 'Vérifiez aussi vos demandes de messages Instagram, au cas où mon message s’y retrouve.'
+  }
+};
+
+var S = { lang: (location.hash === '#fr' || params.get('lang') === 'fr' || /^fr/i.test(navigator.language || '') && location.hash !== '#en') ? 'fr' : 'en', a: { block: [] }, done: false };
+function t(k) { return T[S.lang][k]; }
+function L(r) { return S.lang === 'fr' ? r[2] : r[1]; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+var app = document.getElementById('app');
+
+function text(n, type, ph, help, opt) {
+  return '<div class="q" data-q="' + n + '"><label for="f-' + n + '">' + esc(t(n)) + (opt ? '<span class="opt-tag">' + esc(t('optional')) + '</span>' : '') + '</label>' +
+    (help ? '<p class="help">' + esc(help) + '</p>' : '') +
+    '<input id="f-' + n + '" name="' + n + '" type="' + type + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') +
+    ' value="' + esc(S.a[n] || '') + '" autocomplete="' + ({ name: 'given-name', email: 'email' }[n] || 'off') + '">' +
+    '<p class="err"></p></div>';
+}
+function choices(n, rows, cls, multi, help, opt) {
+  var h = '<fieldset class="q" data-q="' + n + '"><legend>' + esc(t(n)) + (opt ? '<span class="opt-tag">' + esc(t('optional')) + '</span>' : '') + '</legend>' +
+    (help ? '<p class="help">' + esc(help) + '</p>' : '') + '<div class="choices ' + (cls || '') + '">';
+  rows.forEach(function (r) {
+    var on = multi ? S.a[n].indexOf(r[0]) > -1 : S.a[n] === r[0];
+    h += '<label class="choice' + (multi ? ' box' : '') + '"><input type="' + (multi ? 'checkbox' : 'radio') + '" name="' + n + '" value="' + esc(r[0]) + '"' + (on ? ' checked' : '') + '><span class="mark"></span><span>' + esc(L(r)) + '</span></label>';
+  });
+  return h + '</div><p class="err"></p></fieldset>';
+}
+function offers() {
+  var h = '<fieldset class="q" data-q="offer"><legend>' + esc(t('offer')) + '</legend><div class="choices">';
+  OFFER.forEach(function (r) {
+    var fr = S.lang === 'fr';
+    h += '<label class="choice offer"><input type="radio" name="offer" value="' + esc(r[0]) + '"' + (S.a.offer === r[0] ? ' checked' : '') + '><span class="mark"></span><span>' +
+      '<b>' + esc(L(r)) + '</b>' + (r[3] ? '<span class="price">' + esc(fr ? r[4] : r[3]) + '</span><small>' + esc(fr ? r[6] : r[5]) + '</small>' : '') + '</span></label>';
+  });
+  return h + '</div><p class="err"></p></fieldset>';
+}
+
+function render() {
+  var top = '<div class="top"><span class="brand">DB Speed</span><button class="lang" type="button" data-act="lang" lang="' + (S.lang === 'en' ? 'fr' : 'en') + '">' + esc(t('other')) + '</button></div>';
+  var foot = '<footer><span>' + esc(t('questions')) + ' <a href="mailto:hello@dbspeed.app">hello@dbspeed.app</a></span><a href="/privacy/">' + esc(t('privacyLink')) + '</a></footer>';
+  document.documentElement.lang = S.lang;
+  if (S.done) { app.innerHTML = top + doneCard() + foot; return; }
+  app.innerHTML = top +
+    '<header><p class="brand" style="margin:0;color:var(--muted)">' + esc(t('kicker')) + '</p><h1>' + esc(t('title')) + '</h1><p class="lead">' + esc(t('lead')) + '</p></header>' +
+    '<div class="card"><h2>' + esc(t('s1')) + '</h2>' +
+      text('name', 'text') + text('ig', 'text', t('igPh'), t('igHelp')) + text('email', 'email') +
+      choices('cat', CAT, 'two') + text('team', 'text', t('teamPh')) +
+    '</div>' +
+    '<div class="card"><h2>' + esc(t('s2')) + '</h2>' +
+      choices('goal', GOAL) +
+      '<div data-wrap="goalOther"' + (S.a.goal === 'Something else' ? '' : ' hidden') + '>' + text('goalOther', 'text') + '</div>' +
+      choices('block', BLOCK, '', true, t('blockHelp')) +
+      '<div data-wrap="blockOther"' + (S.a.block.indexOf('Something else') > -1 ? '' : ' hidden') + '>' + text('blockOther', 'text', '', '', true) + '</div>' +
+      choices('gym', GYM, 'two') + choices('days', DAYS, 'three') +
+    '</div>' +
+    '<div class="card"><h2>' + esc(t('s3')) + '</h2>' +
+      offers() + choices('start', START, 'three') +
+      '<div class="q" data-q="extra"><label for="f-extra">' + esc(t('extra')) + '<span class="opt-tag">' + esc(t('optional')) + '</span></label><textarea id="f-extra" name="extra">' + esc(S.a.extra || '') + '</textarea></div>' +
+      choices('source', SOURCE, 'two', false, '', true) +
+      '<button class="btn" type="button" data-act="send">' + esc(t('send')) + '</button>' +
+      '<p class="err err-send" hidden style="display:block"></p>' +
+      '<p class="fine">' + esc(t('privacy')) + ' <a href="/privacy/">' + esc(t('privacyLink')) + '</a></p>' +
+    '</div>' + foot;
+}
+function doneCard() {
+  var a = S.a, path = a.start === 'Just looking for now' ? 'look' : a.offer === 'Membership' ? 'member' : a.offer === '1:1 VIP' ? 'vip' : 'unsure';
+  var h = '<div class="card done"><div class="tick"><svg width="30" height="30" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#06150e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+    '<h1 style="font-size:clamp(34px,8vw,48px)">' + esc(t('doneTitle') + (a.name || '').trim()) + '</h1>';
+  if (path === 'member') h += '<p>' + esc(t('dMember')) + '</p><a class="btn" href="/join/' + (S.lang === 'fr' ? 'fr/' : '') + '">' + esc(t('dMemberBtn')) + '</a>';
+  if (path === 'vip') h += '<p>' + esc(t('dVip')) + '</p>';
+  if (path === 'unsure') h += '<p>' + esc(t('dUnsure')) + '</p>';
+  if (path === 'look') h += '<p>' + esc(t('dLook')) + '</p><div class="links"><a class="btn ghost" href="/bench/' + (S.lang === 'fr' ? '#fr' : '') + '">' + esc(t('bench')) + '</a><a class="btn ghost" href="/pull/guide/' + (S.lang === 'fr' ? '#fr' : '') + '">' + esc(t('pull')) + '</a></div>';
+  return h + '<p class="fine">' + esc(t('dmTip')) + '</p></div>';
+}
+
+/* ---------- answers ---------- */
+app.addEventListener('input', function (e) {
+  var el = e.target, n = el.name; if (!n) return;
+  if (el.type === 'checkbox') {
+    var arr = S.a[n]; var i = arr.indexOf(el.value);
+    if (el.checked && i < 0) arr.push(el.value); if (!el.checked && i > -1) arr.splice(i, 1);
+  } else S.a[n] = el.value;
+  var q = el.closest('.q'); if (q) q.classList.remove('bad');
+  if (n === 'goal') app.querySelector('[data-wrap="goalOther"]').hidden = S.a.goal !== 'Something else';
+  if (n === 'block') app.querySelector('[data-wrap="blockOther"]').hidden = S.a.block.indexOf('Something else') < 0;
+});
+app.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-act]'); if (!b) return;
+  if (b.dataset.act === 'lang') { S.lang = S.lang === 'en' ? 'fr' : 'en'; history.replaceState(null, '', S.lang === 'fr' ? '#fr' : '#en'); render(); }
+  if (b.dataset.act === 'send') { if (checkAll()) send(b); }
+});
+
+var REQ = ['name', 'ig', 'email', 'cat', 'team', 'goal', 'gym', 'days', 'offer', 'start'];
+function bad(n, msg) { var q = app.querySelector('[data-q="' + n + '"]'); q.classList.add('bad'); q.querySelector('.err').textContent = msg; }
+function checkAll() {
+  var first = null;
+  REQ.forEach(function (n) {
+    var v = S.a[n], ok = v != null && String(v).trim() !== '', msg = t('req');
+    if (ok && n === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())) { ok = false; msg = t('emailErr'); }
+    if (ok && n === 'ig' && String(v).replace(/[@\s]/g, '').length < 2) { ok = false; msg = t('igErr'); }
+    if (n === 'ig' && !ok && msg === t('req')) msg = t('igErr');
+    if (!ok) { bad(n, msg); if (!first) first = n; }
+  });
+  if (S.a.goal === 'Something else' && !String(S.a.goalOther || '').trim()) { bad('goalOther', t('req')); if (!first) first = 'goalOther'; }
+  if (!S.a.block.length) { bad('block', t('req')); if (!first) first = 'block'; }
+  if (first) {
+    var q = app.querySelector('[data-q="' + first + '"]');
+    q.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    var i = q.querySelector('input,textarea'); if (i) i.focus({ preventScroll: true });
+  }
+  return !first;
+}
+function payload() {
+  var p = new URLSearchParams(), id = FORM.ids, a = S.a;
+  var vals = {
+    name: a.name, ig: '@' + String(a.ig || '').trim().replace(/^@+/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/\/.*$/, ''),
+    email: a.email, cat: a.cat, team: a.team, goal: a.goal, goalOther: a.goal === 'Something else' ? a.goalOther : '',
+    block: a.block.join(', '), blockOther: a.block.indexOf('Something else') > -1 ? a.blockOther : '',
+    gym: a.gym, days: a.days, offer: a.offer, start: a.start, extra: a.extra, source: a.source, lang: S.lang === 'fr' ? 'French' : 'English'
+  };
+  Object.keys(id).forEach(function (k) { var v = vals[k]; if (v != null && String(v).trim() !== '') p.append('entry.' + id[k], String(v).trim()); });
+  return p;
+}
+function send(btn) {
+  btn.disabled = true; btn.textContent = t('sending');
+  var body = payload(); window.__lastPayload = body.toString();
+  if (DRY) { console.log('[dry run]', decodeURIComponent(body.toString())); btn.disabled = false; btn.textContent = t('send'); return; }
+  if (PREVIEW) { S.done = true; render(); window.scrollTo(0, 0); return; }
+  fetch(FORM.url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
+    .then(function () { S.done = true; render(); window.scrollTo(0, 0); })
+    .catch(function () {
+      btn.disabled = false; btn.textContent = t('send');
+      var m = app.querySelector('.err-send'); m.textContent = t('sendErr'); m.hidden = false;
+    });
+}
+
+render();
+})();
+</script>
+</body>
+</html>
