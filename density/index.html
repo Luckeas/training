@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Density Set Guide · DB Speed</title>
+<meta name="description" content="Free density set guide for dragon boat paddlers: 14 minutes, about 75% of your max, 30 to 35 reps. Get your weight and see your bench and bench pull level.">
+<meta property="og:title" content="The Density Set Guide · DB Speed">
+<meta property="og:description" content="14 minutes, about 75% of your max, 30 to 35 reps. Get your density weight and your strength level.">
+<meta property="og:image" content="https://app.dbspeed.app/apple-touch-icon.png">
+<meta property="og:url" content="https://app.dbspeed.app/density/">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* DB Speed "Scoreboard" look, as in the app: one dark world, numbers first, one red signal.
+   Layout: one 720px column, following reel #43. Story -> calculator -> the three things -> the secret -> 4 weeks in your numbers -> ways to train with Martin. */
+:root{
+  --bg:#121315; --surface:#1b1d20; --raised:#24272b; --line:#30343a;
+  --fg:#f3efe6; --muted:#9b9a93; --faint:#64666b; --accent:#e5482b; --good:#43c08a;
+  --display:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--body);-webkit-text-size-adjust:100%;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;display:grid;gap:40px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+  margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.top .in{max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font:800 18px/1 var(--display);letter-spacing:.08em;text-decoration:none}
+.brand b{color:var(--accent);font-weight:800}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:600 14px var(--body);padding:8px 14px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+
+/* type */
+.eyebrow{font:700 14px/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;margin:0;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(44px,9vw,72px);line-height:1;letter-spacing:.005em}
+h2{font-weight:800;font-size:clamp(30px,5.6vw,40px);line-height:1;letter-spacing:.01em}
+h3{font-weight:700;font-size:23px;line-height:1.05;letter-spacing:.02em}
+p{margin:0}
+.lead{font-size:18px;line-height:1.5;max-width:62ch}
+.muted{color:var(--muted)}
+.meta{font-size:14px;color:var(--muted)}
+section{display:grid;gap:16px}
+.head{display:grid;gap:8px}
+.lab{font:700 14px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+
+/* hero */
+.hero{display:grid;gap:18px;padding-top:28px}
+.score{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px}
+.score .side{display:grid;gap:6px}
+.score .side:last-child{text-align:right}
+.score .lbl{font:700 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.score .big{font:800 clamp(64px,15vw,104px)/.82 var(--display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.score .big small{font-size:.32em;letter-spacing:.06em;margin-left:4px;color:var(--muted);font-weight:700}
+.score .arrow{font:800 34px/1 var(--display);color:var(--faint);padding-bottom:14px}
+.score .bars{grid-column:1/-1;display:grid;gap:6px;margin-top:6px}
+.score .bars i{display:block;height:10px;border-radius:3px;background:var(--raised)}
+.score .bars i b{display:block;height:100%;border-radius:3px}
+.score .bars i:first-child b{width:53%;background:var(--muted)}
+.score .bars i:last-child b{width:100%;background:var(--accent)}
+.when{justify-self:start;font:800 15px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:#1a1405;background:#f2b233;padding:7px 10px;border-radius:6px}
+.by{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+.by b{color:var(--fg);font-weight:600}
+.others{display:grid;gap:10px}
+.others .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:4px}
+.person .who{font:800 22px/1 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.person .lift{font:800 clamp(24px,7vw,30px)/1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.person .lift small{font-size:15px;color:var(--muted);margin-left:3px;letter-spacing:.04em}
+.person .bw{font-size:14px;color:var(--muted)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.jump a{display:flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;font:600 15px var(--body);min-height:40px}
+.jump a span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--raised);font:800 14px/1 var(--display);color:var(--accent)}
+.jump a em{font-style:normal}
+
+/* calculator */
+.calc{display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+form{display:grid;gap:16px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.row4{grid-template-columns:1fr 1fr}}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:6px;min-width:0}
+legend{font:700 14px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0;margin:0 0 6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{text-align:center;padding:10px 6px;min-height:44px;display:grid;place-items:center;cursor:pointer;font-weight:600;color:var(--muted)}
+.seg input:checked+label{background:var(--fg);color:var(--bg)}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:-2px}
+.inp{display:grid;gap:6px;min-width:0}
+input[type=text],select{width:100%;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:48px}
+input[type=text]{font:700 24px/1 var(--display);letter-spacing:.02em;padding:10px 12px;font-variant-numeric:tabular-nums}
+select{font:500 16px var(--body);padding:12px}
+.example{font-size:14px;color:var(--accent);font-weight:600}
+.private{font-size:13px;color:var(--muted)}
+
+.result{display:grid;gap:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.stats{grid-template-columns:1fr 1fr}.stats .lvlbox{grid-column:1/-1;order:-1}}
+.stat{background:var(--raised);border-radius:12px;padding:12px 14px;display:grid;gap:6px;align-content:start}
+.stat .k{font:700 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stat .v{font:800 34px/1 var(--display);font-variant-numeric:tabular-nums}
+.stat .v small{font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-left:3px}
+.lvlbox .v{color:var(--accent);text-transform:uppercase}
+.lvlbox .note{font-size:14px;color:var(--muted)}
+.ladder{display:grid;gap:6px}
+.rung{display:grid;grid-template-columns:150px minmax(0,1fr) 72px;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+@media (max-width:440px){.rung{grid-template-columns:118px minmax(0,1fr) 64px;gap:8px}}
+.rung .n{font:700 15px/1.1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.rung .bar{height:12px;background:var(--raised);border-radius:3px;overflow:hidden}
+.rung .bar i{display:block;height:100%;background:var(--faint);border-radius:3px;transition:width .3s ease}
+.rung .v{text-align:right;font-weight:600;color:var(--muted);white-space:nowrap}
+.rung.hit .n,.rung.hit .v{color:var(--fg)}
+.rung.hit .bar i{background:var(--fg)}
+.rung.cur .n{color:var(--accent)}
+.rung.cur .bar i{background:var(--accent)}
+.gap{font-weight:600}
+.gap b{color:var(--accent);font-variant-numeric:tabular-nums}
+.yours{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yours .stat .v{font-size:30px}
+.share{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.share .line{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.share code{flex:1 1 260px;font:500 14px/1.4 var(--body);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.share .btn{cursor:pointer}
+
+/* why */
+.why{border-left:3px solid var(--accent);padding:4px 0 4px 16px;display:grid;gap:8px}
+
+/* the three things */
+.levers{display:grid;gap:14px}
+.lever{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px}
+.lever .no{font:800 52px/.85 var(--display);color:var(--faint);font-variant-numeric:tabular-nums}
+.lever.twist{border-color:var(--accent)}
+.lever.twist .no{color:var(--accent)}
+.lever .body{display:grid;gap:10px;min-width:0}
+.chip{display:inline-block;font:800 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:#fff;padding:6px 9px;border-radius:6px}
+.how{background:var(--raised);border-radius:10px;padding:12px 14px;display:grid;gap:4px}
+.how .k{font:700 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.yourw{font-weight:600}
+.yourw b{color:var(--accent);font-variant-numeric:tabular-nums}
+@media (max-width:440px){.lever{grid-template-columns:1fr}.lever .no{font-size:40px}}
+
+/* the secret */
+.secret{background:var(--fg);color:var(--bg);border-radius:16px;padding:22px 20px;display:grid;gap:12px}
+.secret h2{font-size:clamp(34px,6.4vw,48px)}
+.secret .lead{color:var(--bg)}
+.secret ul{margin:0;padding-left:20px;display:grid;gap:6px;color:#3b3c40}
+.secret ul b{color:var(--bg)}
+.secret .lab{color:#5b5c60;margin-top:4px}
+.secret .protein{font-weight:600;border-top:1px solid #d8d3c8;padding-top:12px}
+.secret .protein b{color:var(--accent)}
+
+/* plan */
+.weektabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;position:sticky;top:calc(57px + env(safe-area-inset-top,0px));z-index:3}
+.weektabs button{background:none;border:0;border-radius:8px;color:var(--muted);font:800 19px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;padding:9px 4px;min-height:52px;cursor:pointer;display:grid;gap:4px;justify-items:center;align-content:center}
+.weektabs button small{font:600 11px/1 var(--body);letter-spacing:0;text-transform:none}
+.weektabs button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.season{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:3px solid #f2b233;border-radius:12px;padding:14px 16px;font-weight:600}
+.season .lab{color:#f2b233}
+.wknote{font-weight:600}
+.wknote b{color:var(--accent)}
+.dayplan{display:grid;gap:12px}
+.dcard{display:grid;gap:8px}
+.dhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dnum{font:800 34px/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.pill{font:800 14px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:6px}
+.pill.heavy{background:var(--accent);color:#fff}
+.pill.medium{background:#f2b233;color:#1a1405}
+.pill.light{background:var(--good);color:#06150e}
+.pill.rest{background:var(--raised);color:var(--muted)}
+.dcard h3{font-size:24px}
+.purpose{color:var(--muted)}
+.ex{list-style:none;margin:4px 0 0;padding:0;display:grid}
+.ex li{display:grid;grid-template-columns:minmax(0,1fr) auto 78px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.exhead{display:grid;grid-template-columns:minmax(0,1fr) auto 78px;gap:12px;font:700 12px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.exhead span:last-child{text-align:right}
+@media (max-width:440px){.exhead{grid-template-columns:minmax(0,1fr) auto 70px;gap:8px}}
+.exn{font-weight:600;min-width:0}
+.exn small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.sx{font:800 24px/1 var(--display);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wt{font:800 24px/1 var(--display);color:var(--accent);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wt.none{color:var(--faint);font-size:16px}
+@media (max-width:440px){.ex li{grid-template-columns:minmax(0,1fr) auto 70px;gap:8px}.sx,.wt{font-size:21px}}
+.dcard.off .purpose{color:var(--fg)}
+.addon{font-weight:600;border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+.week5{display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--good);border-radius:12px;padding:14px 16px}
+.week5 b{color:var(--accent);white-space:nowrap}
+.rule{font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tips{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--muted)}
+.tips li span{color:var(--fg)}
+
+/* offers */
+.offers{display:grid;gap:12px}
+.offer{display:grid;gap:10px}
+.offer.main{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.offer.main .eyebrow{color:var(--accent)}
+.offer.main p.muted{color:#4a4b4f}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:800 19px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:14px 20px;min-height:48px;border-radius:12px;background:var(--accent);color:#fff;border:2px solid var(--accent);justify-self:start}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--fg)}
+.offer .fine{font-size:14px}
+.offer.main{padding:22px 20px;gap:14px}
+.offer.main h3{font-size:clamp(28px,5.4vw,36px);line-height:1}
+.feats{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.feats li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.feats svg{width:28px;height:28px;flex:none}
+.feats b{display:block;font:800 19px/1.1 var(--display);letter-spacing:.03em;text-transform:uppercase;margin-bottom:2px}
+.feats span{color:#3b3c40}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.textlink{font-weight:600;color:var(--bg);text-underline-offset:3px;justify-self:start}
+.offer.main .fine{color:#4a4b4f}
+.spots{justify-self:start;font:800 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:#fff;padding:7px 10px;border-radius:6px}
+.price{font:800 22px/1.1 var(--display);letter-spacing:.02em;color:var(--bg)}
+.price b{font-size:40px;font-weight:800}
+.price span{color:#4a4b4f}
+.price .or{margin:0 6px}
+.contact{font-weight:600}
+.more p{margin:0}
+.more b{color:var(--accent)}
+.more a{color:inherit;text-underline-offset:3px}
+.contact b{color:var(--accent)}
+.contact a{color:inherit;text-underline-offset:3px}
+
+/* notes */
+.notes{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:8px;font-size:14px;color:var(--muted);max-width:68ch}
+.foot{font:700 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+@media (prefers-reduced-motion:reduce){.rung .bar i{transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style><style>
+.steps{display:grid;gap:12px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.steps li::before{counter-increment:s;content:counter(s);font:800 40px/.9 var(--display);color:var(--accent)}
+.steps b{display:block;font:800 22px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px}
+.target{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.target div{background:var(--raised);border-radius:12px;padding:12px;display:grid;gap:4px}
+.target .v{font:800 30px/1 var(--display)}
+.target .k{font-size:14px;color:var(--muted)}
+.target .on{outline:2px solid var(--accent)}
+.lifts{display:grid;gap:10px}
+.lrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.1fr);gap:10px;align-items:end;border-top:1px solid var(--line);padding-top:10px}
+.lrow:first-child{border-top:0;padding-top:0}
+.lrow .name{font:800 20px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em;align-self:center}
+.lrow .name small{display:block;font:500 13px var(--body);text-transform:none;letter-spacing:0;color:var(--muted)}
+.lrow .out{display:grid;gap:2px;text-align:right}
+.lrow .out .k{font:700 12px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lrow .out .v{font:800 26px/1 var(--display);color:var(--accent);font-variant-numeric:tabular-nums}
+.lrow .out .m{font-size:13px;color:var(--muted)}
+.lrow input[type=text]{font-size:20px;min-height:44px;padding:8px 10px}
+.lrow .inp span{font-size:13px;color:var(--muted)}
+@media (max-width:560px){.lrow{grid-template-columns:1fr 1fr}.lrow .name{grid-column:1/-1}.lrow .out{grid-column:1/-1;text-align:left;grid-auto-flow:column;justify-content:start;gap:10px;align-items:baseline}}
+.verdict{font:800 26px/1.15 var(--display);text-transform:uppercase}
+.verdict.ok{color:var(--good)} .verdict.up{color:var(--accent)}
+.src{font-size:13px;color:var(--muted)}
+.src a{color:var(--muted)}
+.draftbar{background:#f2b233;color:#1a1405;font:700 14px var(--body);padding:8px 12px;border-radius:8px}
+.pending{border:1px dashed var(--accent);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><a class="brand" href="#h1">DB <b>SPEED</b></a></div></div>
+<main class="wrap">
+
+<section class="hero" id="h1">
+  <p class="eyebrow">Free guide · Density sets for paddlers</p>
+  <h1>The density set</h1>
+  <p class="lead">Same bench numbers for months? Stop counting reps. Start a clock.</p>
+  <ul class="jump">
+    <li><a href="#how"><span>1</span><em>How it works</em></a></li>
+    <li><a href="#load"><span>2</span><em>Your weight</em></a></li>
+    <li><a href="#score"><span>3</span><em>Score your set</em></a></li>
+    <li><a href="#std"><span>4</span><em>Standards</em></a></li>
+  </ul>
+</section>
+
+<section id="how">
+  <div class="head"><p class="lab">How it works</p><h2>Set a clock and do as many solid reps as you can in 14 minutes</h2></div>
+  <ol class="steps">
+    <li><div><b>Set a timer for 14 minutes</b>Warm up first, working up to your density weight. Then pick one lift: bench press, bench pull or squat. For pulling, the bench pull is your best pick. Pull-ups also work, bodyweight or weighted (no full pull-up yet? Use the lat pulldown, not bands). No deadlifts: they're too taxing for a density set.</div></li>
+    <li><div><b>Load about 75% of your max</b>Don't know your max? The calculator below gives you the weight.</div></li>
+    <li><div><b>Solid, explosive reps, with intention</b>If a rep feels off, rack it, reset and go again. Your energy that day decides how many reps you do in each set, maybe 2, maybe 5, and how long you rest. Rest only as long as you need, then get back under the bar.</div></li>
+    <li><div><b>Keep track and beat your total</b>Write down your reps. Next time, aim for more.</div></li>
+  </ol>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="lab" style="margin:0">The target: 30 to 35 reps</p>
+    <div class="target">
+      <div><span class="v">Under 30</span><span class="k">Too heavy. Go lighter next time.</span></div>
+      <div class="on"><span class="v">30 to 35</span><span class="k">Right weight. Beat your total.</span></div>
+      <div><span class="v">Over 35</span><span class="k">Go heavier next time.</span></div>
+    </div>
+  </div>
+  <p class="muted">And if you yap a lot at the gym, those 14 minutes keep you locked in, so you still get through your workout on time.</p>
+</section>
+
+<section id="why">
+  <div class="head"><p class="lab">Why it works</p><h2>Every rep is a good one</h2></div>
+  <div class="why">
+    <p>With a fixed rep scheme, you chase a number and grind out ugly reps to hit it. With a clock, a slow rep is your cue to rack it and reset. You get a lot of fast, solid reps in 14 minutes instead of a few slow ones.</p>
+    <p class="src">The research lines up. Short breaks inside a set keep bar speed and power higher than straight sets (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6851217" target="_blank" rel="noopener">Latella et al., 2019</a>). Lifters who stopped their sets before reps slowed down much gained as much squat strength with 40% fewer reps, and jumped higher (<a href="https://rio.upo.es/entities/publication/207041bc-b22b-451d-8fe0-278967e3d252/full" target="_blank" rel="noopener">Pareja-Blanco et al., 2017</a>). And sets with short rests built similar strength to regular sets in less time (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772" target="_blank" rel="noopener">Iversen et al., 2021</a>).</p>
+  </div>
+  <div class="card" style="display:grid;gap:10px">
+    <p class="lab" style="margin:0">How Will Ratelle uses them</p>
+    <p>Strength coach Will Ratelle programs density sets the same way, like 14 minutes of back squats. His starting weight is one you could do 5 sets of 5 with, about 72 to 78% of your max. He rests only as long as he needs, about 2 minutes or less.</p>
+    <p>To progress, he does one of these: more reps in the same time, the same reps in less time, a longer set, or more weight on the bar.</p>
+    <p>What he leaves out: deadlifts and other lifts from the floor, because pulling from the ground when you're tired is hard on your lower back. Also one-arm upper body lifts and small moves like curls and lateral raises.</p>
+    <p class="src">From his videos: <a href="https://www.youtube.com/watch?v=BTVzLksiEgw" target="_blank" rel="noopener">why density sets</a>, <a href="https://www.youtube.com/watch?v=U_jUB4OF41I" target="_blank" rel="noopener">density vs giant sets</a>, <a href="https://www.youtube.com/watch?v=wcfeBp8mmoQ" target="_blank" rel="noopener">which exercises work</a>.</p>
+  </div>
+</section>
+
+<section id="load">
+  <div class="head"><p class="lab">Your density weight</p><h2>Put in a recent set to get your density weight</h2></div>
+  <div class="card">
+    <form id="f" novalidate>
+      <p class="example" id="exNote">Example numbers loaded. Replace them with yours.</p>
+      <div class="row2">
+        <fieldset><legend>Standards for</legend><div class="seg">
+          <input type="radio" name="sex" id="sW" value="women" checked><label for="sW">Women</label>
+          <input type="radio" name="sex" id="sM" value="men"><label for="sM">Men</label></div></fieldset>
+        <fieldset><legend>Units</legend><div class="seg">
+          <input type="radio" name="unit" id="uLb" value="lb" checked><label for="uLb">lb</label>
+          <input type="radio" name="unit" id="uKg" value="kg"><label for="uKg">kg</label></div></fieldset>
+      </div>
+      <div class="row2">
+        <div class="inp"><label class="lab" for="bw">Bodyweight</label><input type="text" id="bw" inputmode="decimal" autocomplete="off" value="150"></div>
+        <div class="inp"><label class="lab" for="age">Age</label><input type="text" id="age" inputmode="numeric" autocomplete="off" value="30"></div>
+      </div>
+      <div class="inp"><label class="lab" for="sType">What kind of sets are these?</label>
+        <select id="sType">
+          <option value="set">Hard sets, 1 to 2 reps left</option>
+          <option value="fail">Sets to failure</option>
+          <option value="max">True max singles (tested 1RM)</option>
+        </select></div>
+      <div class="lifts" id="lifts"></div>
+      <p class="example" id="over12" hidden>Sets over 12 reps are counted as 12. Use a heavier set of 12 or fewer for a better estimate.</p>
+      <p class="private">Leave a lift blank to skip it. Everything updates as you type. Nothing you type is sent anywhere.</p>
+    </form>
+  </div>
+</section>
+
+<section id="score">
+  <div class="head"><p class="lab">Score your set</p><h2>Done your 14 minutes?</h2></div>
+  <div class="card" style="display:grid;gap:12px">
+    <div class="row2">
+      <div class="inp"><label class="lab" for="scLift">Lift</label><select id="scLift"></select></div>
+      <div class="inp"><label class="lab" for="scReps">Total reps</label><input type="text" id="scReps" inputmode="numeric" autocomplete="off" placeholder="—"></div>
+    </div>
+    <div class="verdict" id="scV">—</div>
+    <p class="muted" id="scN">Put in your total reps from the 14 minutes.</p>
+  </div>
+</section>
+
+<section id="std">
+  <div class="head"><p class="lab">Strength standards</p><h2>How strong should a paddler be?</h2>
+  <p class="muted" id="stdFor"></p></div>
+  <div class="card result">
+    <div><p class="lab">Bench press max</p><div class="ladder" id="benchL"></div><p class="gap" id="benchG"></p></div>
+    <div><p class="lab">Bench pull max</p><div class="ladder" id="wpuL"></div><p class="gap" id="wpuG"></p></div>
+  </div>
+</section>
+
+<section class="offers">
+  <div class="offer main">
+    <p class="eyebrow">Train with me</p>
+    <h3>A year-round gym program built for paddlers</h3>
+    <p class="muted">A new week every Monday in the app, built around the race season. Video feedback on your lifts every Form Check Friday.</p>
+    <div class="btns">
+      <a class="btn" href="https://app.dbspeed.app/join" target="_blank" rel="noopener">Start your free week</a>
+      <a class="btn ghost" href="https://www.skool.com/dragon-boat-engine-room-6134/about" target="_blank" rel="noopener">Look inside the community</a>
+    </div>
+    <p class="fine">First 7 days free. Questions? <a href="https://ig.me/m/martishih" target="_blank" rel="noopener">DM me DBSPEED on Instagram</a>.</p>
+  </div>
+</section>
+
+<section class="notes">
+  <p>How your max is estimated: from a hard set with 1 to 2 reps left, 1 rep ≈ 91% of your max, 2 reps ≈ 88.5%, 3 reps ≈ 86%, then the same curve up to 12 reps. A set to failure uses the Epley formula. A tested max is used as is. The density weight is 75% of that, rounded to 5 lb or 2.5 kg.</p>
+  <p>Pull-ups: same 30 to 35 target, bodyweight or weighted. Your max is your bodyweight plus any weight you add. If 75% of it is less than your bodyweight, do them at bodyweight. Can't do a full pull-up yet? Skip the bands and do your density set on the lat pulldown instead. To build your first pull-up, see the <a href="https://app.dbspeed.app/pull/guide">pull-up guide</a>.</p>
+  <p>Standards are set by bodyweight for women and men, and adjusted for your age group, from Junior B to Senior E. These are the standards DB Speed athletes train against.</p>
+</section>
+</main>
+
+<script>
+const BENCH=[["Entry",55,65,75,85,95,125,145,165,185,205],["Regional",70,80,90,100,110,145,165,185,205,225],["Provincial",85,95,105,115,125,165,185,205,225,245],["National",100,110,120,130,140,185,205,225,245,265],["CCWC",115,125,135,145,155,205,225,245,265,285],["NT Entry",130,140,150,160,170,225,245,265,285,305],["NT Standard",145,155,165,175,185,245,265,285,305,325],["NT Strong",160,170,180,190,200,265,285,305,325,345]];
+const WPU=[["Entry",70,85,100,115,125,140,155,170,185,195],["Regional",85,100,115,130,140,155,170,185,200,210],["Provincial",100,115,130,145,155,170,185,200,215,225],["National",115,130,145,160,170,185,200,215,230,240],["CCWC",130,145,160,175,185,200,215,230,245,255],["NT Entry",145,160,175,190,200,215,230,245,260,270],["NT Standard",160,175,190,205,215,230,245,260,275,285],["NT Strong",175,190,205,220,230,245,260,275,290,300]];
+const GROUPS=[{k:"Junior B (16 and under)",max:16,w:.575,m:.575},{k:"Junior A (18 and under)",max:18,w:.65,m:.65},{k:"U24 (24 and under)",max:24,w:.90,m:.95},{k:"Premier (25 to 39)",max:39,w:1,m:1},{k:"Senior A (40+)",max:49,w:.925,m:.925},{k:"Senior B (50+)",max:59,w:.875,m:.875},{k:"Senior C (60+)",max:69,w:.825,m:.825},{k:"Senior D (70+)",max:79,w:.75,m:.75},{k:"Senior E (80+)",max:999,w:.65,m:.65}];
+const LV={"NT Entry":"National Team Entry","NT Standard":"National Team Standard","NT Strong":"National Team Strong"};
+const LIFTS=[{id:"bench",n:"Bench press",ex:[115,5]},{id:"bpull",n:"Bench pull",ex:[125,5]},{id:"squat",n:"Squat",ex:["",""]},{id:"lat",n:"Lat pulldown",sub:"If you can't do a full pull-up yet",ex:["",""]},{id:"pull",n:"Pull-ups",sub:"Optional. Weight added, 0 = bodyweight",ex:["",""]}];
+const KG=0.45359237,$=id=>document.getElementById(id);
+const unit=()=>document.querySelector('input[name=unit]:checked').value;
+const sex=()=>document.querySelector('input[name=sex]:checked').value;
+const numv=el=>{const v=parseFloat(String(el.value).replace(",","."));return isFinite(v)?v:NaN};
+const num=id=>numv($(id));
+const toLb=v=>unit()==="kg"?v/KG:v;
+const fmt=lb=>unit()==="kg"?`${(Math.round(lb*KG/2.5)*2.5).toLocaleString("en-CA")} kg`:`${Math.round(lb/5)*5} lb`;
+const fmtX=lb=>unit()==="kg"?`${(Math.round(lb*KG*2)/2).toLocaleString("en-CA")} kg`:`${Math.round(lb)} lb`;
+function est1rm(w,r,type){if(!(w>0))return 0;if(type==="max")return w;r=Math.round(r);if(!(r>=1))return 0;r=Math.min(r,12);if(type==="fail")return r===1?w:w*(1+r/30);const p=({1:.91,2:.885,3:.86})[r]||1/(1+(r+2)/30);return w/p}
+function col(bw){if(sex()==="women")return 1+(bw<115?0:bw<130?1:bw<145?2:bw<160?3:4);return 6+(bw<145?0:bw<160?1:bw<175?2:bw<190?3:4)}
+function group(){const a=Math.round(num("age"));return(a>0&&GROUPS.find(g=>a<=g.max))||GROUPS[3]}
+const fac=()=>sex()==="women"?group().w:group().m;
+
+$("lifts").innerHTML=LIFTS.map(l=>`<div class="lrow"><div class="name">${l.n}${l.sub?`<small>${l.sub}</small>`:""}</div>
+<div class="inp"><span>${l.id==="pull"?"Added":"Weight"}</span><input type="text" id="${l.id}W" inputmode="decimal" autocomplete="off" value="${l.ex[0]}" placeholder="—"></div>
+<div class="inp"><span>Reps</span><input type="text" id="${l.id}R" inputmode="numeric" autocomplete="off" value="${l.ex[1]}" placeholder="—"></div>
+<div class="out"><span class="k">Density weight · ${Math.round((l.pct||.75)*100)}%</span><span class="v" id="${l.id}D">—</span><span class="m" id="${l.id}M"></span></div></div>`).join("");
+$("scLift").innerHTML=LIFTS.map(l=>`<option value="${l.id}">${l.n}</option>`).join("");
+
+const maxes={};
+function ladder(el,table,val,c){const f=fac();let idx=-1;table.forEach((r,i)=>{if(val>=Math.round(r[c]*f))idx=i});
+el.innerHTML=table.map((r,i)=>{const s=Math.round(r[c]*f),w=val?Math.max(0,Math.min(100,val/s*100)):0;return `<div class="rung ${val&&i<=idx?"hit":""} ${val&&i===idx?"cur":""}"><span class="n">${LV[r[0]]||r[0]}</span><span class="bar"><i style="width:${w}%"></i></span><span class="v">${fmtX(s)}</span></div>`}).join("");return idx}
+function gap(el,table,val,c,idx,what){if(!val){el.textContent=num("bw")>0?`Put in a ${what} set above to see your level.`:`Put in your bodyweight and a ${what} set above to see your level.`;return}const n=table[idx+1];el.innerHTML=n?`${idx<0?"Below Entry. ":`You're at ${LV[table[idx][0]]||table[idx][0]}. `}<b>+${fmtX(Math.max(1,Math.round(n[c]*fac())-val))}</b> to ${LV[n[0]]||n[0]}`:"Top of the table."}
+function render(){
+  const bw=toLb(num("bw"))||0,type=$("sType").value;
+  LIFTS.forEach(l=>{const w=numv($(l.id+"W")),r=numv($(l.id+"R"));let m=0;
+    if(l.id==="pull"){if(bw&&(r>=1||type==="max"))m=est1rm(bw+toLb(isNaN(w)?0:w),r,type)}else if(w>0)m=est1rm(toLb(w),r,type);
+    maxes[l.id]=m;const D=$(l.id+"D"),M=$(l.id+"M");
+    if(!m){D.textContent="—";M.textContent=l.id==="pull"&&!bw&&r>=1?"Add your bodyweight":"";return}
+    if(l.id==="pull"){const add=m*.75-bw;D.textContent=add<2.5/KG/2?"Bodyweight":`+${fmt(add)}`;M.textContent=`Max ${fmtX(m)} total`}
+    else{D.textContent=fmt(m*(l.pct||.75));M.textContent=`Max ${fmtX(m)}${type==="max"?"":" est."}`}});
+  $("over12").hidden=!(type!=="max"&&LIFTS.some(l=>numv($(l.id+"R"))>12));
+  const c=col(bw||150);
+  $("stdFor").textContent=`${sex()==="women"?"Women":"Men"} · ${group().k}${num("age")>0?"":" (age not set)"}${bw?` · ${fmtX(bw)}`:""}`;
+  const bi=ladder($("benchL"),BENCH,bw?maxes.bench:0,c);gap($("benchG"),BENCH,bw?maxes.bench:0,c,bi,"bench press");
+  const pv=maxes.bpull||0;
+  const wi=ladder($("wpuL"),WPU,bw?pv:0,c);gap($("wpuG"),WPU,bw?pv:0,c,wi,"bench pull");
+  const t=Math.round(num("scReps"));const V=$("scV"),N=$("scN");V.className="verdict";
+  const sl=$("scLift").value,dv=$(sl+"D").textContent;const lw=dv==="—"?"the same weight":sl==="pull"?(dv==="Bodyweight"?"doing them at bodyweight":`the same added weight (${dv})`):dv;
+  if(!(t>0)||isNaN(t)){V.textContent="—";N.textContent="Put in your total reps from the 14 minutes."}
+  else if(t<30){V.textContent="Too heavy";N.textContent="Under 30. Go lighter next time."}
+  else if(t<=35){V.textContent="Right weight";V.classList.add("ok");N.textContent=`Keep ${lw} and beat ${t} next time.`}
+  else{V.textContent="Go heavier";V.classList.add("up");N.textContent="Over 35. Add weight next time."}
+}
+let touched=false;
+document.addEventListener("input",e=>{if(!touched&&e.target.closest("#f")){touched=true;$("exNote").hidden=true}render()});
+document.addEventListener("change",render);
+document.querySelectorAll("input[name=unit]").forEach(r=>r.addEventListener("change",()=>{const f=r.value==="kg"?KG:1/KG;["bw",...LIFTS.map(l=>l.id+"W")].forEach(id=>{const v=num(id);if(v)$(id).value=r.value==="kg"?Math.round(v*f*10)/10:Math.round(v*f*2)/2});render()}));
+render();
+</script>
+</body></html>
