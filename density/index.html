@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
 <title>The Density Set Guide · DB Speed</title>
 <meta name="description" content="Free density set guide for dragon boat paddlers: 14 minutes, about 75% of your max, 30 to 35 reps. Get your weight and see your bench and bench pull level.">
 <meta property="og:title" content="The Density Set Guide · DB Speed">
@@ -237,7 +238,8 @@ select{font:500 16px var(--body);padding:12px}
 .foot{font:700 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 @media (prefers-reduced-motion:reduce){.rung .bar i{transition:none}html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-</style><style>
+</style>
+<style>
 .steps{display:grid;gap:12px;counter-reset:s;padding:0;margin:0;list-style:none}
 .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .steps li::before{counter-increment:s;content:counter(s);font:800 40px/.9 var(--display);color:var(--accent)}
@@ -265,6 +267,8 @@ select{font:500 16px var(--body);padding:12px}
 .src a{color:var(--muted)}
 .draftbar{background:#f2b233;color:#1a1405;font:700 14px var(--body);padding:8px 12px;border-radius:8px}
 .pending{border:1px dashed var(--accent);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:15px}
+#calc .verdict{font-size:22px;padding-bottom:10px}
+.stat .v small{font-size:15px}
 </style>
 </head>
 <body>
@@ -277,94 +281,78 @@ select{font:500 16px var(--body);padding:12px}
   <p class="lead">Same bench numbers for months? Stop counting reps. Start a clock.</p>
   <ul class="jump">
     <li><a href="#how"><span>1</span><em>How it works</em></a></li>
-    <li><a href="#load"><span>2</span><em>Your weight</em></a></li>
-    <li><a href="#score"><span>3</span><em>Score your set</em></a></li>
-    <li><a href="#std"><span>4</span><em>Standards</em></a></li>
+    <li><a href="#calc"><span>2</span><em>Your weight</em></a></li>
+    <li><a href="#std"><span>3</span><em>Standards</em></a></li>
   </ul>
 </section>
 
 <section id="how">
-  <div class="head"><p class="lab">How it works</p><h2>Set a clock and do as many solid reps as you can in 14 minutes</h2></div>
+  <div class="head"><p class="lab">How it works</p><h2>14 minutes, one lift, as many solid reps as you can</h2></div>
   <ol class="steps">
-    <li><div><b>Set a timer for 14 minutes</b>Warm up first, working up to your density weight. Then pick one lift: bench press, bench pull or squat. For pulling, the bench pull is your best pick. Pull-ups also work, bodyweight or weighted (no full pull-up yet? Use the lat pulldown, not bands). No deadlifts: they're too taxing for a density set.</div></li>
-    <li><div><b>Load about 75% of your max</b>Don't know your max? The calculator below gives you the weight.</div></li>
-    <li><div><b>Solid, explosive reps, with intention</b>If a rep feels off, rack it, reset and go again. Your energy that day decides how many reps you do in each set, maybe 2, maybe 5, and how long you rest. Rest only as long as you need, then get back under the bar.</div></li>
-    <li><div><b>Keep track and beat your total</b>Write down your reps. Next time, aim for more.</div></li>
+    <li><div><b>Set a timer for 14 minutes</b>Warm up first. Bench press, bench pull or squat. No deadlifts: too taxing.</div></li>
+    <li><div><b>Load about 75% of your max</b>The calculator below gives you the weight.</div></li>
+    <li><div><b>Solid, explosive reps</b>If a rep feels off, rack it, reset and go again. Rest as long as you need.</div></li>
+    <li><div><b>Beat your total next time</b>Write down your reps.</div></li>
   </ol>
   <div class="card" style="display:grid;gap:10px">
     <p class="lab" style="margin:0">The target: 30 to 35 reps</p>
     <div class="target">
-      <div><span class="v">Under 30</span><span class="k">Too heavy. Go lighter next time.</span></div>
-      <div class="on"><span class="v">30 to 35</span><span class="k">Right weight. Beat your total.</span></div>
-      <div><span class="v">Over 35</span><span class="k">Go heavier next time.</span></div>
+      <div><span class="v">Under 30</span><span class="k">Go lighter</span></div>
+      <div class="on"><span class="v">30 to 35</span><span class="k">Right weight</span></div>
+      <div><span class="v">Over 35</span><span class="k">Go heavier</span></div>
     </div>
   </div>
-  <p class="muted">And if you yap a lot at the gym, those 14 minutes keep you locked in, so you still get through your workout on time.</p>
+  <p class="src">Why it works: short breaks keep bar speed high (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6851217" target="_blank" rel="noopener">Latella 2019</a>), stopping before reps slow down builds the same strength with fewer reps (<a href="https://rio.upo.es/entities/publication/207041bc-b22b-451d-8fe0-278967e3d252/full" target="_blank" rel="noopener">Pareja-Blanco 2017</a>), and short-rest sets get it done in less time (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772" target="_blank" rel="noopener">Iversen 2021</a>).</p>
 </section>
 
-<section id="why">
-  <div class="head"><p class="lab">Why it works</p><h2>Every rep is a good one</h2></div>
-  <div class="why">
-    <p>With a fixed rep scheme, you chase a number and grind out ugly reps to hit it. With a clock, a slow rep is your cue to rack it and reset. You get a lot of fast, solid reps in 14 minutes instead of a few slow ones.</p>
-    <p class="src">The research lines up. Short breaks inside a set keep bar speed and power higher than straight sets (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6851217" target="_blank" rel="noopener">Latella et al., 2019</a>). Lifters who stopped their sets before reps slowed down much gained as much squat strength with 40% fewer reps, and jumped higher (<a href="https://rio.upo.es/entities/publication/207041bc-b22b-451d-8fe0-278967e3d252/full" target="_blank" rel="noopener">Pareja-Blanco et al., 2017</a>). And sets with short rests built similar strength to regular sets in less time (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772" target="_blank" rel="noopener">Iversen et al., 2021</a>).</p>
-  </div>
-  <div class="card" style="display:grid;gap:10px">
-    <p class="lab" style="margin:0">How Will Ratelle uses them</p>
-    <p>Strength coach Will Ratelle programs density sets the same way, like 14 minutes of back squats. His starting weight is one you could do 5 sets of 5 with, about 72 to 78% of your max. He rests only as long as he needs, about 2 minutes or less.</p>
-    <p>To progress, he does one of these: more reps in the same time, the same reps in less time, a longer set, or more weight on the bar.</p>
-    <p>What he leaves out: deadlifts and other lifts from the floor, because pulling from the ground when you're tired is hard on your lower back. Also one-arm upper body lifts and small moves like curls and lateral raises.</p>
-    <p class="src">From his videos: <a href="https://www.youtube.com/watch?v=BTVzLksiEgw" target="_blank" rel="noopener">why density sets</a>, <a href="https://www.youtube.com/watch?v=U_jUB4OF41I" target="_blank" rel="noopener">density vs giant sets</a>, <a href="https://www.youtube.com/watch?v=wcfeBp8mmoQ" target="_blank" rel="noopener">which exercises work</a>.</p>
-  </div>
-</section>
-
-<section id="load">
-  <div class="head"><p class="lab">Your density weight</p><h2>Put in a recent set to get your density weight</h2></div>
+<section id="calc">
+  <div class="head"><p class="lab">Your density weight</p></div>
   <div class="card">
     <form id="f" novalidate>
       <p class="example" id="exNote">Example numbers loaded. Replace them with yours.</p>
       <div class="row2">
-        <fieldset><legend>Standards for</legend><div class="seg">
+        <div class="seg">
           <input type="radio" name="sex" id="sW" value="women" checked><label for="sW">Women</label>
-          <input type="radio" name="sex" id="sM" value="men"><label for="sM">Men</label></div></fieldset>
-        <fieldset><legend>Units</legend><div class="seg">
+          <input type="radio" name="sex" id="sM" value="men"><label for="sM">Men</label></div>
+        <div class="seg">
           <input type="radio" name="unit" id="uLb" value="lb" checked><label for="uLb">lb</label>
-          <input type="radio" name="unit" id="uKg" value="kg"><label for="uKg">kg</label></div></fieldset>
+          <input type="radio" name="unit" id="uKg" value="kg"><label for="uKg">kg</label></div>
       </div>
       <div class="row2">
         <div class="inp"><label class="lab" for="bw">Bodyweight</label><input type="text" id="bw" inputmode="decimal" autocomplete="off" value="150"></div>
         <div class="inp"><label class="lab" for="age">Age</label><input type="text" id="age" inputmode="numeric" autocomplete="off" value="30"></div>
       </div>
-      <div class="inp"><label class="lab" for="sType">What kind of sets are these?</label>
+      <div class="inp"><label class="lab" for="sType">Your recent set</label>
         <select id="sType">
-          <option value="set">Hard sets, 1 to 2 reps left</option>
-          <option value="fail">Sets to failure</option>
-          <option value="max">True max singles (tested 1RM)</option>
+          <option value="set">Hard set, 1 to 2 reps left</option>
+          <option value="fail">Set to failure</option>
+          <option value="max">Tested max (1 rep)</option>
         </select></div>
-      <div class="lifts" id="lifts"></div>
-      <p class="example" id="over12" hidden>Sets over 12 reps are counted as 12. Use a heavier set of 12 or fewer for a better estimate.</p>
-      <p class="private">Leave a lift blank to skip it. Everything updates as you type. Nothing you type is sent anywhere.</p>
+      <div class="inp"><label class="lab" for="lift">Exercise</label><select id="lift"></select></div>
+      <div class="row2">
+        <div class="inp"><label class="lab" for="w" id="wLab">Weight</label><input type="text" id="w" inputmode="decimal" autocomplete="off"></div>
+        <div class="inp"><label class="lab" for="r">Reps</label><input type="text" id="r" inputmode="numeric" autocomplete="off"></div>
+      </div>
+      <p class="example" id="over12" hidden>Over 12 reps counts as 12. A heavier set gives a better number.</p>
+      <div class="stats" style="grid-template-columns:1fr 1fr">
+        <div class="stat"><span class="k">Density weight</span><span class="v" id="dw">—</span><span class="note" id="dwN" style="font-size:14px;color:var(--muted)"></span></div>
+        <div class="stat"><span class="k">Target</span><span class="v">30 to 35</span><span style="font-size:14px;color:var(--muted)">reps in 14 minutes</span></div>
+      </div>
+      <div class="row2" style="align-items:end">
+        <div class="inp"><label class="lab" for="scReps">Done it? Your total</label><input type="text" id="scReps" inputmode="numeric" autocomplete="off" placeholder="—"></div>
+        <div class="verdict" id="scV"></div>
+      </div>
+      <p class="private">Nothing you type is sent anywhere.</p>
     </form>
   </div>
 </section>
 
-<section id="score">
-  <div class="head"><p class="lab">Score your set</p><h2>Done your 14 minutes?</h2></div>
-  <div class="card" style="display:grid;gap:12px">
-    <div class="row2">
-      <div class="inp"><label class="lab" for="scLift">Lift</label><select id="scLift"></select></div>
-      <div class="inp"><label class="lab" for="scReps">Total reps</label><input type="text" id="scReps" inputmode="numeric" autocomplete="off" placeholder="—"></div>
-    </div>
-    <div class="verdict" id="scV">—</div>
-    <p class="muted" id="scN">Put in your total reps from the 14 minutes.</p>
-  </div>
-</section>
-
 <section id="std">
-  <div class="head"><p class="lab">Strength standards</p><h2>How strong should a paddler be?</h2>
+  <div class="head"><p class="lab">Paddler strength standards</p><h2>Entry to National Team</h2>
   <p class="muted" id="stdFor"></p></div>
   <div class="card result">
     <div><p class="lab">Bench press max</p><div class="ladder" id="benchL"></div><p class="gap" id="benchG"></p></div>
-    <div><p class="lab">Bench pull max</p><div class="ladder" id="wpuL"></div><p class="gap" id="wpuG"></p></div>
+    <div><p class="lab">Bench pull max</p><div class="ladder" id="bpullL"></div><p class="gap" id="bpullG"></p></div>
   </div>
 </section>
 
@@ -382,18 +370,19 @@ select{font:500 16px var(--body);padding:12px}
 </section>
 
 <section class="notes">
-  <p>How your max is estimated: from a hard set with 1 to 2 reps left, 1 rep ≈ 91% of your max, 2 reps ≈ 88.5%, 3 reps ≈ 86%, then the same curve up to 12 reps. A set to failure uses the Epley formula. A tested max is used as is. The density weight is 75% of that, rounded to 5 lb or 2.5 kg.</p>
-  <p>Pull-ups: same 30 to 35 target, bodyweight or weighted. Your max is your bodyweight plus any weight you add. If 75% of it is less than your bodyweight, do them at bodyweight. Can't do a full pull-up yet? Skip the bands and do your density set on the lat pulldown instead. To build your first pull-up, see the <a href="https://app.dbspeed.app/pull/guide">pull-up guide</a>.</p>
-  <p>Standards are set by bodyweight for women and men, and adjusted for your age group, from Junior B to Senior E. These are the standards DB Speed athletes train against.</p>
+  <p>Your max is estimated from your set: 1 rep left in the tank ≈ 91% of max, 2 ≈ 88.5%, 3 ≈ 86%, and so on up to 12 reps. Sets to failure use the Epley formula. The density weight is 75%, rounded to 5 lb or 2.5 kg.</p>
+  <p>Pull-ups: same 30 to 35, bodyweight or weighted. No full pull-up yet? Use the lat pulldown, not bands. To build your first pull-up, see the <a href="https://app.dbspeed.app/pull/guide">pull-up guide</a>.</p>
+  <p>Standards are by bodyweight for women and men, adjusted for age group (Junior B to Senior E). These are the standards DB Speed athletes train against.</p>
 </section>
 </main>
 
 <script>
 const BENCH=[["Entry",55,65,75,85,95,125,145,165,185,205],["Regional",70,80,90,100,110,145,165,185,205,225],["Provincial",85,95,105,115,125,165,185,205,225,245],["National",100,110,120,130,140,185,205,225,245,265],["CCWC",115,125,135,145,155,205,225,245,265,285],["NT Entry",130,140,150,160,170,225,245,265,285,305],["NT Standard",145,155,165,175,185,245,265,285,305,325],["NT Strong",160,170,180,190,200,265,285,305,325,345]];
-const WPU=[["Entry",70,85,100,115,125,140,155,170,185,195],["Regional",85,100,115,130,140,155,170,185,200,210],["Provincial",100,115,130,145,155,170,185,200,215,225],["National",115,130,145,160,170,185,200,215,230,240],["CCWC",130,145,160,175,185,200,215,230,245,255],["NT Entry",145,160,175,190,200,215,230,245,260,270],["NT Standard",160,175,190,205,215,230,245,260,275,285],["NT Strong",175,190,205,220,230,245,260,275,290,300]];
+const PULL=[["Entry",70,85,100,115,125,140,155,170,185,195],["Regional",85,100,115,130,140,155,170,185,200,210],["Provincial",100,115,130,145,155,170,185,200,215,225],["National",115,130,145,160,170,185,200,215,230,240],["CCWC",130,145,160,175,185,200,215,230,245,255],["NT Entry",145,160,175,190,200,215,230,245,260,270],["NT Standard",160,175,190,205,215,230,245,260,275,285],["NT Strong",175,190,205,220,230,245,260,275,290,300]];
 const GROUPS=[{k:"Junior B (16 and under)",max:16,w:.575,m:.575},{k:"Junior A (18 and under)",max:18,w:.65,m:.65},{k:"U24 (24 and under)",max:24,w:.90,m:.95},{k:"Premier (25 to 39)",max:39,w:1,m:1},{k:"Senior A (40+)",max:49,w:.925,m:.925},{k:"Senior B (50+)",max:59,w:.875,m:.875},{k:"Senior C (60+)",max:69,w:.825,m:.825},{k:"Senior D (70+)",max:79,w:.75,m:.75},{k:"Senior E (80+)",max:999,w:.65,m:.65}];
 const LV={"NT Entry":"National Team Entry","NT Standard":"National Team Standard","NT Strong":"National Team Strong"};
-const LIFTS=[{id:"bench",n:"Bench press",ex:[115,5]},{id:"bpull",n:"Bench pull",ex:[125,5]},{id:"squat",n:"Squat",ex:["",""]},{id:"lat",n:"Lat pulldown",sub:"If you can't do a full pull-up yet",ex:["",""]},{id:"pull",n:"Pull-ups",sub:"Optional. Weight added, 0 = bodyweight",ex:["",""]}];
+const LIFTS=[{id:"bench",n:"Bench press"},{id:"bpull",n:"Bench pull"},{id:"squat",n:"Squat"},{id:"lat",n:"Lat pulldown"},{id:"pull",n:"Pull-ups"}];
+{
 const KG=0.45359237,$=id=>document.getElementById(id);
 const unit=()=>document.querySelector('input[name=unit]:checked').value;
 const sex=()=>document.querySelector('input[name=sex]:checked').value;
@@ -406,42 +395,42 @@ function est1rm(w,r,type){if(!(w>0))return 0;if(type==="max")return w;r=Math.rou
 function col(bw){if(sex()==="women")return 1+(bw<115?0:bw<130?1:bw<145?2:bw<160?3:4);return 6+(bw<145?0:bw<160?1:bw<175?2:bw<190?3:4)}
 function group(){const a=Math.round(num("age"));return(a>0&&GROUPS.find(g=>a<=g.max))||GROUPS[3]}
 const fac=()=>sex()==="women"?group().w:group().m;
-
-$("lifts").innerHTML=LIFTS.map(l=>`<div class="lrow"><div class="name">${l.n}${l.sub?`<small>${l.sub}</small>`:""}</div>
-<div class="inp"><span>${l.id==="pull"?"Added":"Weight"}</span><input type="text" id="${l.id}W" inputmode="decimal" autocomplete="off" value="${l.ex[0]}" placeholder="—"></div>
-<div class="inp"><span>Reps</span><input type="text" id="${l.id}R" inputmode="numeric" autocomplete="off" value="${l.ex[1]}" placeholder="—"></div>
-<div class="out"><span class="k">Density weight · ${Math.round((l.pct||.75)*100)}%</span><span class="v" id="${l.id}D">—</span><span class="m" id="${l.id}M"></span></div></div>`).join("");
-$("scLift").innerHTML=LIFTS.map(l=>`<option value="${l.id}">${l.n}</option>`).join("");
-
+// one set of inputs per exercise, so switching keeps what was typed
+const vals={bench:{w:"115",r:"5"},bpull:{w:"125",r:"5"},squat:{w:"",r:""},lat:{w:"",r:""},pull:{w:"",r:""}};
 const maxes={};
+$("lift").innerHTML=LIFTS.map(l=>`<option value="${l.id}">${l.n}</option>`).join("");
+let cur="bench";
+function load(){$("w").value=vals[cur].w;$("r").value=vals[cur].r;$("wLab").textContent=cur==="pull"?"Weight added (0 = none)":"Weight"}
+function maxOf(id,bw,type){const v=vals[id],w=parseFloat(String(v.w).replace(",",".")),r=parseFloat(v.r);
+  if(id==="pull")return bw&&(r>=1||type==="max")?est1rm(bw+toLb(isNaN(w)?0:w),r,type):0;
+  return w>0?est1rm(toLb(w),r,type):0}
 function ladder(el,table,val,c){const f=fac();let idx=-1;table.forEach((r,i)=>{if(val>=Math.round(r[c]*f))idx=i});
-el.innerHTML=table.map((r,i)=>{const s=Math.round(r[c]*f),w=val?Math.max(0,Math.min(100,val/s*100)):0;return `<div class="rung ${val&&i<=idx?"hit":""} ${val&&i===idx?"cur":""}"><span class="n">${LV[r[0]]||r[0]}</span><span class="bar"><i style="width:${w}%"></i></span><span class="v">${fmtX(s)}</span></div>`}).join("");return idx}
-function gap(el,table,val,c,idx,what){if(!val){el.textContent=num("bw")>0?`Put in a ${what} set above to see your level.`:`Put in your bodyweight and a ${what} set above to see your level.`;return}const n=table[idx+1];el.innerHTML=n?`${idx<0?"Below Entry. ":`You're at ${LV[table[idx][0]]||table[idx][0]}. `}<b>+${fmtX(Math.max(1,Math.round(n[c]*fac())-val))}</b> to ${LV[n[0]]||n[0]}`:"Top of the table."}
+  el.innerHTML=table.map((r,i)=>{const s=Math.round(r[c]*f),w=val?Math.max(0,Math.min(100,val/s*100)):0;return `<div class="rung ${val&&i<=idx?"hit":""} ${val&&i===idx?"cur":""}"><span class="n">${LV[r[0]]||r[0]}</span><span class="bar"><i style="width:${w}%"></i></span><span class="v">${fmtX(s)}</span></div>`}).join("");return idx}
+function gap(el,table,val,c,idx,what){if(!val){el.textContent=`Pick ${what} above to see your level.`;return}const n=table[idx+1];
+  el.innerHTML=n?`${idx<0?"Below Entry. ":`You're at ${LV[table[idx][0]]||table[idx][0]}. `}<b>+${fmtX(Math.max(1,Math.round(n[c]*fac())-val))}</b> to ${LV[n[0]]||n[0]}`:"Top of the table."}
 function render(){
   const bw=toLb(num("bw"))||0,type=$("sType").value;
-  LIFTS.forEach(l=>{const w=numv($(l.id+"W")),r=numv($(l.id+"R"));let m=0;
-    if(l.id==="pull"){if(bw&&(r>=1||type==="max"))m=est1rm(bw+toLb(isNaN(w)?0:w),r,type)}else if(w>0)m=est1rm(toLb(w),r,type);
-    maxes[l.id]=m;const D=$(l.id+"D"),M=$(l.id+"M");
-    if(!m){D.textContent="—";M.textContent=l.id==="pull"&&!bw&&r>=1?"Add your bodyweight":"";return}
-    if(l.id==="pull"){const add=m*.75-bw;D.textContent=add<2.5/KG/2?"Bodyweight":`+${fmt(add)}`;M.textContent=`Max ${fmtX(m)} total`}
-    else{D.textContent=fmt(m*(l.pct||.75));M.textContent=`Max ${fmtX(m)}${type==="max"?"":" est."}`}});
-  $("over12").hidden=!(type!=="max"&&LIFTS.some(l=>numv($(l.id+"R"))>12));
+  LIFTS.forEach(l=>maxes[l.id]=maxOf(l.id,bw,type));
+  const m=maxes[cur];let dtxt="—",note="";
+  if(m){if(cur==="pull"){const add=m*.75-bw;dtxt=add<2.5/KG/2?"Bodyweight":`+${fmt(add)}`;note=`Max ${fmtX(m)} with bodyweight`}else{dtxt=fmt(m*.75);note=`Max ${fmtX(m)}${type==="max"?"":" est."}`}}
+  else if(cur==="pull"&&!bw)note="Add your bodyweight";
+  $("dw").textContent=dtxt;$("dwN").textContent=note;
+  $("over12").hidden=!(type!=="max"&&numv($("r"))>12);
+  const t=Math.round(num("scReps")),V=$("scV");V.className="verdict";
+  if(!(t>0))V.textContent="";else if(t<30)V.textContent="Go lighter";else if(t<=35){V.textContent="Right weight";V.classList.add("ok")}else{V.textContent="Go heavier";V.classList.add("up")}
   const c=col(bw||150);
-  $("stdFor").textContent=`${sex()==="women"?"Women":"Men"} · ${group().k}${num("age")>0?"":" (age not set)"}${bw?` · ${fmtX(bw)}`:""}`;
-  const bi=ladder($("benchL"),BENCH,bw?maxes.bench:0,c);gap($("benchG"),BENCH,bw?maxes.bench:0,c,bi,"bench press");
-  const pv=maxes.bpull||0;
-  const wi=ladder($("wpuL"),WPU,bw?pv:0,c);gap($("wpuG"),WPU,bw?pv:0,c,wi,"bench pull");
-  const t=Math.round(num("scReps"));const V=$("scV"),N=$("scN");V.className="verdict";
-  const sl=$("scLift").value,dv=$(sl+"D").textContent;const lw=dv==="—"?"the same weight":sl==="pull"?(dv==="Bodyweight"?"doing them at bodyweight":`the same added weight (${dv})`):dv;
-  if(!(t>0)||isNaN(t)){V.textContent="—";N.textContent="Put in your total reps from the 14 minutes."}
-  else if(t<30){V.textContent="Too heavy";N.textContent="Under 30. Go lighter next time."}
-  else if(t<=35){V.textContent="Right weight";V.classList.add("ok");N.textContent=`Keep ${lw} and beat ${t} next time.`}
-  else{V.textContent="Go heavier";V.classList.add("up");N.textContent="Over 35. Add weight next time."}
+  $("stdFor").textContent=`${sex()==="women"?"Women":"Men"} · ${group().k}${num("age")>0?"":" (add your age)"}${bw?` · ${fmtX(bw)}`:""}`;
+  const bi=ladder($("benchL"),BENCH,bw?maxes.bench:0,c);gap($("benchG"),BENCH,bw?maxes.bench:0,c,bi,"Bench press");
+  const pi=ladder($("bpullL"),PULL,bw?maxes.bpull:0,c);gap($("bpullG"),PULL,bw?maxes.bpull:0,c,pi,"Bench pull");
 }
 let touched=false;
-document.addEventListener("input",e=>{if(!touched&&e.target.closest("#f")){touched=true;$("exNote").hidden=true}render()});
+$("f").addEventListener("input",e=>{if(e.target.id==="w"||e.target.id==="r")vals[cur][e.target.id]=e.target.value;if(!touched){touched=true;$("exNote").hidden=true}render()});
+$("f").addEventListener("submit",e=>e.preventDefault());
+$("lift").addEventListener("change",()=>{cur=$("lift").value;load();render()});
 document.addEventListener("change",render);
-document.querySelectorAll("input[name=unit]").forEach(r=>r.addEventListener("change",()=>{const f=r.value==="kg"?KG:1/KG;["bw",...LIFTS.map(l=>l.id+"W")].forEach(id=>{const v=num(id);if(v)$(id).value=r.value==="kg"?Math.round(v*f*10)/10:Math.round(v*f*2)/2});render()}));
-render();
+document.querySelectorAll("input[name=unit]").forEach(r=>r.addEventListener("change",()=>{const f=r.value==="kg"?KG:1/KG,rd=v=>r.value==="kg"?Math.round(v*f*10)/10:Math.round(v*f*2)/2;
+  const b=num("bw");if(b)$("bw").value=rd(b);Object.values(vals).forEach(v=>{const x=parseFloat(String(v.w).replace(",","."));if(x)v.w=String(rd(x))});load();render()}));
+load();render();
+}
 </script>
 </body></html>
