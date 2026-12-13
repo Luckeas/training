@@ -320,7 +320,7 @@ select{font:500 16px var(--body);padding:12px}
       </div>
       <div class="row2">
         <div class="inp"><label class="lab" for="bw">Bodyweight</label><input type="text" id="bw" inputmode="decimal" autocomplete="off" value="150"></div>
-        <div class="inp"><label class="lab" for="age">Age</label><input type="text" id="age" inputmode="numeric" autocomplete="off" value="30"></div>
+        <div class="inp"><label class="lab" for="cat">Category</label><select id="cat"></select></div>
       </div>
       <div class="inp"><label class="lab" for="sType">Your recent set</label>
         <select id="sType">
@@ -380,7 +380,7 @@ select{font:500 16px var(--body);padding:12px}
 <section class="notes">
   <p>Your max is estimated from your set to failure with the Epley formula, up to 12 reps. A tested 1-rep max is used as is. The density weight is 75%, rounded to 5 lb or 2.5 kg.</p>
   <p>Pull-ups: same 30 to 35, bodyweight or weighted. No full pull-up yet? Use the lat pulldown, not bands. To build your first pull-up, see the <a href="https://app.dbspeed.app/pull/guide">pull-up guide</a>.</p>
-  <p>Standards are by bodyweight for women and men, adjusted for age group (Junior B to Senior E). These are the standards DB Speed athletes train against.</p>
+  <p>Standards are by bodyweight for women and men, adjusted for your category (Junior B to Senior E). These are the standards DB Speed athletes train against.</p>
 </section>
 </main>
 
@@ -401,11 +401,12 @@ const fmt=lb=>unit()==="kg"?`${(Math.round(lb*KG/2.5)*2.5).toLocaleString("en-CA
 const fmtX=lb=>unit()==="kg"?`${(Math.round(lb*KG*2)/2).toLocaleString("en-CA")} kg`:`${Math.round(lb)} lb`;
 function est1rm(w,r,type){if(!(w>0))return 0;if(type==="max")return w;r=Math.round(r);if(!(r>=1))return 0;r=Math.min(r,12);if(type==="fail")return r===1?w:w*(1+r/30);const p=({1:.91,2:.885,3:.86})[r]||1/(1+(r+2)/30);return w/p}
 function col(bw){if(sex()==="women")return 1+(bw<115?0:bw<130?1:bw<145?2:bw<160?3:4);return 6+(bw<145?0:bw<160?1:bw<175?2:bw<190?3:4)}
-function group(){const a=Math.round(num("age"));return(a>0&&GROUPS.find(g=>a<=g.max))||GROUPS[3]}
+function group(){return GROUPS[+$("cat").value]||GROUPS[3]}
 const fac=()=>sex()==="women"?group().w:group().m;
 // one set of inputs per exercise, so switching keeps what was typed
 const vals={bench:{w:"115",r:"5"},bpull:{w:"125",r:"5"},squat:{w:"",r:""},lat:{w:"",r:""},pull:{w:"",r:""}};
 const maxes={};
+$("cat").innerHTML=GROUPS.map((g,i)=>`<option value="${i}"${i===3?" selected":""}>${g.k}</option>`).join("");
 $("lift").innerHTML=LIFTS.map(l=>`<option value="${l.id}">${l.n}</option>`).join("");
 let cur="bench";
 function load(){$("w").value=vals[cur].w;$("r").value=vals[cur].r;$("wLab").textContent=cur==="pull"?"Weight added (0 = none)":"Weight"}
@@ -427,7 +428,7 @@ function render(){
   const t=Math.round(num("scReps")),V=$("scV");V.className="verdict";
   if(!(t>0))V.textContent="";else if(t<30)V.textContent="Go lighter";else if(t<=35){V.textContent="Right weight";V.classList.add("ok")}else{V.textContent="Go heavier";V.classList.add("up")}
   const c=col(bw||150);
-  $("stdFor").textContent=`${sex()==="women"?"Women":"Men"} · ${group().k}${num("age")>0?"":" (add your age)"}${bw?` · ${fmtX(bw)}`:""}`;
+  $("stdFor").textContent=`${sex()==="women"?"Women":"Men"} · ${group().k}${bw?` · ${fmtX(bw)}`:""}`;
   const bi=ladder($("benchL"),BENCH,bw?maxes.bench:0,c);gap($("benchG"),BENCH,bw?maxes.bench:0,c,bi,"Bench press");
   const pi=ladder($("bpullL"),PULL,bw?maxes.bpull:0,c);gap($("bpullG"),PULL,bw?maxes.bpull:0,c,pi,"Bench pull");
 }
