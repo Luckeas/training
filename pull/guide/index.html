@@ -339,7 +339,7 @@ select{width:100%;color:var(--fg);background:var(--bg);border:1px solid var(--li
         <div class="body">
           <h3 data-t="l0h">At zero: hold, then fight gravity</h3>
           <p class="muted" data-t="l0p">Jump up to the top and hold as long as you can. When you can't hold on any longer, don't let go: fight gravity all the way down, and keep fighting. Notice where you drop the fastest, and on your next set, try to hold right there. Build up to about 3 hard sets.</p>
-          <div class="how"><span class="k" data-t="l0k">You're close when</span><span data-t="l0v">You can hold the top for about 30 seconds. Can't hold it for even a few seconds? That's when a band makes sense.</span></div>
+          <div class="how"><span class="k" data-t="l0k">You're close when</span><span data-t="l0v">You can hold the top for about 30 seconds. Can't hold it for even a few seconds? Hook a band side to side across the J-hooks of a squat rack, stand on it, and do the same hold there. <a href="/pull/first">Get my full 0 to 1 guide</a></span></div>
         </div>
       </article>
       <article class="card lever">
@@ -466,7 +466,7 @@ shareLab:"Envoie-moi ton niveau",shareP:"Touche le bouton : ton niveau est copi�
 whyH:"Pourquoi les tractions?",whyP:"Les tractions sont l'exercice numéro un de la plupart des tests physiques en bateau-dragon. Dans mon coaching, plus un pagayeur fait de tractions, plus il est rapide dans le bateau, jusqu'à un certain point, et c'est rare de voir un athlète qui en fait trop. Elles bâtissent aussi ta prise et ta connexion avec ton dos et tes dorsaux.",
 s2eye:"2 · Les trois niveaux",s2h:"Entraîne-toi selon ton nombre",
 l0h:"À zéro : tiens, puis combats la gravité",l0p:"Saute jusqu'en haut et tiens aussi longtemps que possible. Quand tu n'en peux plus, ne lâche pas : combats la gravité jusqu'en bas, et continue de te battre. Remarque où tu descends le plus vite, et à ta prochaine série, essaie de tenir à cet endroit. Monte jusqu'à environ 3 séries difficiles.",
-l0k:"Tu es proche quand",l0v:"Tu peux tenir en haut environ 30 secondes. Tu ne tiens même pas quelques secondes? C'est là qu'un élastique a du sens.",
+l0k:"Tu es proche quand",l0v:"Tu peux tenir en haut environ 30 secondes. Tu ne tiens même pas quelques secondes? Accroche un élastique d'un côté à l'autre sur les crochets en J d'une cage à squat, mets-toi debout dessus et fais le même maintien. <a href='/pull/first'>Mon guide complet de 0 à 1 (en anglais)</a>",
 l1h:"Une à trois : des séries d'une",l1p:"Fais tes tractions en séries d'une seule répétition, et ajoute des maintiens : environ la moitié de tes séries sont un maintien en haut pour le temps. À la semaine 1, ça fait 4 séries : 2 répétitions simples et 2 maintiens. Ajoute une série lentement.",
 twist:"La série qui t'amène de 4 à 12",l2h:"Quatre à 12 : des séries de la moitié de ton max, et une série densité",
 l2p:"Fais des séries d'environ la moitié de ton max : à 4, des séries de 2; à 10, des séries de 5. Tire chaque répétition le plus vite possible. Commence avec 3 séries et monte jusqu'à environ 5. Aux semaines 3 et 4, si tes séries sont faciles, ajoute une répétition à chaque série. Après le retest, recommence à la moitié de ton nouveau max. De temps en temps, fais une série densité : mets une minuterie de 11 à 16 minutes et fais le plus de tractions possible. Prends des notes et suis-la d'une semaine à l'autre.",
@@ -560,8 +560,8 @@ function render(){
   var est=document.getElementById('rEst');
   if(mode==='sets') est.innerHTML = num('reps')===0 ? t.noReps : t.est+'<b>'+m+'</b>'+(m===1?t.estN1:t.estN);
   else if(mode==='max') est.innerHTML = t.estMx+'<b>'+m+'</b>'+(m===1?t.estMxN1:t.estMxN);
-  else est.innerHTML='';
-  est.hidden = mode==='zero';
+  else est.innerHTML = lang==='en' ? 'Working on your very first one? <a href="/pull/first">Get my 0 to 1 guide</a>' : 'Tu travailles ta toute première? <a href="/pull/first">Mon guide de 0 à 1 (en anglais)</a>';
+  est.hidden = false;
   var L=levelOf(m,h);
   document.getElementById('rLevel').textContent=t.lv[L];
   document.getElementById('rLevelNote').textContent=t.note[L];
