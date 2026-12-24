@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>From Zero to Your First Pull-Up · DB Speed</title>
-<meta name="description" content="Free guide to your first pull-up, for dragon boat paddlers: the 4 steps and a simple week.">
-<meta property="og:title" content="Your First Pull-Up · DB Speed">
-<meta property="og:description" content="From zero to one: the 4 steps and a simple week. Free guide for paddlers.">
+<title>The First Pull-Up Triangle · DB Speed</title>
+<meta name="description" content="Free guide to your first pull-up, for dragon boat paddlers: the 3 principles and a simple week.">
+<meta property="og:title" content="The First Pull-Up Triangle · DB Speed">
+<meta property="og:description" content="From zero to one: the 3 principles and a simple week. Free guide for paddlers.">
 <meta property="og:image" content="https://app.dbspeed.app/apple-touch-icon.png">
 <meta property="og:url" content="https://app.dbspeed.app/pull/first/">
 <link rel="icon" href="/icon-192.png">
@@ -48,16 +48,31 @@ section{display:grid;gap:16px}
 .score .lbl{font:700 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .score .big{font:800 clamp(64px,15vw,104px)/.82 var(--display);font-variant-numeric:tabular-nums}
 .score .arrow{font:800 34px/1 var(--display);color:var(--faint);padding-bottom:14px}
+.check{display:grid;gap:18px}
+.lab{display:block;font:700 14px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px}
+.modes button{background:none;border:0;border-radius:8px;color:var(--muted);font:600 15px/1.2 var(--body);padding:10px 6px;min-height:44px;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.row2 input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--fg);font:800 24px/1 var(--display);padding:13px 14px;min-height:50px}
+.example{color:var(--accent);font-size:14px;font-weight:600}
+.corners{list-style:none;margin:0;padding:0;display:grid}
+.corners li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.corners .dot{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--raised);color:var(--muted);font:800 18px/1 var(--display)}
+.corners .on .dot{background:var(--good);color:#121315}
+.corners .next .dot{background:var(--accent);color:#fff}
+.corners b{display:block;font:800 19px/1.15 var(--display);letter-spacing:.03em;text-transform:uppercase}
+.verdict{font:800 24px/1.1 var(--display);text-transform:uppercase}
+.share{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.share code{font:500 14px/1.4 var(--body);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere}
+.tri{width:100%;max-width:440px;height:auto;justify-self:center;font-family:var(--display);font-weight:800;text-transform:uppercase}
+.tri .n{font-size:24px}.tri .t{font-size:30px;letter-spacing:.03em}.tri .m{font-size:25px}
 .by{font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
 .by b{color:var(--fg);font-weight:600}
 .jump{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
 .jump a{display:flex;align-items:center;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 8px;font:600 15px var(--body);min-height:40px}
 .jump a span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--raised);font:800 14px/1 var(--display);color:var(--accent)}
 .why{border-left:3px solid var(--accent);padding:4px 0 4px 16px;display:grid;gap:8px}
-.where{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.where li{display:grid;gap:4px}
-.where b{font:800 19px/1.15 var(--display);letter-spacing:.03em;text-transform:uppercase}
-.where .go{color:var(--accent);font-weight:600}
 .levers{display:grid;gap:14px}
 .lever{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px}
 .lever .no{font:800 40px/.9 var(--display);color:var(--faint)}
@@ -104,18 +119,26 @@ section{display:grid;gap:16px}
 
 <main class="wrap">
   <section class="hero" aria-labelledby="h1">
-    <p class="eyebrow">Free guide · The 0 to 1 pull-up guide</p>
-    <h1 id="h1">From zero to your first pull-up</h1>
+    <p class="eyebrow">Free guide · From zero to one</p>
+    <h1 id="h1">The First Pull&#8209;Up Triangle</h1>
+    <svg class="tri" viewBox="0 0 360 300" role="img" aria-label="The 0 to 1 triangle: lift heavy at the top, hold at bottom left, hang at bottom right, and your first pull-up in the middle">
+      <path d="M180 78L62 226H298Z" fill="#1b1d20" stroke="#e5482b" stroke-width="7" stroke-linejoin="round"/>
+      <g fill="#e5482b"><circle cx="180" cy="74" r="21"/><circle cx="62" cy="226" r="21"/><circle cx="298" cy="226" r="21"/></g>
+      <g fill="#fff" class="n" text-anchor="middle"><text x="180" y="82">1</text><text x="62" y="234">2</text><text x="298" y="234">3</text></g>
+      <g fill="#f3efe6" class="t"><text x="180" y="38" text-anchor="middle">Lift heavy</text><text x="62" y="278" text-anchor="middle">Hold</text><text x="298" y="278" text-anchor="middle">Hang</text></g>
+      <g fill="#f3efe6" class="m" text-anchor="middle"><text x="180" y="172">Your first</text><text x="180" y="198">pull-up</text></g>
+    </svg>
+    <p class="lead">A lot of dragon boat fit tests ask for pull-ups, and the longest road is from zero to one. Work on all three corners and you're on your way to your first one. It's a great setup for all ages, from juniors to Senior D.</p>
     <div class="score" role="img" aria-label="Pull-ups: 0 at the start, 26 now">
       <div class="side"><span class="lbl">Her pull-ups, day one</span><span class="big">0</span></div>
       <span class="arrow" aria-hidden="true">→</span>
       <div class="side"><span class="lbl">Her pull-ups now</span><span class="big">26</span></div>
     </div>
-    <p class="lead">A lot of dragon boat fit tests ask for pull-ups. The longest road is from zero to one. The good news: the moment you hit one, it starts getting faster and faster. One of my athletes went from zero to 26. Here's the plan I'd follow to get you your first one.</p>
+    <p class="lead">The moment you hit one, it starts getting faster and faster. One of my athletes went from zero to 26. It took years, but it started with that first one.</p>
     <p class="by"><b>Martin Shih · DB Speed</b><span>Team Canada Premier world champion</span><span>Strength coach of 22 Dragons, CCWC gold</span><span>My best at Team Canada testing: 32 pull-ups at 190 lb</span></p>
     <ul class="jump">
-      <li><a href="#where"><span>1</span>Where you are</a></li>
-      <li><a href="#steps"><span>2</span>The 4 steps</a></li>
+      <li><a href="#where"><span>1</span>Your triangle</a></li>
+      <li><a href="#steps"><span>2</span>The 3 corners</a></li>
       <li><a href="#week"><span>3</span>Your week</a></li>
       <li><a href="#coach"><span>4</span>Train with me</a></li>
     </ul>
@@ -123,35 +146,50 @@ section{display:grid;gap:16px}
 
   <section id="where" aria-labelledby="h-where">
     <div class="head">
-      <p class="eyebrow">1 · Where you are</p>
-      <h2 id="h-where">Start from what you can do now</h2>
+      <p class="eyebrow">1 · Your triangle</p>
+      <h2 id="h-where">Which corner do you need?</h2>
     </div>
-    <ul class="where">
-      <li class="card"><b>You can jump to the top and hold for a few seconds</b><p>Do step 2 as written.</p></li>
-      <li class="card"><b>You can't hold the top yet</b><p>Do step 2 with the band, my way. If hanging is too hard too, use the band for step 3.</p></li>
-      <li class="card"><b>You can hold the top for about 30 seconds</b><p>You're close to your first rep.</p></li>
-    </ul>
+    <div class="card check">
+      <p class="example" id="ex">Example numbers loaded. Replace them with yours.</p>
+      <div><span class="lab" id="l-lift">Do you lift heavy every week? (sets of 6 or less)</span>
+        <div class="modes" role="group" aria-labelledby="l-lift"><button type="button" data-lift="0" aria-pressed="true">Not yet</button><button type="button" data-lift="1" aria-pressed="false">Yes</button></div></div>
+      <div class="row2">
+        <div><label class="lab" for="hold">Hold at the top, no band (seconds)</label><input id="hold" inputmode="numeric" maxlength="3" value="8" autocomplete="off"></div>
+        <div><label class="lab" for="hang">Dead hang, no band (seconds)</label><input id="hang" inputmode="numeric" maxlength="3" value="35" autocomplete="off"></div>
+      </div>
+      <div aria-live="polite">
+        <p class="verdict" id="verdict"></p>
+        <ul class="corners" id="corners"></ul>
+      </div>
+      <div class="share">
+        <span class="lab">Send me your triangle</span>
+        <p class="muted">Tap the button: your triangle is copied and our Instagram chat opens. Paste it and I'll tell you what I'd work on first.</p>
+        <code id="shareText"></code>
+        <a class="btn" id="shareBtn" href="https://ig.me/m/martishih" target="_blank" rel="noopener">Copy and send on Instagram</a>
+      </div>
+    </div>
   </section>
 
   <section id="steps" aria-labelledby="h-steps">
     <div class="head">
-      <p class="eyebrow">2 · The 4 steps</p>
-      <h2 id="h-steps">Your road from zero to one</h2>
+      <p class="eyebrow">2 · The 3 corners</p>
+      <h2 id="h-steps">Lift heavy, hold, hang</h2>
     </div>
     <div class="levers">
       <article class="card lever">
         <span class="no">1</span>
         <div class="body">
           <h3>Lift heavy</h3>
-          <p>A trap bar deadlift or a regular deadlift teaches your body to contract hard. Your first pull-up needs exactly that.</p>
-          <div class="how"><span class="k">How</span><p>One or two heavy sets of 1 to 3 reps, then about 3 back-down sets of 4 to 6. Yes, even as a beginner.</p></div>
+          <p>Heavy lifts teach your body to contract hard and with intensity, and that's the strength you need to pull your first rep. Not just deadlifts: bench, squats and lat pulldowns all count.</p>
+          <div class="how"><span class="k">Big lifts</span><p>Sets of 6 reps or less, close to failure, not just sets of 8 to 12. For deadlifts, I like one or two heavy sets of 1 to 3, then about 3 back-down sets of 4 to 6. Yes, even as a beginner.</p></div>
+          <div class="how"><span class="k">V-grip lat pulldowns, and lots of them</span><p>Hands together, wrists neutral, and squeeze hard at the bottom. With a V-grip I feel my lats way more than on a regular pulldown. 3 to 4 sets of 8, hard, close to failure.</p></div>
         </div>
       </article>
       <article class="card lever">
         <span class="no">2</span>
         <div class="body">
           <h3>Hold at the top, then fight gravity</h3>
-          <p>Jump up to the top and hold as long as you can. When you can't hold on any longer, don't let go: fight gravity all the way down, and keep fighting. Notice where you drop the fastest, and on your next set, try to hold right there.</p>
+          <p>Jump up to the top with a chin-up grip (palms facing you) and hold as long as you can. When you can't hold on any longer, don't let go: fight gravity all the way down. Notice where you drop the fastest, and on your next set, try to hold right there.</p>
           <div class="how"><span class="k">How</span><p>Build up to about 3 hard sets.</p></div>
         </div>
       </article>
@@ -173,23 +211,15 @@ section{display:grid;gap:16px}
 <g fill="none" stroke="#f3efe6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="75" cy="13" r="8" fill="#f3efe6"/><path d="M75 28V84M75 34L56 46L54 24M75 34L94 46L96 24M75 84L70 110V137M75 84L80 110V137"/></g>
 </svg><figcaption><b>My way</b>Side to side on the J&#8209;hooks</figcaption></figure>
 </div>
-          <div class="how"><span class="k">Height</span><p>Set it so the band gives you just enough help to hold the top for at least 15 seconds. Then build up to 30.</p></div>
+          <div class="how"><span class="k">Height</span><p>Set it so the band gives you just enough help to hold the top for at least 15 seconds. Once you can hold for more than about 25 seconds, use less band.</p></div>
         </div>
       </article>
       <article class="card lever">
         <span class="no">3</span>
         <div class="body">
           <h3>Dead hangs</h3>
-          <p>Hang from the bar as long as you can, and keep building. Once you can hang for over a minute, you're in a good spot. Too hard? Use the band across the J-hooks the same way.</p>
+          <p>Hang from the bar as long as you can, and keep building. Once you can hang for over a minute, you're in a good spot, and your grip won't be what holds you back. Too hard? Use the band across the J-hooks the same way.</p>
           <div class="how"><span class="k">How</span><p>Once or twice a week, one hang for as long as you can. It's an intense set, so not every gym day.</p></div>
-        </div>
-      </article>
-      <article class="card lever">
-        <span class="no">4</span>
-        <div class="body">
-          <h3>V-grip lat pulldowns, and lots of them</h3>
-          <p>Hands together, wrists neutral, and squeeze hard at the bottom. With a V-grip I feel my lats way more than on a regular pulldown, and to me it's more useful for the real pull-up than a band.</p>
-          <div class="how"><span class="k">How</span><p>3 to 4 sets of 8, hard, close to failure.</p></div>
         </div>
       </article>
     </div>
@@ -204,16 +234,18 @@ section{display:grid;gap:16px}
     <div class="days">
       <article class="card"><h3>Day 1</h3><ul class="ex">
         <li><span class="exn">Trap bar or regular deadlift<small>1 to 2 heavy sets, then back-down sets</small></span><span class="sx">1–2 × 1–3<br>+ 3 × 4–6</span></li>
-        <li class="main"><span class="exn">Hold at the top, then fight gravity<small>On the band if you can't hold yet</small></span><span class="sx">Up to 3<br>hard sets</span></li>
+        <li class="main"><span class="exn">Hold at the top, then fight gravity<small>Chin-up grip, band if you need it</small></span><span class="sx">Up to 3<br>hard sets</span></li>
         <li><span class="exn">V-grip lat pulldown<small>Close to failure, squeeze at the bottom</small></span><span class="sx">3–4 × 8</span></li>
       </ul></article>
       <article class="card"><h3>Day 2</h3><ul class="ex">
-        <li class="main"><span class="exn">Hold at the top, then fight gravity<small>On the band if you can't hold yet</small></span><span class="sx">Up to 3<br>hard sets</span></li>
+        <li><span class="exn">Bench press<small>Heavy sets, close to failure</small></span><span class="sx">6 reps<br>or less</span></li>
+        <li class="main"><span class="exn">Hold at the top, then fight gravity<small>Chin-up grip, band if you need it</small></span><span class="sx">Up to 3<br>hard sets</span></li>
         <li><span class="exn">V-grip lat pulldown<small>Close to failure, squeeze at the bottom</small></span><span class="sx">3–4 × 8</span></li>
         <li><span class="exn">Dead hang<small>On the band if you need it</small></span><span class="sx">1 × max time</span></li>
       </ul></article>
       <article class="card"><h3>Day 3</h3><ul class="ex">
-        <li class="main"><span class="exn">Hold at the top, then fight gravity<small>On the band if you can't hold yet</small></span><span class="sx">Up to 3<br>hard sets</span></li>
+        <li><span class="exn">Squat<small>Heavy sets, close to failure</small></span><span class="sx">6 reps<br>or less</span></li>
+        <li class="main"><span class="exn">Hold at the top, then fight gravity<small>Chin-up grip, band if you need it</small></span><span class="sx">Up to 3<br>hard sets</span></li>
         <li><span class="exn">V-grip lat pulldown<small>Close to failure, squeeze at the bottom</small></span><span class="sx">3–4 × 8</span></li>
         <li><span class="exn">Dead hang<small>On the band if you need it</small></span><span class="sx">1 × max time</span></li>
       </ul></article>
@@ -256,5 +288,30 @@ section{display:grid;gap:16px}
     <p class="foot">DB Speed · Montréal · dbspeed.app</p>
   </footer>
 </main>
+<script>
+(function(){
+  var lift=0,$=function(i){return document.getElementById(i);};
+  function num(i){return parseInt($(i).value.replace(/\D/g,''),10)||0;}
+  function render(){
+    var hold=num('hold'),hang=num('hang');
+    var c=[
+      {t:'Lift heavy',on:!!lift,p:lift?'In place. Keep it in your week.':'Start with one big lift each gym day, in sets of 6 or less.'},
+      {t:'Hold',on:hold>=30,p:hold>=30?"You're close to your first rep.":hold<5?'Use the band, my way. Once you can hold more than 25 seconds on it, use less band.':(30-hold)+' more seconds and you\'re close to your first rep.'},
+      {t:'Hang',on:hang>=60,p:hang>=60?"Your grip won't be what holds you back.":hang<5?'Use the band the same way, and keep building.':(60-hang)+' more seconds to get to a minute.'}
+    ];
+    var n=c.filter(function(x){return x.on;}).length,first=true;
+    $('verdict').textContent=n===3?'All three corners. Go try your first pull-up':n+' of 3 corners in place';
+    $('corners').innerHTML=c.map(function(x,i){var k=x.on?'on':first?'next':'';if(!x.on)first=false;
+      return '<li class="'+k+'"><span class="dot">'+(x.on?'✓':i+1)+'</span><div><b>'+x.t+(k==='next'?': start here':'')+'</b><p>'+x.p+'</p></div></li>';}).join('');
+    $('shareText').textContent='My First Pull-Up Triangle: lifting heavy '+(lift?'yes':'not yet')+', hold at the top '+hold+' s, dead hang '+hang+' s.';
+  }
+  document.querySelectorAll('[data-lift]').forEach(function(b){b.addEventListener('click',function(){lift=+b.dataset.lift;$('ex').hidden=true;
+    document.querySelectorAll('[data-lift]').forEach(function(o){o.setAttribute('aria-pressed',o===b);});render();});});
+  ['hold','hang'].forEach(function(i){$(i).addEventListener('input',function(){$('ex').hidden=true;render();});});
+  $('shareBtn').addEventListener('click',function(){try{navigator.clipboard.writeText($('shareText').textContent).catch(function(){});}catch(e){}
+    var r=document.createRange();r.selectNodeContents($('shareText'));var s=getSelection();s.removeAllRanges();s.addRange(r);});
+  render();
+})();
+</script>
 </body>
 </html>
