@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 /* Same look as app.dbspeed.app/pull/guide, trimmed to what this page uses. */
-:root{--bg:#121315;--surface:#1b1d20;--raised:#24272b;--line:#30343a;--fg:#f3efe6;--muted:#9b9a93;--faint:#64666b;--accent:#e5482b;--good:#43c08a;--amber:#f2b233;
+:root{--bg:#121315;--surface:#1b1d20;--raised:#24272b;--line:#30343a;--fg:#f3efe6;--muted:#9b9a93;--faint:#64666b;--accent:#e5482b;--good:#43c08a;--amber:#f2b233;--rest:#376fcb;--blue:#5089e2;
 --display:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;--body:"Barlow","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html{background:var(--bg)}
@@ -152,15 +152,15 @@ section{display:grid;gap:16px}
 .notes{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:8px;font-size:14px;color:var(--muted)}
 .foot{font:700 13px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
 
+.again{background:none;border:0;padding:12px 6px;color:var(--fg);font:600 14px var(--body);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .graph{margin:0;display:grid;gap:12px;padding:16px 14px}.graph svg{width:100%;height:auto;font-family:var(--display);font-weight:800;text-transform:uppercase}
 .gt{font-size:18px;letter-spacing:.02em}.gl{font-size:17px}
 .small{font-size:14px}.opts.one{grid-template-columns:1fr}
-.opts button:nth-child(5):last-child{grid-column:1/-1}
 .when{display:grid;gap:18px}.when>div{display:grid;gap:8px}.when>div+div{border-top:1px solid var(--line);padding-top:18px}
 .when b{font:800 23px/1 var(--display);text-transform:uppercase}.when p{color:var(--muted)}
 .ws{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .ws i{height:30px;border-radius:6px;background:var(--faint);display:grid;place-items:center;font:800 17px/1 var(--display);color:#fff}
-.ws .d{background:var(--accent)}
+.ws .d{background:var(--rest)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .opts.four{grid-template-columns:repeat(4,minmax(0,1fr))}.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .opts button{background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--fg);font:600 15px/1.25 var(--body);padding:10px 8px;min-height:50px;cursor:pointer}
@@ -173,7 +173,7 @@ section{display:grid;gap:16px}
 .days7 div{border-radius:10px;padding:12px 2px;display:grid;gap:6px;background:var(--surface);border:1px solid var(--line)}
 .days7 b{font:700 14px/1 var(--display);text-transform:uppercase}
 .days7 span{font:800 20px/1 var(--display);text-transform:uppercase}
-.days7 .g{background:var(--accent);border-color:var(--accent);color:#fff}.days7 .r span{color:var(--good)}.days7 .o span{color:var(--muted)}
+.days7 .g{background:var(--accent);border-color:var(--accent);color:#fff}.days7 .r{background:var(--rest);border-color:var(--rest);color:#fff}.days7 .o span{color:var(--muted)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:10px 6px 10px 0;border-top:1px solid var(--line);font-weight:600;font-size:15px}
 thead th{border-top:0;font:700 13px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -184,6 +184,7 @@ td:last-child{color:var(--accent)}
 .loop li:not(:last-child)::after{content:"↓";position:absolute;left:11px;bottom:-25px;color:var(--muted)}
 .loop .end::before{background:var(--accent)}
 .back{margin-top:14px;color:var(--accent);font:800 19px/1 var(--display);text-transform:uppercase}
+.refs ul{margin:12px 0;padding:0;list-style:none;display:grid;gap:12px;font-size:14px}.refs a{color:var(--muted);text-underline-offset:3px}
 .tools{display:grid;gap:10px}.tools ul{margin:0;padding-left:20px;display:grid;gap:10px}.tools a{color:var(--muted)}
 .feel{list-style:none;margin:0;padding:0;display:grid;gap:20px}
 .feel li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:center}
@@ -211,9 +212,10 @@ td:last-child{color:var(--accent)}
     <p class="eyebrow">Free guide · For dragon boat paddlers</p>
     <h1 id="h1">The deload week</h1>
     <p class="lead">If you're stuck in a plateau and you're about to switch programs, don't. It's probably not the program. You might just need an easier week.</p>
+    <p>A deload is one planned easier week: fewer gym days and half the sets, at the same weights, then 4 days off.</p>
     <figure class="card graph">
       <svg viewBox="0 0 360 270" role="img" aria-label="Concept drawing. Over 4 hard weeks fatigue climbs until it reaches the ceiling of what you can recover from, and your strength flattens out. In the deload in week 5 fatigue drops, and in week 6 your strength climbs past where it was.">
-        <rect x="236" y="22" width="56" height="212" rx="6" fill="#24272b"/>
+        <rect x="236" y="22" width="56" height="212" rx="6" fill="#376fcb" opacity=".45"/>
         <g class="gl" text-anchor="middle" fill="#9b9a93"><text x="40" y="255">1</text><text x="96" y="255">2</text><text x="152" y="255">3</text><text x="208" y="255">4</text><text x="264" y="255" fill="#f3efe6">5</text><text x="320" y="255">6</text></g>
         <text class="gt" x="264" y="16" text-anchor="middle" fill="#f3efe6">Deload</text>
         <path d="M12 60H348" stroke="#f3efe6" stroke-width="2" stroke-dasharray="5 6"/>
@@ -222,7 +224,7 @@ td:last-child{color:var(--accent)}
         <path d="M12 168C70 150 110 130 150 126S215 128 240 130C270 128 290 104 348 78" fill="none" stroke="#43c08a" stroke-width="5" stroke-linecap="round"/>
         <text class="gt" x="46" y="222" fill="#ff7a5f">Fatigue</text><text class="gt" x="26" y="136" fill="#43c08a">Strength</text>
       </svg>
-      <figcaption class="muted small">Week by week. You can only push as much as you can recover from. When fatigue hits that line, your strength stops moving. Let it drop, and you climb again. (My drawing of the idea, not data from a study.)</figcaption>
+      <figcaption class="muted small">Week by week. You can only push as much as you can recover from. As fatigue climbs toward that line, your strength stops moving. Let it drop, and you climb again. (My drawing of the idea, not data from a study.)</figcaption>
     </figure>
     <p class="lead">In dragon boat, everyone talks about doing more. And you do need to do more to progress. But doing more also builds up fatigue, and your recovery is the ceiling on how much training you can handle. This is how I program it for my athletes and for myself.</p>
     <p class="by"><b>Martin Shih · DB Speed</b><span>Team Canada Premier world champion</span><span>Strength coach of 22 Dragons, CCWC gold</span></p>
@@ -240,7 +242,7 @@ td:last-child{color:var(--accent)}
     <div class="head"><p class="eyebrow">1 · Are you due?</p><h2 id="h-check">When was your last real deload?</h2></div>
     <div class="card check">
       <div><span class="lab" id="q0">Have you taken a deload week before?</span><div class="opts one" role="group" aria-labelledby="q0" data-q="known"><button type="button" data-v="1">Never heard of it</button><button type="button" data-v="2">Heard of it, never done one</button><button type="button" data-v="3">Yes, I've done one</button></div></div>
-      <div><span class="lab" id="q1">Weeks of training since your last one</span><div class="opts" role="group" aria-labelledby="q1" data-q="last"><button type="button" data-v="2">Less than 3</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5 or more</button><button type="button" data-v="9">I can't remember</button></div></div>
+      <div><span class="lab" id="q1">Weeks of training since your last one</span><div class="opts" role="group" aria-labelledby="q1" data-q="last"><button type="button" data-v="1">0 to 1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5 or more</button><button type="button" data-v="9">Can't remember</button></div></div>
       <div><span class="lab" id="q2">Gym sessions a week</span><div class="opts four" role="group" aria-labelledby="q2" data-q="gym"><button type="button" data-v="1">0 to 1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4 or more</button></div></div>
       <div><span class="lab" id="q3">Everything else in a week (water, pool, cardio)</span><div class="opts three" role="group" aria-labelledby="q3" data-q="other"><button type="button" data-v="1">0 to 1</button><button type="button" data-v="2">2 to 3</button><button type="button" data-v="4">4 or more</button></div></div>
       <div><span class="lab" id="q5">How hard have you been pushing in the gym?</span><div class="opts three" role="group" aria-labelledby="q5" data-q="push"><button type="button" data-v="1">Pretty easy</button><button type="button" data-v="2">Hard</button><button type="button" data-v="3">Very hard</button></div></div>
@@ -253,7 +255,7 @@ td:last-child{color:var(--accent)}
         <code id="shareText"></code>
         <a class="btn" id="shareBtn" href="https://ig.me/m/martishih" target="_blank" rel="noopener">Copy and send on Instagram</a>
       </div>
-      <p class="muted small">Nothing you tap is sent anywhere.</p>
+      <p class="muted small">Nothing you tap is sent anywhere. <button type="button" class="again" id="again">Start over</button></p>
     </div>
   </section>
 
@@ -261,7 +263,7 @@ td:last-child{color:var(--accent)}
     <div class="head"><p class="eyebrow">2 · The signs</p><h2 id="h-signs">Train 3 to 5 weeks, then deload</h2>
     <p class="muted">So your deload lands in week 4, 5 or 6. That's if you train hard and consistently, and it varies from person to person.</p></div>
     <div class="card"><div class="when">
-      <div><b>Train 3 weeks</b><span class="ws"><i></i><i></i><i></i><i class="d">4</i></span><p>You've been pushing really hard, or your energy is already low.</p></div>
+      <div><b>Train 3 weeks</b><span class="ws"><i></i><i></i><i></i><i class="d">4</i></span><p>You've been pushing really hard, you train a lot every week, or your energy is already low.</p></div>
       <div><b>Train 4 weeks</b><span class="ws"><i></i><i></i><i></i><i></i><i class="d">5</i></span><p>The usual one: 4 hard weeks, then an easy one.</p></div>
       <div><b>Train 5 weeks</b><span class="ws"><i></i><i></i><i></i><i></i><i></i><i class="d">6</i></span><p>You still feel good. Fitter athletes, cardio-wise, might be able to push a bit further.</p></div>
     </div></div>
@@ -284,15 +286,15 @@ td:last-child{color:var(--accent)}
   </section>
 
   <section id="week" aria-labelledby="h-week">
-    <div class="head"><p class="eyebrow">3 · Your deload week</p><h2 id="h-week">2 gym days, half the volume, 4 days off</h2>
-    <p class="muted">Less is more, for this one week.</p></div>
+    <div class="head"><p class="eyebrow">3 · Your deload week</p><h2 id="h-week">2 gym days, half the sets, 4 days off</h2>
+    <p class="muted">Less is more, for this one week. If you usually go 3 or 4 times, this cuts your volume by more than half.</p></div>
     <div class="days7">
-      <div class="g"><b>Day 1</b><span>Gym</span></div><div class="o"><b>Day 2</b><span>Open</span></div><div class="g"><b>Day 3</b><span>Gym</span></div>
+      <div class="g"><b>Day 1</b><span>Gym</span></div><div class="o"><b>Day 2</b><span>Light</span></div><div class="g"><b>Day 3</b><span>Gym</span></div>
       <div class="r"><b>Day 4</b><span>Off</span></div><div class="r"><b>Day 5</b><span>Off</span></div><div class="r"><b>Day 6</b><span>Off</span></div><div class="r"><b>Day 7</b><span>Off</span></div>
     </div>
     <div class="levers">
       <article class="card lever"><span class="no">1</span><div class="body"><h3>Go to the gym twice</h3><p>Use your 2 most important days, the ones with your main lifts. Skip the others.</p><div class="how"><span class="k">The day in between</span><p>Keep it light, or do your regular team practice if you have one.</p></div><div class="how"><span class="k">Team training a lot that week?</span><p>Do just 1 gym session.</p></div></div></article>
-      <article class="card lever"><span class="no">2</span><div class="body"><h3>Keep the weight, cut the sets in half</h3><p>Same weight, same reps, half the sets on each lift. Odd number of sets? Round up.</p>
+      <article class="card lever"><span class="no">2</span><div class="body"><h3>Keep the weight, cut the sets in half</h3><p>Same weight, same reps, half the sets on each lift, accessories too. Odd number of sets? Round up.</p>
         <table><thead><tr><th>Example</th><th>Normal week</th><th>Deload week</th></tr></thead><tbody>
           <tr><th>Heavy singles</th><td>4 × 1</td><td>2 × 1</td></tr>
           <tr><th>Sets of 5</th><td>4 × 5</td><td>2 × 5</td></tr>
@@ -321,24 +323,25 @@ td:last-child{color:var(--accent)}
       <ul>
         <li><b>Stretching:</b> general stretching is fine. Real mobility training is a form of strength training, so save it for your hard weeks.</li>
         <li><b>Sauna:</b> keep it short. The research is mixed: 15 of 20 swimmers and triathletes swam slower the morning after a hot sauna (<a href="https://d-nb.info/1257428497/34" target="_blank" rel="noopener">Skorski, 2020</a>), but a milder infrared one left basketball players less sore (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10286597/" target="_blank" rel="noopener">Ahokas, 2023</a>).</li>
-        <li><b>Cold plunge:</b> skip it right after your 2 gym days. In a review of 8 small studies, it probably slowed muscle growth a bit (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11235606/" target="_blank" rel="noopener">Piñero, 2024</a>).</li>
+        <li><b>Cold plunge:</b> skip it right after your 2 gym days. In a review of 8 small studies, it may have slowed muscle growth a bit (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11235606/" target="_blank" rel="noopener">Piñero, 2024</a>).</li>
       </ul>
     </div>
-    <div class="week5"><p class="lab" style="color:var(--good);margin:0">Your first week back</p><p>Same program, normal sets. Train hard for another 3 to 5 weeks, then deload again.</p></div>
+    <div class="week5"><p class="lab" style="color:var(--good);margin:0">Your first week back</p><p>Same program, normal sets. On my bench plan? Week 4 is already your easier week. Train hard for another 3 to 5 weeks, then deload again.</p></div>
   </section>
 
   <section id="science" aria-labelledby="h-sci">
     <div class="head"><p class="eyebrow">5 · The science</p><h2 id="h-sci">What the studies say, and what they don't</h2>
     <p class="muted">The method comes from my coaching. I don't know of a study that tested this exact week on paddlers, so here's the closest research, including the part that goes against deloads.</p></div>
     <div class="card sci">
-      <div><h3>Half the volume, same intensity</h3><p>A review of 27 studies looked at how competitive athletes ease off before a competition. What worked best was cutting volume by 41 to 60% over about 2 weeks, without dropping the intensity. That's a taper, not a gym deload, but it's the same idea.</p><a href="https://pubmed.ncbi.nlm.nih.gov/17762369/" target="_blank" rel="noopener">Bosquet et al., 2007</a></div>
-      <div><h3>You won't lose your strength in a week</h3><p>In a review on keeping your fitness with less training, younger adults held their strength for up to 32 weeks on as little as one session a week, with one set per exercise, as long as the weight stayed heavy. Older adults may need up to 2 sessions a week to keep their muscle size.</p><a href="https://pubmed.ncbi.nlm.nih.gov/33629972" target="_blank" rel="noopener">Spiering et al., 2021</a></div>
-      <div><h3>A few days off is fine</h3><p>8 trained men took 3.5 or 5.5 days off after 4 weeks of strength training. Their jump and their bench press force were higher after the days off than before the 4 weeks. It's a very small study, and nobody in it kept training for comparison.</p><a href="https://pubmed.ncbi.nlm.nih.gov/29369954/" target="_blank" rel="noopener">Pritchard et al., 2018</a></div>
-      <div><h3>Lighter weeks didn't slow beginners down</h3><p>19 men who were new to lifting trained one arm and one leg straight through for 8 weeks. The other side got a lighter week in weeks 4 and 8. Both sides gained about the same.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13031491/" target="_blank" rel="noopener">Pancar et al., 2026</a></div>
+      <div><h3>Less volume, same intensity</h3><p>A review of 27 studies looked at how competitive athletes ease off before a competition. What worked best was cutting volume by 41 to 60% over about 2 weeks, without dropping the intensity or how often they trained. That's a taper, not a gym deload. My week is shorter and cuts more, but the idea is the same: less volume, still heavy.</p><a href="https://pubmed.ncbi.nlm.nih.gov/17762369/" target="_blank" rel="noopener">Bosquet et al., 2007</a></div>
+      <div><h3>You won't lose your strength in a week</h3><p>In a review on keeping your fitness with less training, younger adults held their strength for up to 32 weeks on as little as one session a week, with one set per exercise, as long as the weight stayed heavy. Older adults may need up to 2 sessions a week to keep their muscle size. The authors say there isn't enough data on athletes yet.</p><a href="https://pubmed.ncbi.nlm.nih.gov/33629972" target="_blank" rel="noopener">Spiering et al., 2021</a></div>
+      <div><h3>A few days off is fine</h3><p>8 trained men did 4 weeks of strength training twice, and took 3.5 days off after one block and 5.5 days off after the other. Their jump and their bench press force were higher after the days off than before each block. It's a very small study, and nobody in it kept training for comparison.</p><a href="https://pubmed.ncbi.nlm.nih.gov/29369954/" target="_blank" rel="noopener">Pritchard et al., 2018</a></div>
+      <div><h3>Easier weeks didn't slow beginners down</h3><p>19 men who were new to lifting trained one arm and one leg straight through for 8 weeks. The other side got an easier week in weeks 4 and 8: one session of 2 sets. Both sides gained about the same.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13031491/" target="_blank" rel="noopener">Pancar et al., 2026</a></div>
       <div class="against"><span class="chip">The other side</span><h3>A full week with zero lifting can cost you a bit</h3><p>39 trained lifters did a 9-week program. One group stopped lifting completely for a week in the middle. They gained the same muscle as the group that trained straight through, but a bit less leg strength, and they didn't feel more ready to train. That's one reason I like keeping the 2 heavy days.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10809978/" target="_blank" rel="noopener">Coleman et al., 2024</a></div>
-      <div><h3>What strength athletes do</h3><p>In a survey of 246 strength and physique athletes who deload, they did it about every 5 to 6 weeks, for about 6 days, and 92% said it was to bring fatigue down. Most cut their sets. Most also go lighter, and that's where I do it differently.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10948666" target="_blank" rel="noopener">Rogerson et al., 2024</a></div>
+      <div><h3>What strength athletes do</h3><p>In a survey of 246 strength and physique athletes who deload, they did it about every 5 to 6 weeks, for about 6 days, and 92% said it was to bring fatigue down. Most cut their sets. Most also go lighter and keep the same number of sessions, and I do both differently.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10948666" target="_blank" rel="noopener">Rogerson et al., 2024</a></div>
     </div>
-    <p class="card"><b>So is it proven?</b> Not that a deload makes you stronger than training straight through. What the research backs is that you can cut a lot of volume for a short time and keep what you built, if you keep it heavy. The rest is what I see with my athletes: they come back fresh and get through their plateaus.</p>
+    <p class="card"><b>So is it proven?</b> Not that a deload makes you stronger than training straight through. What the research suggests is that you can cut a lot of volume for a short time and keep what you built, if you keep it heavy. The rest is what I see with my athletes: they come back fresh and get through their plateaus.</p>
+    <div class="card refs"><h3>References</h3><ul><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10286597/" target="_blank" rel="noopener">Ahokas et al. (2023). A post-exercise infrared sauna session improves recovery of neuromuscular performance and muscle soreness after resistance exercise training. Biology of Sport.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/17762369/" target="_blank" rel="noopener">Bosquet et al. (2007). Effects of tapering on performance: a meta-analysis. Medicine &amp; Science in Sports &amp; Exercise.</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10809978/" target="_blank" rel="noopener">Coleman et al. (2024). Gaining more from doing less? The effects of a one-week deload period during supervised resistance training on muscular adaptations. PeerJ.</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13031491/" target="_blank" rel="noopener">Pancar et al. (2026). Effects of deload periods in resistance training on muscle hypertrophy and strength endurance in untrained young men. Scientific Reports.</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11235606/" target="_blank" rel="noopener">Piñero et al. (2024). Throwing cold water on muscle growth: a systematic review with meta-analysis. European Journal of Sport Science.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/29369954/" target="_blank" rel="noopener">Pritchard et al. (2018). Short-term training cessation as a method of tapering to improve maximal strength. Journal of Strength and Conditioning Research.</a></li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10948666" target="_blank" rel="noopener">Rogerson et al. (2024). Deloading practices in strength and physique sports: a cross-sectional survey. Sports Medicine - Open.</a></li><li><a href="https://d-nb.info/1257428497/34" target="_blank" rel="noopener">Skorski et al. (2020). Effects of post-exercise sauna bathing on recovery of swim performance. International Journal of Sports Physiology and Performance.</a></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/33629972" target="_blank" rel="noopener">Spiering et al. (2021). Maintaining physical performance: the minimal dose of exercise needed to preserve endurance and strength over time. Journal of Strength and Conditioning Research.</a></li></ul><p class="muted small">For Bosquet, Pritchard and Spiering, I went by the summary, not the full paper.</p></div>
   </section>
 
   <section id="coach" aria-labelledby="h-coach">
@@ -366,15 +369,15 @@ td:last-child{color:var(--accent)}
   </section>
 
   <footer class="notes">
-    <p>This guide is general training information. If you have pain or an injury, check with a health professional before you start.</p>
+    <p>This guide is general training information. If you have pain or an injury, check with a health professional before you start. Same if you're sick, or still worn out after your deload.</p>
     <p class="foot">DB Speed · Montréal · dbspeed.app</p>
   </footer>
 </main>
 <script>
 (function(){
-  var KEY='dbspeed-deload-3',$=function(i){return document.getElementById(i);},s={signs:[]};
+  var KEY='dbspeed-deload-4',$=function(i){return document.getElementById(i);},s={signs:[]};
   try{s=Object.assign(s,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
-  var L={2:'less than 3',3:'3',4:'4',5:'5 or more',9:"can't remember"},
+  var L={1:'0 to 1',2:'2',3:'3',4:'4',5:'5 or more',9:"can't remember"},
       G={1:'0 to 1',2:'2',3:'3',4:'4 or more'},O={1:'0 to 1',2:'2 to 3',4:'4 or more'},P={1:'pretty easy',2:'hard',3:'very hard'},C={1:'needs work',2:'decent',3:'very fit'},
       S=['low energy',"don't want to go",'stuck in a plateau','thinking of switching programs'];
   /* 3 to 5 weeks, and what it depends on (energy, how hard you push, cardio), is Martin's. */
@@ -384,11 +387,11 @@ td:last-child{color:var(--accent)}
   }
   function answer(){
     var w=weeks(),plan='From your answers: train '+w+' weeks, deload in week '+(w+1)+'. ';
-    if(s.gym===1&&s.other<4)return['ok','Not yet','A deload is for when you train hard and consistently. Get a few steady weeks in first, then come back to this.'];
+    if(s.gym===1&&s.other<4)return['ok','Not yet',"With 0 to 1 gym days a week, you probably don't need a gym deload. It's for when you train hard and consistently."];
     if(s.last===9)return['due',"You're probably due",plan+"If you can't remember, it's probably been longer than that. Make next week your deload."];
     if(s.last>=w)return['due',"You're due",plan+"You're there, so make next week your deload."];
     if(s.last===w-1)return['soon','One more week',plan+'Finish week '+w+', then deload.'];
-    return['ok','Not yet',plan+'Keep training, and check again if your energy drops.'];
+    return['ok','Not yet',plan+(s.signs.indexOf(0)>=0||s.signs.indexOf(1)>=0?'If your energy stays low, take it a week early.':'Keep training, and check again if your energy drops.')];
   }
   function render(){
     document.querySelectorAll('[data-q] button').forEach(function(b){b.setAttribute('aria-pressed',s[b.parentNode.dataset.q]===+b.dataset.v);});
@@ -396,8 +399,9 @@ td:last-child{color:var(--accent)}
     $('q1').textContent=s.known===1||s.known===2?"Weeks you've been training in a row, no easy week":'Weeks of training since your last one';
     var ready=s.known&&s.last&&s.gym&&s.other&&s.push&&s.cardio;$('shareBox').hidden=!ready;if(!ready)return;
     var a=answer();$('verdict').className='verdict '+a[0];$('verdict').textContent=a[1];$('why').textContent=a[2];
-    $('how2').textContent=a[0]==='ok'?'':s.gym>2?'Your deload: go from '+(s.gym===4?'4 or more':3)+' gym days to 2, with half the sets, then 4 days off.':s.gym===2?'Your deload: keep your 2 gym days, with half the sets, then 4 days off.':'Your deload: at most your 1 gym day with half the sets, an easier week everywhere else, and 4 days off.';
+    $('how2').textContent=a[0]==='ok'?'':s.gym>2?'Your deload: go from '+(s.gym===4?'4 or more':3)+' gym days to 2, with half the sets, then 4 days off.':s.gym===2?'Your deload: keep your 2 gym days, with half the sets, then 4 days off.':'Your deload: at most your 1 gym day with half the sets, easy practices, and 4 days off.';
     if(a[0]!=='ok'&&s.gym>1&&s.other===4)$('how2').textContent+=' If your team is training a lot that week, do just 1 gym session.';
+    if(a[0]==='due'&&(s.signs.indexOf(2)>=0||s.signs.indexOf(3)>=0))$('why').textContent+=" Don't switch programs yet, see how you feel after.";
     $('shareText').textContent='Deload check: '+a[1]+'. '+(s.known===3?'Weeks since my last deload: ':'Never done a deload. Weeks of training in a row: ')+L[s.last]+'. Gym: '+G[s.gym]+' a week. Other sessions: '+O[s.other]+' a week. Pushing: '+P[s.push]+'. Cardio: '+C[s.cardio]+'.'+(s.signs.length?' Right now: '+s.signs.map(function(i){return S[i];}).join(', ')+'.':'');
   }
   document.querySelectorAll('.opts').forEach(function(g){g.addEventListener('click',function(e){
@@ -405,6 +409,7 @@ td:last-child{color:var(--accent)}
     if(g.dataset.q)s[g.dataset.q]=v;else{var i=s.signs.indexOf(v);if(i<0)s.signs.push(v);else s.signs.splice(i,1);s.signs.sort();}
     try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
     render();});});
+  $('again').addEventListener('click',function(){try{localStorage.removeItem(KEY);}catch(e){}location.hash='check';location.reload();});
   $('shareBtn').addEventListener('click',function(){try{navigator.clipboard.writeText($('shareText').textContent).catch(function(){});}catch(e){}
     var r=document.createRange();r.selectNodeContents($('shareText'));var x=getSelection();x.removeAllRanges();x.addRange(r);});
   render();
