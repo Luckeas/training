@@ -198,7 +198,7 @@ td:last-child{color:var(--accent)}
   <section id="science" aria-labelledby="h-sci">
     <div class="head"><p class="eyebrow">5 · The science</p><h2 id="h-sci">Why the easier week works</h2></div>
     <div class="card sci">
-      <div><h3>You're not weaker, you're tired</h3><p>8 trained men squatted hard 5 days in a row. By day 3, they were jumping with 11% less force. After 2 days off and a week of easier training, their squat max was about 5% higher than before they started. Fatigue can hide the progress you've made.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12193981/" target="_blank" rel="noopener">Read the study: Bell, 2025</a></div>
+      <div><h3>You're not weaker, you're tired</h3><p>8 trained men squatted hard 5 days in a row. By day 3, they were jumping with 11% less force. A week later, after some rest and easier training, their squat max was about 5% higher than before they started. Fatigue can hide the progress you've made.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12193981/" target="_blank" rel="noopener">Read the study: Bell, 2025</a></div>
       <div><h3>Cut the volume, keep it heavy</h3><p>A review of 27 studies looked at how athletes ease off before a competition. They did best when they cut their volume by 41 to 60% and kept the intensity the same. That's why you do half the sets at your normal weight.</p><a href="https://pubmed.ncbi.nlm.nih.gov/17762369/" target="_blank" rel="noopener">Read the study: Bosquet, 2007</a></div>
       <div><h3>Then take the days off</h3><p>A review of 16 studies looked at how to peak for a powerlifting meet. After an easier week or two, 2 to 7 days fully off was enough to keep your strength, and maybe even gain some. That's why you take 4.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7552788/" target="_blank" rel="noopener">Read the study: Travis, 2020</a></div>
     </div>
@@ -247,7 +247,7 @@ td:last-child{color:var(--accent)}
   function answer(){
     var w=weeks();
     if(s.feel===1)return['ok','Keep going',(s.last===6?"Even past week 5. ":'')+"You're strong and still making progress. When your energy drops or your lifts stall, take your deload."];
-    if(s.gym===1&&s.other<4)return['ok','Not yet','A deload is for when you train hard and often. Build up your gym days first.'];
+    if(s.gym===1&&s.other<4&&!(s.feel>=3&&s.push>=2))return['ok','Not yet','A deload is for when you train hard and often. Build up your gym days first.'];
     if(s.last===9)return['due',"You're probably due",'Make next week your deload.'];
     if(s.last>=w)return['due',"You're due",'Make next week your deload.'+(s.feel===4?" Don't switch programs yet.":'')];
     if(s.last===w-1)return['soon','One more week','Finish week '+w+', then deload.'];
