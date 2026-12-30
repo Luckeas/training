@@ -86,23 +86,23 @@ footer a{color:var(--muted)}
   <div class="plans">
     <div class="plan pick">
       <span class="tag">Le plus populaire</span>
-      <div class="plan-top"><div class="name">Mensuel</div></div>
-      <div class="price"><span data-cur-text="mPrice">197&nbsp;$</span><small data-cur-text="mPer">CAD / mois</small></div>
-      <div class="note">Facturé chaque mois · 7 premiers jours gratuits</div>
+      <div class="plan-top"><div class="name">Aux 4 semaines</div></div>
+      <div class="price"><span data-cur-text="mPrice">197&nbsp;$</span><small data-cur-text="mPer">CAD aux 4 semaines</small></div>
+      <div class="note"><span data-cur-text="mDay">Environ 7,04&nbsp;$ par jour</span> · 7 premiers jours gratuits<br>Facturé aux 4 semaines (13 paiements par année)</div>
       <ul class="feat">
         <li>Votre programme dans l'application DB Speed, une nouvelle semaine chaque lundi</li>
         <li>La communauté DB Speed sur Skool</li>
         <li>Form Check Friday : rétroaction vidéo sur vos levées</li>
       </ul>
-      <a class="btn" data-cur-link="m" href="https://buy.stripe.com/9B66oI7DI9VM2lp3EqcV20a" rel="noopener">Essai gratuit</a>
+      <a class="btn" data-cur-link="m" href="__LINK_4WEEK_CAD__" rel="noopener">Essai gratuit</a>
     </div>
     <div class="plan">
-      <div class="plan-top"><div class="name">Annuel</div><div class="save">2 mois gratuits</div></div>
+      <div class="plan-top"><div class="name">Annuel</div><div class="save">3 paiements gratuits</div></div>
       <div class="price"><span data-cur-text="yPrice">1&nbsp;970&nbsp;$</span><small data-cur-text="yPer">CAD / an</small></div>
-      <div class="note" data-cur-text="yNote">≈ 164&nbsp;$ par mois · 7 premiers jours gratuits</div>
+      <div class="note" data-cur-text="yNote">Environ 5,40&nbsp;$ par jour · 7 premiers jours gratuits</div>
       <ul class="feat">
-        <li>Tout ce qui est inclus dans le forfait mensuel</li>
-        <li data-cur-text="ySave">Économisez 394&nbsp;$ sur l'année</li>
+        <li>Tout ce qui est inclus dans le forfait aux 4 semaines</li>
+        <li data-cur-text="ySave">Économisez 591&nbsp;$ sur l'année</li>
       </ul>
       <a class="btn" data-cur-link="y" href="https://buy.stripe.com/00w14obTYd7Y5xBej4cV20b" rel="noopener">Essai gratuit</a>
     </div>
@@ -128,25 +128,25 @@ footer a{color:var(--muted)}
 <script>
 // Currency switch (Dec 7, 2026). CAD for Canada, USD for everyone else.
 // Picked from ?cur=usd / ?cur=cad (or #usd / #cad), else from the phone's time zone.
-// Stripe links checked Dec 7: USD monthly $147 and yearly $1,470, both with the 7-day free week.
+// Every 4 weeks (28 days, 13 payments a year) replaced monthly for new members (Martin, Dec 30, 2026).
 (function(){
   var T = {
     cad: {
-      mPrice: "197\u00a0$", mPer: "CAD / mois",
+      mPrice: "197\u00a0$", mPer: "CAD aux 4 semaines", mDay: "Environ 7,04\u00a0$ par jour",
       yPrice: "1\u00a0970\u00a0$", yPer: "CAD / an",
-      yNote: "≈ 164\u00a0$ par mois · 7 premiers jours gratuits",
-      ySave: "Économisez 394\u00a0$ sur l'année",
+      yNote: "Environ 5,40\u00a0$ par jour · 7 premiers jours gratuits",
+      ySave: "Économisez 591\u00a0$ sur l'année",
       fine: "Prix en dollars canadiens (CAD), plus TPS/TVQ ou TVH au Canada. À l'extérieur du Canada? Choisissez USD plus haut.",
-      m: "https://buy.stripe.com/9B66oI7DI9VM2lp3EqcV20a",
+      m: "__LINK_4WEEK_CAD__",
       y: "https://buy.stripe.com/00w14obTYd7Y5xBej4cV20b"
     },
     usd: {
-      mPrice: "147\u00a0$", mPer: "USD / mois",
+      mPrice: "147\u00a0$", mPer: "USD aux 4 semaines", mDay: "5,25\u00a0$ par jour",
       yPrice: "1\u00a0470\u00a0$", yPer: "USD / an",
-      yNote: "≈ 123\u00a0$ par mois · 7 premiers jours gratuits",
-      ySave: "Économisez 294\u00a0$ sur l'année",
+      yNote: "Environ 4,03\u00a0$ par jour · 7 premiers jours gratuits",
+      ySave: "Économisez 441\u00a0$ sur l'année",
       fine: "Prix en dollars américains (USD), pour les pagayeurs à l'extérieur du Canada. Au Canada? Choisissez CAD plus haut.",
-      m: "https://buy.stripe.com/dRm3cw2jo7NE3pta2OcV20c",
+      m: "__LINK_4WEEK_USD__",
       y: "https://buy.stripe.com/eVqfZiaPU1pg6BF7UGcV20d"
     }
   };

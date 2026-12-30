@@ -86,23 +86,23 @@ footer a{color:var(--muted)}
   <div class="plans">
     <div class="plan pick">
       <span class="tag">Most popular</span>
-      <div class="plan-top"><div class="name">Monthly</div></div>
-      <div class="price"><span data-cur-text="mPrice">$197</span><small data-cur-text="mPer">CAD / month</small></div>
-      <div class="note">Billed monthly · first 7 days free</div>
+      <div class="plan-top"><div class="name">Every 4 weeks</div></div>
+      <div class="price"><span data-cur-text="mPrice">$197</span><small data-cur-text="mPer">CAD every 4 weeks</small></div>
+      <div class="note"><span data-cur-text="mDay">About $7.04 a day</span> · first 7 days free<br>Billed every 4 weeks (13 payments a year)</div>
       <ul class="feat">
         <li>Your program in the DB Speed app, new week every Monday</li>
         <li>The DB Speed community on Skool</li>
         <li>Form Check Friday: video feedback on your lifts</li>
       </ul>
-      <a class="btn" data-cur-link="m" href="https://buy.stripe.com/9B66oI7DI9VM2lp3EqcV20a" rel="noopener">Start free week</a>
+      <a class="btn" data-cur-link="m" href="__LINK_4WEEK_CAD__" rel="noopener">Start free week</a>
     </div>
     <div class="plan">
-      <div class="plan-top"><div class="name">Yearly</div><div class="save">2 months free</div></div>
+      <div class="plan-top"><div class="name">Yearly</div><div class="save">3 payments free</div></div>
       <div class="price"><span data-cur-text="yPrice">$1,970</span><small data-cur-text="yPer">CAD / year</small></div>
-      <div class="note" data-cur-text="yNote">≈ $164 a month · first 7 days free</div>
+      <div class="note" data-cur-text="yNote">About $5.40 a day · first 7 days free</div>
       <ul class="feat">
-        <li>Everything in Monthly</li>
-        <li data-cur-text="ySave">Save $394 over the year</li>
+        <li>Everything in the 4-week plan</li>
+        <li data-cur-text="ySave">Save $591 over the year</li>
       </ul>
       <a class="btn" data-cur-link="y" href="https://buy.stripe.com/00w14obTYd7Y5xBej4cV20b" rel="noopener">Start free week</a>
     </div>
@@ -128,25 +128,25 @@ footer a{color:var(--muted)}
 <script>
 // Currency switch (Dec 7, 2026). CAD for Canada, USD for everyone else.
 // Picked from ?cur=usd / ?cur=cad (or #usd / #cad), else from the phone's time zone.
-// Stripe links checked Dec 7: USD monthly $147 and yearly $1,470, both with the 7-day free week.
+// Every 4 weeks (28 days, 13 payments a year) replaced monthly for new members (Martin, Dec 30, 2026).
 (function(){
   var T = {
     cad: {
-      mPrice: "$197", mPer: "CAD / month",
+      mPrice: "$197", mPer: "CAD every 4 weeks", mDay: "About $7.04 a day",
       yPrice: "$1,970", yPer: "CAD / year",
-      yNote: "≈ $164 a month · first 7 days free",
-      ySave: "Save $394 over the year",
+      yNote: "About $5.40 a day · first 7 days free",
+      ySave: "Save $591 over the year",
       fine: "Prices in Canadian dollars (CAD), plus GST/QST or HST in Canada. Outside Canada? Switch to USD above.",
-      m: "https://buy.stripe.com/9B66oI7DI9VM2lp3EqcV20a",
+      m: "__LINK_4WEEK_CAD__",
       y: "https://buy.stripe.com/00w14obTYd7Y5xBej4cV20b"
     },
     usd: {
-      mPrice: "$147", mPer: "USD / month",
+      mPrice: "$147", mPer: "USD every 4 weeks", mDay: "$5.25 a day",
       yPrice: "$1,470", yPer: "USD / year",
-      yNote: "≈ $123 a month · first 7 days free",
-      ySave: "Save $294 over the year",
+      yNote: "About $4.03 a day · first 7 days free",
+      ySave: "Save $441 over the year",
       fine: "Prices in US dollars (USD), for paddlers outside Canada. In Canada? Switch to CAD above.",
-      m: "https://buy.stripe.com/dRm3cw2jo7NE3pta2OcV20c",
+      m: "__LINK_4WEEK_USD__",
       y: "https://buy.stripe.com/eVqfZiaPU1pg6BF7UGcV20d"
     }
   };
