@@ -550,6 +550,14 @@ textarea.note.wn.long:not(:focus){overflow-y:auto}
 .dg-bags{transform-origin:50% 0%;animation:dgBags 1.4s ease-in-out infinite alternate}
 @keyframes dgBags{0%{transform:rotate(-2deg)}100%{transform:rotate(2deg)}}
 .dg-h-remember .dg-hop{animation:none}
+/* New Year: sparkler, fireworks and confetti */
+.dg-sparkler{transform-origin:50% 50%;animation:dgSparkler .5s ease-in-out infinite alternate}
+@keyframes dgSparkler{0%{transform:scale(.8) rotate(0)}100%{transform:scale(1.15) rotate(24deg)}}
+.dg-burst{transform-box:fill-box;transform-origin:50% 50%;animation:dgBurst 2.6s ease-out infinite}
+.dg-burst.b2{animation-delay:-1.7s}.dg-burst.b3{animation-delay:-.9s}
+@keyframes dgBurst{0%{transform:scale(.1);opacity:0}15%{opacity:1}55%{transform:scale(1);opacity:1}85%,100%{transform:scale(1.15);opacity:0}}
+.dg-confetti{transform-box:fill-box;transform-origin:50% 50%;animation:dgConfetti 3.6s linear infinite}
+@keyframes dgConfetti{0%{transform:translateY(4px) rotate(0);opacity:0}10%{opacity:1}80%{opacity:1}100%{transform:translateY(182px) rotate(540deg);opacity:0}}
 .dg-say .dg-by{display:block;margin-top:5px;font-family:var(--body,Barlow),system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.02em;color:#9a5a44;text-transform:none}
 .dg-say .dg-by:before{content:"— "}
 /* perched on a barbell in the workout header: chilling, a slow sway instead of hopping */
@@ -2032,10 +2040,14 @@ function dgHoliday(){
   if(m===12&&d===24)return "eve";
   if(m===12&&d===25)return "day";
   if(m===12&&d===26)return "boxing";
-  const th=dgWeekTheme();if(th)return th;
+  const th=dgWeekTheme();if(th)return th;   // (a vacation or sick week keeps its scene at New Year, with the fireworks added: see dgNewYear)
+  if(dgNewYear())return "newyear";
   if(m===12&&d<=23)return "xmas";
   return "";
 }
+/* New Year: January 1 only, by the date on the athlete's own phone (TODAY). */
+function dgNewYear(){if(DPREV&&DPREV.hol!=null)return DPREV.hol==="newyear";
+  return TODAY.getMonth()===0&&TODAY.getDate()===1}
 /* ---------- week themes (Nov 21) ----------
    One week at a time, for one athlete, Dibi changes outfit:
      vac  = on vacation: a suitcase on the Today card, photos of a landmark on the week page, a sweatband stretch
@@ -2057,7 +2069,8 @@ function dgWeekTheme(){   // a dated theme follows the calendar week only (on ev
   const mon=+dgMonday(TODAY),t=DRAGON&&DRAGON.themes&&DRAGON.themes.find(x=>+x.mon===mon);if(t)return t.k;
   const w=(WEEKS||[]).find(w=>w.week===CUR);if(w)for(const k in DG_THEME_RE)if(DG_THEME_RE[k].test(w.label||""))return k;
   return ""}
-const dgHatOn=h=>!!h&&h!=="remember"&&h!=="vac"&&h!=="sick";   // the Santa hat: December days only
+const dgHatOn=h=>!!h&&h!=="remember"&&h!=="vac"&&h!=="sick"&&h!=="newyear";   // the Santa hat: December days only
+const dgPartyOn=h=>h==="newyear";   // the party hat: New Year
 const DG_HOL_LINES={
   remember:[["Today we remember. Lest we forget.","Aujourd’hui, on se souvient. N’oublions jamais."],["Wearing my poppy today. We remember.","Je porte mon coquelicot aujourd’hui. On se souvient."],["A quiet moment today. Lest we forget.","Un moment de silence aujourd’hui. N’oublions jamais."]],
   xmas:[["I found a Santa hat. I'm never taking it off. 🎅","J’ai trouvé une tuque de père Noël. Je l’enlève plus jamais. 🎅"],["Sleigh bells and deadlifts. Best month.","Clochettes et soulevés de terre. Meilleur mois."],["Making my list: bench, rows, pull-ups. Checking it twice.","Ma liste : couché, rowing, tractions. Je la vérifie deux fois."],["Cookies after the workout, not before. Dragon rules.","Les biscuits après la séance, pas avant. Règle de dragon."],["Even reindeer do leg day.","Même les rennes font leur journée de jambes."],["This hat is warm. Your muscles should be too. Warm up!","Ma tuque est chaude. Tes muscles aussi devraient l’être. Échauffe-toi!"],["Ho ho… one more set!","Ho ho… encore une série!"],["I'm on the nice list. So are you. 🎄","Je suis sur la liste des sages. Toi aussi. 🎄"]],
@@ -2074,6 +2087,8 @@ const DG_HOL_LINES={
   sickEgg:[["Shh… even eggs need their rest. Feel better soon! 🛌","Chut… même les œufs ont besoin de repos. Prends soin de toi! 🛌"],["Tucked in and warm. We'll hatch when you're better. 💛","Bien au chaud sous la couverture. On éclora quand tu iras mieux. 💛"]],
   sickAfter:[["Easy does it! Now back to bed. 🛌","Doucement! Maintenant, au lit. 🛌"],["Gentle movement, then rest. Good call.","Bouger doucement, puis se reposer. Bonne idée."],["Proud of you. Now tea and a nap. 🍵","Fier de toi. Maintenant, une tisane et une sieste. 🍵"]],
   sickPet:[["Achoo! 🤧 Sorry.","Atchoum! 🤧 Pardon."],["Mmm… five more minutes…","Mmm… encore cinq minutes…"],["Thank you. I'll feel better soon. 💛","Merci. Je vais aller mieux bientôt. 💛"],["Zzz… *snore*… huh? Oh, hi!","Zzz… *ronfle*… hein? Oh, salut!"]],
+  newyear:[["I still have confetti in my wings. Worth it. 🎉","J’ai encore des confettis dans les ailes. Ça valait la peine. 🎉"],["Happy New Year! My resolution: more pull-ups, same number of snacks.","Bonne année! Ma résolution : plus de tractions, autant de collations."],["Happy New Year! 🎉 I stayed up till midnight. Way past dragon bedtime.","Bonne année! 🎉 J’ai veillé jusqu’à minuit. Bien trop tard pour un dragon."]],
+  newyearEgg:[["I have a party hat and no arms. Come hatch me! 🎉","J’ai un chapeau de fête et pas de bras. Viens me faire éclore! 🎉"],["New year, same shell. One workout and I'm out!","Nouvelle année, même coquille. Une séance et je sors!"],["Happy New Year! 🎉 I heard the fireworks from in here.","Bonne année! 🎉 J’ai entendu les feux d’artifice d’ici."]],
   boxing:[["Boxing Day! I'm shopping. Back for leg day. 🛍️","Lendemain de Noël! Je magasine. De retour pour les jambes. 🛍️"],["Deals everywhere. Still no discount on reps.","Des aubaines partout. Mais pas de rabais sur les répétitions."],["New shades, new bags, same training plan. 😎","Nouvelles lunettes, nouveaux sacs, même plan d’entraînement. 😎"]]};
 
 /* ---------- daily lines ---------- */
@@ -2088,12 +2103,13 @@ function dgKind(d){return d.mood==="egg"?"egg":d.mood==="happy"?"weekDone":d.moo
 const dgVacLine=(k,n)=>{const arr=DG_HOL_LINES[k];const l=arr[((n%arr.length)+arr.length)%arr.length];return dgFr()?l[1]:l[0]};
 function dgSay(d){
   const h=dgHoliday();
-  if(h==="vac"||h==="sick")return dgVacLine(h+(d.mood==="egg"?"Egg":""),dgDay());
+  if(h==="vac"||h==="sick")return (dgNewYear()?(dgFr()?"Bonne année! 🎉 ":"Happy New Year! 🎉 "):"")+dgVacLine(h+(d.mood==="egg"?"Egg":""),dgDay());
+  if(h==="newyear")return dgVacLine(h+(d.mood==="egg"?"Egg":""),dgDay());
   if(h&&(h!=="xmas"||dgDay()%2===0)){const arr=DG_HOL_LINES[h];const l=arr[((dgDay()%arr.length)+arr.length)%arr.length];if(!(h==="xmas"&&d.mood==="egg"))return dgFr()?l[1]:l[0]}
   const k=dgKind(d);return dgPick(k,0,k==="train"&&d.left<2?(l=>!/\{left\}/.test(l.en)):null).replace(/\{left\}/g,d.left||2);
 }
 /* The daily bubble: one short public-domain quote a day (proverbs, classic thinkers, classic children's books),
-   picked by date so it changes every day. Special days (Nov 11, Dec 1–26) keep their own lines. */
+   picked by date so it changes every day. Special days (Nov 11, Dec 1–26, Jan 1) keep their own lines. */
 const DG_QUOTES=[{"en":"Nobody can be uncheered with a balloon.","fr":"Personne ne peut rester triste avec un ballon.","by":"A. A. Milne","byFr":"A. A. Milne"},{"en":"You're the Best Bear in All the World.","fr":"Tu es le meilleur ours du monde entier.","by":"A. A. Milne","byFr":"A. A. Milne"},{"en":"You will be Useful in the adventure before us.","fr":"Tu seras utile dans l'aventure qui nous attend.","by":"A. A. Milne","byFr":"A. A. Milne"},{"en":"There is no hurry. We shall get there some day.","fr":"Rien ne presse. Nous y arriverons un jour.","by":"A. A. Milne","byFr":"A. A. Milne"},{"en":"Oh, Piglet, how brave and clever you are!","fr":"Oh, Porcinet, comme tu es courageux et malin !","by":"A. A. Milne","byFr":"A. A. Milne"},{"en":"Tiggers can do everything.","fr":"Les Tigrous savent tout faire.","by":"A. A. Milne","byFr":"A. A. Milne"},{"en":"Second to the right, and straight on till morning.","fr":"La deuxième à droite, puis tout droit jusqu'au matin.","by":"J. M. Barrie","byFr":"J. M. Barrie"},{"en":"Fall seven times, stand up eight.","fr":"Tombe sept fois, relève-toi huit.","by":"Japanese proverb","byFr":"Proverbe japonais"},{"en":"Little by little, the bird builds its nest.","fr":"Petit à petit, l'oiseau fait son nid.","by":"French proverb","byFr":"Proverbe français"},{"en":"Rome wasn't built in a day.","fr":"Rome ne s'est pas faite en un jour.","by":"Proverb","byFr":"Proverbe"},{"en":"Practice makes perfect.","fr":"C'est en forgeant qu'on devient forgeron.","by":"Proverb","byFr":"Proverbe"},{"en":"Where there's a will, there's a way.","fr":"Vouloir, c'est pouvoir.","by":"Proverb","byFr":"Proverbe"},{"en":"After the rain comes the sunshine.","fr":"Après la pluie, le beau temps.","by":"French proverb","byFr":"Proverbe français"},{"en":"A smooth sea never made a skilled sailor.","fr":"Ce n'est pas sur une mer calme qu'on devient bon marin.","by":"English proverb","byFr":"Proverbe anglais"},{"en":"Step by step, one goes a long way.","fr":"Pas à pas, on va loin.","by":"French proverb","byFr":"Proverbe français"},{"en":"The best time to plant a tree was 20 years ago. The second best is now.","fr":"Le meilleur moment pour planter un arbre, c'était il y a 20 ans. Le deuxième, c'est maintenant.","by":"Chinese proverb","byFr":"Proverbe chinois"},{"en":"Tomorrow is another day.","fr":"Demain est un autre jour.","by":"Proverb","byFr":"Proverbe"},{"en":"Nothing ventured, nothing gained.","fr":"Qui ne risque rien n'a rien.","by":"Proverb","byFr":"Proverbe"},{"en":"Slow but steady wins the race.","fr":"Rien ne sert de courir, il faut partir à point.","by":"Aesop","byFr":"La Fontaine"},{"en":"Little friends may prove great friends.","fr":"On a souvent besoin d'un plus petit que soi.","by":"Aesop","byFr":"La Fontaine"},{"en":"Patience and length of time do more than strength or rage.","fr":"Patience et longueur de temps font plus que force ni que rage.","by":"La Fontaine","byFr":"La Fontaine"},{"en":"The journey of a thousand miles begins with one step.","fr":"Un voyage de mille lieues commence toujours par un premier pas.","by":"Lao Tzu","byFr":"Lao Tseu"},{"en":"He who overcomes himself is mighty.","fr":"Celui qui se surmonte lui-même est fort.","by":"Lao Tzu","byFr":"Lao Tseu"},{"en":"No great thing is created suddenly.","fr":"Rien de grand ne se crée soudainement.","by":"Epictetus","byFr":"Épictète"},{"en":"Dripping water hollows out stone.","fr":"La goutte d'eau creuse la pierre.","by":"Ovid","byFr":"Ovide"},{"en":"They can because they think they can.","fr":"Ils peuvent parce qu'ils croient pouvoir.","by":"Virgil","byFr":"Virgile"},{"en":"Fortune favours the bold.","fr":"La fortune sourit aux audacieux.","by":"Virgil","byFr":"Virgile"},{"en":"The beginning is the most important part of the work.","fr":"Le commencement est la partie la plus importante de l'ouvrage.","by":"Plato","byFr":"Platon"},{"en":"Well begun is half done.","fr":"Bien commencé, c'est à moitié fait.","by":"Aristotle","byFr":"Aristote"},{"en":"Very little is needed to make a happy life.","fr":"Il faut très peu de choses pour rendre la vie heureuse.","by":"Marcus Aurelius","byFr":"Marc Aurèle"},{"en":"As long as you live, keep learning how to live.","fr":"Tant que tu vis, continue d'apprendre à vivre.","by":"Seneca","byFr":"Sénèque"},{"en":"Little strokes fell great oaks.","fr":"Petits coups abattent grands chênes.","by":"Benjamin Franklin","byFr":"Benjamin Franklin"},{"en":"Well done is better than well said.","fr":"Bien fait vaut mieux que bien dit.","by":"Benjamin Franklin","byFr":"Benjamin Franklin"},{"en":"Diligence is the mother of good luck.","fr":"La persévérance est la mère de la chance.","by":"Benjamin Franklin","byFr":"Benjamin Franklin"},{"en":"Nothing great was ever achieved without enthusiasm.","fr":"Rien de grand ne s'est jamais fait sans enthousiasme.","by":"Ralph Waldo Emerson","byFr":"Ralph Waldo Emerson"},{"en":"Write it on your heart that every day is the best day in the year.","fr":"Écris-le sur ton cœur : chaque jour est le plus beau de l'année.","by":"Ralph Waldo Emerson","byFr":"Ralph Waldo Emerson"},{"en":"To travel hopefully is a better thing than to arrive.","fr":"Voyager plein d'espoir vaut mieux qu'arriver.","by":"Robert Louis Stevenson","byFr":"Robert Louis Stevenson"},{"en":"Optimism is the faith that leads to achievement.","fr":"L'optimisme est la foi qui mène à la réussite.","by":"Helen Keller","byFr":"Helen Keller"},{"en":"Work is love made visible.","fr":"Le travail, c'est l'amour rendu visible.","by":"Kahlil Gibran","byFr":"Khalil Gibran"},{"en":"A merry heart goes all the day.","fr":"Un cœur joyeux tient toute la journée.","by":"Shakespeare","byFr":"Shakespeare"},{"en":"Though she be but little, she is fierce.","fr":"Elle a beau être petite, elle est féroce.","by":"Shakespeare","byFr":"Shakespeare"},{"en":"Wisely and slow; they stumble that run fast.","fr":"Sagement et lentement : qui court trop vite trébuche.","by":"Shakespeare","byFr":"Shakespeare"},{"en":"We know what we are, but know not what we may be.","fr":"Nous savons ce que nous sommes, mais pas ce que nous pouvons devenir.","by":"Shakespeare","byFr":"Shakespeare"},{"en":"Our doubts are traitors.","fr":"Nos doutes sont des traîtres.","by":"Shakespeare","byFr":"Shakespeare"},{"en":"Hope is the thing with feathers.","fr":"L'espoir est une chose avec des plumes.","by":"Emily Dickinson","byFr":"Emily Dickinson"},{"en":"Hope springs eternal in the human breast.","fr":"L'espoir jaillit éternellement du cœur humain.","by":"Alexander Pope","byFr":"Alexander Pope"},{"en":"I'm not afraid of storms, for I'm learning how to sail my ship.","fr":"Je n'ai pas peur des tempêtes : j'apprends à mener mon bateau.","by":"Louisa May Alcott","byFr":"Louisa May Alcott"},{"en":"Isn't it nice to think that tomorrow is a new day with no mistakes in it yet?","fr":"C'est bon de penser que demain est un jour neuf, sans aucune erreur encore.","by":"L. M. Montgomery","byFr":"L. M. Montgomery"},{"en":"Looking forward to things is half the pleasure of them.","fr":"Attendre les choses avec impatience, c'est la moitié du plaisir.","by":"L. M. Montgomery","byFr":"L. M. Montgomery"},{"en":"There is nothing half so much worth doing as simply messing about in boats.","fr":"Rien ne vaut la peine autant que de simplement s'amuser en bateau.","by":"Kenneth Grahame","byFr":"Kenneth Grahame"},{"en":"I've believed as many as six impossible things before breakfast.","fr":"J'ai déjà cru jusqu'à six choses impossibles avant le déjeuner.","by":"Lewis Carroll","byFr":"Lewis Carroll"},{"en":"Begin at the beginning, and go on till you come to the end: then stop.","fr":"Commence au commencement, continue jusqu'à la fin, puis arrête-toi.","by":"Lewis Carroll","byFr":"Lewis Carroll"},{"en":"It's no use going back to yesterday, because I was a different person then.","fr":"Inutile de revenir à hier : j'étais quelqu'un d'autre.","by":"Lewis Carroll","byFr":"Lewis Carroll"},{"en":"Every day, in every way, I'm getting better and better.","fr":"Tous les jours, à tous points de vue, je vais de mieux en mieux.","by":"Émile Coué","byFr":"Émile Coué"},{"en":"Rest is not idleness.","fr":"Le repos n'est pas de la paresse.","by":"John Lubbock","byFr":"John Lubbock"},{"en":"You just think lovely wonderful thoughts, and they lift you up in the air.","fr":"Il suffit de penser à de belles pensées merveilleuses, et elles te soulèvent dans les airs.","by":"J. M. Barrie","byFr":"J. M. Barrie"},{"en":"On mornings you don't want to get up, think: I'm rising to do my work.","fr":"Les matins où tu n'as pas envie de te lever, pense : je me lève pour faire mon travail.","by":"Marcus Aurelius","byFr":"Marc Aurèle"},{"en":"Don't talk about what a good person should be. Be one.","fr":"Ne parle plus de ce que doit être une bonne personne. Sois-en une.","by":"Marcus Aurelius","byFr":"Marc Aurèle"},{"en":"Our life is what our thoughts make it.","fr":"Notre vie est ce qu'en font nos pensées.","by":"Marcus Aurelius","byFr":"Marc Aurèle"},{"en":"Your mind takes on the colour of your thoughts.","fr":"L'esprit prend la couleur de ses pensées.","by":"Marcus Aurelius","byFr":"Marc Aurèle"},{"en":"Look within. Within is the fountain of good, if you keep digging.","fr":"Regarde en toi. En toi est la source du bien, si tu continues de creuser.","by":"Marcus Aurelius","byFr":"Marc Aurèle"},{"en":"Don't think of your whole life at once. Just do this one thing well.","fr":"Ne pense pas à toute ta vie d'un coup. Fais bien juste cette chose-ci.","by":"Marcus Aurelius","byFr":"Marc Aurèle"},{"en":"We suffer more often in imagination than in reality.","fr":"Nous souffrons plus souvent en imagination que dans la réalité.","by":"Seneca","byFr":"Sénèque"},{"en":"While we put things off, life speeds by.","fr":"Pendant qu'on remet à plus tard, la vie file.","by":"Seneca","byFr":"Sénèque"},{"en":"Begin at once to live, and count each day as a separate life.","fr":"Commence dès maintenant à vivre, et compte chaque jour comme une vie à part.","by":"Seneca","byFr":"Sénèque"},{"en":"First say to yourself what you would be, then do what you have to do.","fr":"Dis-toi d'abord ce que tu veux être, puis fais ce que tu as à faire.","by":"Epictetus","byFr":"Épictète"},{"en":"Every habit grows by doing it: walking by walking, running by running.","fr":"Chaque habitude grandit en la pratiquant : la marche en marchant, la course en courant.","by":"Epictetus","byFr":"Épictète"},{"en":"We are upset not by things, but by our views of them.","fr":"Ce ne sont pas les choses qui nous troublent, mais l'idée qu'on s'en fait.","by":"Epictetus","byFr":"Épictète"},{"en":"If you want to improve, be content to look foolish at first.","fr":"Si tu veux progresser, accepte d'avoir l'air maladroit au début.","by":"Epictetus","byFr":"Épictète"}];
 const DG_STOICS=/^(Marcus Aurelius|Seneca|Epictetus)$/;
 function dgQuote(){const n=DG_QUOTES.length;if(!n)return null;let step=41;while(n>1&&dgGcd(step,n)!==1)step+=2;
@@ -2122,6 +2138,20 @@ function dgHat(cx,cy,sc,rot){const {R,OL,C}=DGC;
   return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${sc})"><path d="M-34 4 C-30 -22 -12 -40 10 -44 C24 -46 36 -40 44 -28 C36 -32 28 -30 24 -24 C30 -14 32 -4 32 4 Z" fill="${R}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
     <rect x="-40" y="0" width="78" height="14" rx="7" fill="#fff" stroke="#d8d2c4" stroke-width="2"/><circle cx="46" cy="-28" r="9" fill="#fff" stroke="#d8d2c4" stroke-width="2"/>
     <path d="M-30 6 h6 M-16 9 h5 M0 6 h6 M16 9 h5" stroke="#e9e3d6" stroke-width="2.5" stroke-linecap="round"/></g>`}
+/* New Year: a striped party hat with the year on it (same anchor as the Santa hat), a sparkler, and fireworks with falling confetti behind him. */
+function dgPartyHat(cx,cy,sc,rot){const {R,OL,AM,AMD}=DGC;
+  return `<g transform="translate(${cx} ${cy}) rotate(${rot}) scale(${sc})"><path d="M-27 8 L2 -50 L29 8 Q1 17 -27 8 Z" fill="#3f7fd9" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M-14 -18 Q2 -11 17 -18 L12 -28 Q2 -22 -9 -28 Z M-5 -36 Q3 -32 9 -36 L6 -43 Q2 -41 -2 -43 Z" fill="${AM}"/>${sc<.5?"":`<text x="1" y="7" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="21" fill="#fff">${TODAY.getFullYear()}</text>`}
+    <path d="M-27 8 Q1 17 29 8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+    ${[0,45,90,135,180,225,270,315].map(a=>`<path d="M2 -50 v-12" stroke="${a%90?AM:R}" stroke-width="4" stroke-linecap="round" transform="rotate(${a} 2 -50)"/>`).join("")}<circle cx="2" cy="-50" r="5" fill="#fff6d8" stroke="${AMD}" stroke-width="1.5"/></g>`}
+function dgSparkler(x,y,o){const {AM}=DGC;
+  return `<g transform="translate(${x} ${y})"><path d="M0 0 L24 -28" stroke="#7c8692" stroke-width="3" stroke-linecap="round"/><g transform="translate(26 -31)"><g class="${dgA(o,"dg-sparkler")}">${Array.from({length:12},(_,i)=>`<path d="M0 -5 V${i%2?-12:-17}" stroke="${i%2?"#ff8a6a":AM}" stroke-width="2.6" stroke-linecap="round" transform="rotate(${i*30})"/>`).join("")}<circle r="4.5" fill="#fff6d8"/></g></g></g>`}
+function dgParty(top){
+  const fw=(x,y,r,c,cls)=>`<g transform="translate(${x} ${y})"><g class="dg-burst ${cls}">${Array.from({length:12},(_,i)=>`<g transform="rotate(${i*30})"><path d="M0 ${(-r*.35).toFixed(1)} V${(-r*(i%2?.68:.8)).toFixed(1)}" stroke="${c[i%2]}" stroke-width="3.2" stroke-linecap="round"/><circle cy="${-r*(i%2?.86:1)}" r="2.3" fill="${c[i%2]}"/></g>`).join("")}</g></g>`;
+  const y=Math.max(24,top);
+  const conf=[[14,"#3f7fd9"],[36,"#f2b233"],[58,"#43c08a"],[82,"#ff5caa"],[118,"#f2b233"],[142,"#3f7fd9"],[164,"#ff5caa"],[186,"#43c08a"]];
+  return {back:fw(28,y+14,32,["#f2b233","#ff5c3c"],"")+fw(172,y+2,30,["#4f9bff","#43c08a"],"b2")+fw(182,y+62,19,["#ff5caa","#f2b233"],"b3"),
+    front:conf.map(([x,c],i)=>`<rect class="dg-confetti" x="${x}" y="0" width="${i%2?5:7}" height="${i%2?8:5}" rx="1" fill="${c}" style="animation-delay:-${(i*1.37%3.6).toFixed(2)}s"/>`).join("")}}
 function dgPoppy(x,y,sc){return `<g transform="translate(${x} ${y}) scale(${sc||1})"><path d="M0 4 C-1 20 2 34 0 50" stroke="#3f7a3a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M1 30 C10 24 16 26 18 30 C12 34 6 34 1 30 Z" fill="#4f8f45"/>
   ${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-9" rx="8.5" ry="10" fill="#d4212b" stroke="#8e1219" stroke-width="1.2" transform="rotate(${a})"/>`).join("")}<circle r="5" fill="#1b1d20"/><circle r="1.6" cx="-1.5" cy="-1.5" fill="#555"/></g>`}
 function dgEggBody(){const {R,C,EGG}=DGC;
@@ -2135,10 +2165,11 @@ function dgEggSVG(o){o=o||{};const px=o.px||110,h=o.hol===undefined?dgHoliday():
   const vk=o.still?"":o.vac||"",INK=DGC.INK,OL=DGC.OL;
   const vdeco=vk==="trip"||vk==="beach"?`<path d="M68 98 H132 L129 104 C127 113 116 115 107 112 L103 105 H97 L93 112 C84 115 73 113 71 104 Z" fill="${INK}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><path d="M77 102 h7 M111 102 h7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>`
     :vk==="stretch"?`<path d="M55 84 Q100 68 145 84 L146 95 Q100 79 54 95 Z" fill="#fff" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><path d="M55 89.5 Q100 73.5 145.5 89.5" fill="none" stroke="${DGC.R}" stroke-width="3"/>`:"";
-  const deco=o.still?"":o.cap?dgNightcap(104,74,.7,-14):vdeco?vdeco:(dgHatOn(h)?dgHat(104,72,.62,-14):h==="remember"?dgPoppy(146,150,.8):o.stoic?dgWreath(100,118,50,52,1.05):"");
+  const deco=o.still?"":o.cap?dgNightcap(104,74,.7,-14):vdeco?vdeco+(dgPartyOn(h)?dgPartyHat(102,70,.8,-8):""):(dgHatOn(h)?dgHat(104,72,.62,-14):dgPartyOn(h)?dgPartyHat(102,70,.8,-8):h==="remember"?dgPoppy(146,150,.8):o.stoic?dgWreath(100,118,50,52,1.05):"");
+  const party=dgPartyOn(h)&&!o.still&&!o.perch?dgParty(46):{back:"",front:""};
   return `<svg class="dgsvg dg-egg-st ${o.cls||""}" width="${px}" height="${px}" viewBox="0 0 200 200" role="img" aria-label="${esc(dgName(0))}">
-   <ellipse cx="100" cy="191" rx="42" ry="6" fill="#000" opacity=".18"/>
-   <g class="${dgA(o,"dg-egg")}">${dgEggBody()}${o.perch?dgBarbell(1).replace('<g>','<g transform="translate(0 8)">'):""}${cracks}${o.still?"":`<path class="dg-shine" d="M126 72 l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/>`}${deco}</g></svg>`}
+   <ellipse cx="100" cy="191" rx="42" ry="6" fill="#000" opacity=".18"/>${party.back}
+   <g class="${dgA(o,"dg-egg")}">${dgEggBody()}${o.perch?dgBarbell(1).replace('<g>','<g transform="translate(0 8)">'):""}${cracks}${o.still?"":`<path class="dg-shine" d="M126 72 l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/>`}${deco}</g>${party.front}</svg>`}
 /* The top of the egg, flying off when it hatches. */
 function dgCapSVG(px){const {R,C,EGG}=DGC;
   return `<svg class="dgsvg" width="${px}" height="${px}" viewBox="0 0 200 200" aria-hidden="true"><g class="dg-a" style="transform-origin:50% 60%">
@@ -2166,7 +2197,7 @@ function dgBody(g,mood,o){
     (g.brows?`<path d="M${x-11} 185 l-2 6 5-1z M${x-3} 188 l-1 6 4-2z M${x+5} 187 l1 6 3-4z" fill="${C}" stroke="${OL}" stroke-width="1"/>`
       :`<circle cx="${x-7}" cy="187" r="2.3" fill="${C}"/><circle cx="${x}" cy="189" r="2.3" fill="${C}"/><circle cx="${x+7}" cy="187" r="2.3" fill="${C}"/>`)).join("");
   // what the right arm does: paddle (Racing dragon), a sack (Dec 24), shopping bags (Dec 26), a gift (Dec 25)
-  const raise=scene&&!o.cap&&!o.vac&&(h==="eve"||(g.paddle&&!h)||(g.paddle&&h==="xmas")||(g.paddle&&h==="remember"));
+  const raise=scene&&!o.cap&&!o.vac&&(h==="eve"||(g.paddle&&!h)||(g.paddle&&h==="xmas")||(g.paddle&&h==="remember")||h==="newyear");
   const armL=g.k==="hatch"?"":`<ellipse cx="${ax}" cy="152" rx="${8*g.arm}" ry="${13.5*g.arm}" fill="${RD}" stroke="${OL}" stroke-width="${sw}" transform="rotate(26 ${ax} 152)"/>`;
   const armR=g.k==="hatch"?"":raise?`<ellipse cx="${204-ax}" cy="134" rx="${8*g.arm}" ry="${14*g.arm}" fill="${RD}" stroke="${OL}" stroke-width="${sw}" transform="rotate(-38 ${204-ax} 134)"/>`
      :`<ellipse cx="${200-ax}" cy="152" rx="${8*g.arm}" ry="${13.5*g.arm}" fill="${RD}" stroke="${OL}" stroke-width="${sw}" transform="rotate(-26 ${200-ax} 152)"/>`;
@@ -2177,6 +2208,7 @@ function dgBody(g,mood,o){
      <path d="M140 116 C146 108 154 106 160 110" stroke="#f2b233" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="146" y="98" width="16" height="14" rx="2" fill="#43c08a" stroke="${OL}" stroke-width="2"/><rect x="160" y="102" width="14" height="12" rx="2" fill="#5089e2" stroke="${OL}" stroke-width="2"/><path d="M154 98 v14 M167 102 v12" stroke="#fff" stroke-width="2"/>
      <path d="M146 140 l6 -4 4 6 6 -3" stroke="#e7a296" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/></g>`:"";
   const bags=scene&&h==="boxing"?`<g class="${dgA(o,"dg-bags")}">${[[ax-14,"#e5482b","%"],[200-ax-10,"#f2b233","★"]].map(([x,c,t])=>`<path d="M${x+5} 160 C${x+5} 148 ${x+19} 148 ${x+19} 160" fill="none" stroke="${OL}" stroke-width="2.5"/><path d="M${x} 160 H${x+24} L${x+27} 192 H${x-3} Z" fill="${c}" stroke="${OL}" stroke-width="2.5" stroke-linejoin="round"/><text x="${x+12}" y="183" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="15" fill="#fff">${t}</text>`).join("")}</g>`:"";
+  const sparkler=scene&&h==="newyear"&&!g.paddle&&!o.perch&&!o.vac?dgSparkler(216-ax,124,o):"";
   const poppy=scene&&h==="remember"?dgPoppy(ax+2,118,.9):"";
   // medals on the chest (after Racing dragon)
   const n=Math.min(o.medals||0,3);
@@ -2210,10 +2242,10 @@ function dgBody(g,mood,o){
   const beard=h==="eve"?`<path d="M62 104 C60 124 74 146 100 150 C126 146 140 124 138 104 C130 112 122 114 116 110 C110 118 90 118 84 110 C78 114 70 112 62 104 Z" fill="#fff" stroke="#d8d2c4" stroke-width="2.5" stroke-linejoin="round"/>
      <path d="M76 118 q4 8 0 14 M100 126 q4 8 0 14 M124 118 q-4 8 0 14" stroke="#e6e0d2" stroke-width="2.5" fill="none" stroke-linecap="round"/>
      <path d="M80 110 C88 104 96 108 100 112 C104 108 112 104 120 110 C114 118 104 116 100 114 C96 116 86 118 80 110 Z" fill="#fff" stroke="#d8d2c4" stroke-width="2"/>`:"";
-  const band=g.band&&!dgHatOn(h)&&o.vac!=="stretch"&&!o.cap?`<path d="M62 66 Q100 44 138 66 L137 75 Q100 53 63 75 Z" fill="${C}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><path d="M63 71 Q100 49 137 71" fill="none" stroke="${R}" stroke-width="2.6"/>
+  const band=g.band&&!dgHatOn(h)&&!dgPartyOn(h)&&o.vac!=="stretch"&&!o.cap?`<path d="M62 66 Q100 44 138 66 L137 75 Q100 53 63 75 Z" fill="${C}" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><path d="M63 71 Q100 49 137 71" fill="none" stroke="${R}" stroke-width="2.6"/>
     <g transform="translate(136 70)"><g class="${dgA(o,"dg-band")}"><path d="M0 -2 C10 -8 20 -6 32 -13 C28 -4 18 2 2 4 Z" fill="${C}" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/><path d="M0 2 C10 4 19 11 30 11 C24 16 12 14 1 8 Z" fill="${C}" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/></g></g>`:"";
-  const shellHat=g.k==="hatch"&&!dgHatOn(h)&&o.vac!=="stretch"&&!o.cap?`<g transform="rotate(-14 100 50)"><path d="M74 60 C76 44 92 36 104 37 C118 38 128 48 128 58 L121 54 L114 60 L107 53 L100 59 L93 52 L86 59 L79 53 Z" fill="${C}" stroke="${DGC.EGG}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="97" cy="45" r="3.5" fill="${R}" opacity=".9"/></g>`:"";
-  const hat=dgHatOn(h)?dgHat(100,58,.95,-12):o.cap?dgNightcap(100,58,.95,-12):"";
+  const shellHat=g.k==="hatch"&&!dgHatOn(h)&&!dgPartyOn(h)&&o.vac!=="stretch"&&!o.cap?`<g transform="rotate(-14 100 50)"><path d="M74 60 C76 44 92 36 104 37 C118 38 128 48 128 58 L121 54 L114 60 L107 53 L100 59 L93 52 L86 59 L79 53 Z" fill="${C}" stroke="${DGC.EGG}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="97" cy="45" r="3.5" fill="${R}" opacity=".9"/></g>`:"";
+  const hat=dgHatOn(h)?dgHat(100,58,.95,-12):dgPartyOn(h)?dgPartyHat(100,57,.95,-8):o.cap?dgNightcap(100,58,.95,-12):"";
   // vacation: a terry sweatband and a drop of sweat while stretching
   const sweat=o.vac==="stretch"?`<path d="M61 70 Q100 46 139 70 L138 80 Q100 56 62 80 Z" fill="#fff" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><path d="M62 75 Q100 51 138.5 75" fill="none" stroke="${R}" stroke-width="3"/>
     <path d="M80 64 v7 M90 60 v7 M110 60 v7 M120 64 v7" stroke="#e2ddd0" stroke-width="1.6" stroke-linecap="round"/><path class="${dgA(o,"dg-sweat")}" d="M141 86 q4.5 7 0 10.5 q-4.5 -3.5 0 -10.5z" fill="#bfe3ff" stroke="#fff" stroke-width="1"/>`:"";
@@ -2224,7 +2256,7 @@ function dgBody(g,mood,o){
      ${fins}${horns}${spikes}<ellipse cx="100" cy="90" rx="41" ry="37" fill="${R}" stroke="${OL}" stroke-width="${sw}"/>
      <ellipse cx="80" cy="66" rx="9" ry="5" fill="#fff" opacity=".22" transform="rotate(-25 80 66)"/>${band}${cheeks}${snout}${eyes}${brows}${mouth}${fangs}${beard}${shellHat}${sweat}${wreath}${hat}${bubble}</g></g>`;
   const bar=o.perch&&g.k!=="hatch"?dgBarbell(g.s):"";
-  const inner=`${tail}${wings}${sack}${body}${bar}${feet}${paddle}${armL}${poppy}${armR}${bags}${med}${head}`;
+  const inner=`${tail}${wings}${sack}${body}${bar}${feet}${paddle}${sparkler}${armL}${poppy}${armR}${bags}${med}${head}`;
   return `<g class="${dgA(o,"dg-hop")}"><g transform="translate(0 ${g.dy||0}) translate(100 190) scale(${g.s}) translate(-100 -190)"><g class="${dgA(o,"dg-breathe")}">${inner}</g></g></g>`;
 }
 /* ---------- week-theme scenes ----------
@@ -2243,7 +2275,7 @@ function dgLandmark(n){const c="#8fa6bd",w=`fill="none" stroke="${c}" stroke-wid
   return `<g opacity=".75">${L[((n%L.length)+L.length)%L.length]}</g><path d="M28 50 q6 -10 16 -6 q6 -8 14 0 q8 0 6 8 h-38 q-4 -2 2 -2z" fill="#fff" opacity=".35"/>`}
 function dgVacSVG(st,mood,o,kind){
   const px=o.px||110,{OL,INK,R}=DGC,g=DG_STAGES[st]||{s:1,dy:0,k:"egg"};
-  const inner=dgSceneInner(dragonSVG(st,mood,Object.assign({},o,{px:200,hol:"",scene:"",vac:kind,perch:false,cls:""})));
+  const inner=dgSceneInner(dragonSVG(st,mood,Object.assign({},o,{px:200,hol:dgNewYear()&&kind!=="stretch"?"newyear":"",scene:"",vac:kind,perch:false,cls:""})));
   // where the camera hangs (the chest), in the scene's coordinates
   const cy0=!st?142:g.k==="hatch"?128:(146-190)*g.s+190+(g.dy||0),cx=76,cy=(cy0-190)*.86+192;
   let bg="",fg="",body=`<g transform="translate(-24 2) translate(100 190) scale(.86) translate(-100 -190)">${inner}</g>`;
@@ -2292,14 +2324,15 @@ function dgSickSVG(st,mood,o,kind){
   const zz=sleep?`<g fill="#a9c4e6" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" text-anchor="middle"><text class="dg-z" x="${zx.toFixed(0)}" y="${zy.toFixed(0)}" font-size="19">z</text><text class="dg-z z2" x="${(zx-11).toFixed(0)}" y="${(zy-17).toFixed(0)}" font-size="25">z</text><text class="dg-z z3" x="${(zx-22).toFixed(0)}" y="${(zy-38).toFixed(0)}" font-size="31">Z</text></g>`:"";
   const bub=sleep&&st?`<circle class="dg-bubble" cx="${(100+hr*.36).toFixed(1)}" cy="${(hy+hr*.42).toFixed(1)}" r="${(4.5+hr*.14).toFixed(1)}" fill="#d6ecff" stroke="#fff" stroke-width="1.5" opacity=".9"/>`:"";
   const tea=up?`<g transform="translate(152 ${(top+2).toFixed(0)})"><path class="${dgA(o,"dg-steam")}" d="M-3 -14 q-4 -6 0 -12 q4 -6 0 -12" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/><path d="M-11 -12 H11 L9 6 Q0 10 -9 6 Z" fill="#fff" stroke="${OL}" stroke-width="2.2"/><path d="M11 -7 q8 0 7 6 q-1 5 -8 4" fill="none" stroke="${OL}" stroke-width="2.2"/><path d="M-9 -8 H9" stroke="#c98a4b" stroke-width="3"/></g>`:"";
-  return `<svg class="dgsvg dg-${md} dg-sick ${o.cls||""}" style="overflow:hidden" width="${px}" height="${px}" viewBox="0 0 200 200" role="img" aria-label="${esc(dgName(st))}">
+  const party=dgNewYear()&&!o.still&&kind!=="stretch"?dgParty(24):{back:"",front:""};
+  return `<svg class="dgsvg dg-${md} dg-sick ${o.cls||""}" style="overflow:hidden" width="${px}" height="${px}" viewBox="0 0 200 200" role="img" aria-label="${esc(dgName(st))}">${party.back}
     <rect x="26" y="${hb.toFixed(0)}" width="148" height="${(196-hb).toFixed(0)}" rx="18" fill="#a06a45" stroke="${OL}" stroke-width="3"/><rect x="38" y="${(hb+10).toFixed(0)}" width="124" height="${Math.max(10,top-hb-22).toFixed(0)}" rx="10" fill="#b97f57" opacity=".8"/>
     <ellipse cx="100" cy="${(hy+hr*.5).toFixed(1)}" rx="${(hr*1.45).toFixed(1)}" ry="${(hr*.52).toFixed(1)}" fill="#fff" stroke="#d8d2c4" stroke-width="2.5"/>
     <g transform="${tf}">${inner}</g>${bub}${zz}
     <path d="M14 ${top.toFixed(1)} Q100 ${(top-12).toFixed(1)} 186 ${top.toFixed(1)} L188 188 Q100 195 12 188 Z" fill="#5089e2" stroke="${OL}" stroke-width="3" stroke-linejoin="round"/>
     <path d="M15 ${(top+9).toFixed(1)} Q100 ${(top-3).toFixed(1)} 185 ${(top+9).toFixed(1)}" fill="none" stroke="#fff" stroke-width="7" opacity=".9"/>
     <g fill="#fff" opacity=".35"><circle cx="50" cy="${(top+24).toFixed(0)}" r="4"/><circle cx="100" cy="${(top+28).toFixed(0)}" r="4"/><circle cx="150" cy="${(top+24).toFixed(0)}" r="4"/></g>
-    <rect x="10" y="186" width="180" height="9" rx="4.5" fill="#a06a45" stroke="${OL}" stroke-width="2.5"/>${tea}</svg>`;
+    <rect x="10" y="186" width="180" height="9" rx="4.5" fill="#a06a45" stroke="${OL}" stroke-width="2.5"/>${tea}${party.front}</svg>`;
 }
 /* Behind each workout title: a little beach on vacation, the mini dragons asleep in their beds when sick. */
 function dgVacStrip(){
@@ -2344,10 +2377,11 @@ function dragonSVG(st,mood,o){
       <g class="dg-a dg-lid"><rect x="-3" y="0" width="36" height="10" rx="3" fill="#43c08a" stroke="${DGC.OL}" stroke-width="2.5"/><rect x="12" y="0" width="6" height="10" fill="#f2b233"/><path d="M15 0 C6 -10 2 -2 15 0 C28 -2 24 -10 15 0" fill="#f2b233" stroke="${DGC.AMD}" stroke-width="2"/></g>
       <g class="dg-gspark">${star(15,-14,"#f2b233","")}${star(0,-26,"#fff6d8","s2")}${star(30,-24,"#f2b233","s3")}<text x="15" y="-36" text-anchor="middle" font-size="14">❤️</text></g></g>`;
   }
+  const party=dgPartyOn(h)&&!o.still&&!o.perch?dgParty(top-4):{back:"",front:""};
   const perchBar=o.perch&&g.k==="hatch"?dgBarbell(1).replace('<g>','<g transform="translate(0 6)">'):"";
   return `<svg class="dgsvg dg-${mood} ${h?"dg-h-"+h:""} ${o.cls||""}" width="${px}" height="${px}" viewBox="0 0 200 200" role="img" aria-label="${esc(dgName(st))}">
     <ellipse cx="${h==="day"&&st>=2&&!o.still?88:100}" cy="191" rx="${(48*g.s).toFixed(1)}" ry="6" fill="#000" opacity=".18"/>
-    ${main}${hatchShell}${perchBar}${extra}${sparks}${zz}</svg>`;
+    ${party.back}${main}${hatchShell}${perchBar}${extra}${sparks}${zz}${party.front}</svg>`;
 }
 
 /* ---------- the dragon's font (loaded only for athletes who have the dragon) ---------- */
@@ -2394,7 +2428,7 @@ function openDragon(){
     <div class="small muted">Play the animation (from the stage before)</div><div class="dg-prev">${["hatch","baby","young","adult","racing","medal"].map(k=>`<button data-dprev-ev="${k}">▶ ${k==="hatch"?"Hatch":k==="medal"?"Medal":DG_STAGES.find(s=>s.k===k).en}</button>`).join("")}<button data-dprev-ev="">▶ Normal workout</button></div>
     <div class="small muted">Quote of the day</div><div class="dg-prev"><button data-dprev-stoic="1">Stoic day 🏛️</button><button data-dprev-stoic="0">Normal quote</button></div>
     <div class="small muted">Workout gym (opens a workout)</div><div class="dg-prev"><button data-dprev-gym="upper">Upper body</button><button data-dprev-gym="lower">Lower body</button><button data-dprev-gym="full">Full body</button></div>
-    <div class="small muted">Holidays</div><div class="dg-prev">${[["","Normal day"],["remember","Nov 11"],["xmas","Dec 1–23"],["eve","Dec 24"],["day","Dec 25"],["boxing","Dec 26"],["vac","Vacation week"],["sick","Sick week"]].map(([k,n])=>`<button data-dprev-hol="${k}">${n}</button>`).join("")}</div>
+    <div class="small muted">Holidays</div><div class="dg-prev">${[["","Normal day"],["remember","Nov 11"],["xmas","Dec 1–23"],["eve","Dec 24"],["day","Dec 25"],["boxing","Dec 26"],["newyear","Jan 1"],["vac","Vacation week"],["sick","Sick week"]].map(([k,n])=>`<button data-dprev-hol="${k}">${n}</button>`).join("")}</div>
     <div class="small muted">Font for the dragon's words</div><div class="dg-prev">${Object.keys(DG_FONTS).map(f=>`<button data-dprev-font="${f}" style="font-family:'${f}',sans-serif;font-size:15px">${f}</button>`).join("")}</div>
     <div class="dg-prev"><button data-dprev-day>Next day's message ›</button><button data-dprev-clear>Back to real data</button><button data-dprev-buzz>📳 Test buzz</button></div></div>`:"";
   document.getElementById("overlay").innerHTML=`<div class="scrim" data-close></div><div class="sheet" role="dialog" aria-label="${fr?"Ton dragon":"Your dragon"}"><div class="inner wrap">
@@ -2567,7 +2601,7 @@ function dgBounce(svg,egg){if(!svg)return;const moves=egg?["dg-knock"]:["dg-pett
 function dgTap(host,svg){dgHintsOff();const egg=!dragonData().st;
   if(dgStoicNow()){if(svg){svg.classList.remove("dg-nod");void svg.getBoundingClientRect();svg.classList.add("dg-nod");setTimeout(()=>svg.classList.remove("dg-nod"),1600)}
     dgTapBurst(host,"leaves");dgSfx("tap-leaves");buzz([20]);return "leaves"}
-  dgBounce(svg,egg);const k=dgTapBurst(host);dgSfx("tap-"+k);buzz([25]);return k}
+  dgBounce(svg,egg);const k=dgTapBurst(host,dgPartyOn(dgHoliday())?"confetti":"");dgSfx("tap-"+k);buzz([25]);return k}
 
 /* ---------- the mini dragon gym behind each workout title (dragon athletes only) ----------
    Small dragons training in the background, matching the day: upper body = overhead presses and pull-ups,
@@ -2588,7 +2622,7 @@ function dgMini(hat,wreath){const {R,RD,OL,C,AM,AMD,INK,MEM,SN,MO,PK}=DGC;
       <circle cx="0" cy="-39" r="14" fill="${R}" stroke="${OL}" stroke-width="1.8"/><ellipse cx="0" cy="-33" rx="7.5" ry="5" fill="${SN}"/>
       <path d="M-9 -40 q4 -5 8 0 M1 -40 q4 -5 8 0" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
       <ellipse cx="-10" cy="-34" rx="3" ry="2" fill="${PK}"/><ellipse cx="10" cy="-34" rx="3" ry="2" fill="${PK}"/>
-      <path d="M-3 -31 q3 3 6 0" stroke="${MO}" stroke-width="1.6" fill="none" stroke-linecap="round"/>${hat?dgHat(0,-50,.32,-10):wreath?dgWreath(0,-39,15,14,.45):""}</g>`}}
+      <path d="M-3 -31 q3 3 6 0" stroke="${MO}" stroke-width="1.6" fill="none" stroke-linecap="round"/>${hat==="party"?dgPartyHat(0,-50,.34,-8):hat?dgHat(0,-50,.32,-10):wreath?dgWreath(0,-39,15,14,.45):""}</g>`}}
 const dgBar=(w,y)=>`<rect x="${-w/2}" y="${y-2}" width="${w}" height="4" rx="2" fill="#b9c1ca" stroke="#4b525a" stroke-width="1"/><rect x="${-w/2+1}" y="${y-9}" width="6" height="18" rx="2" fill="#e5482b" stroke="#7a2112" stroke-width="1"/><rect x="${w/2-7}" y="${y-9}" width="6" height="18" rx="2" fill="#e5482b" stroke="#7a2112" stroke-width="1"/>`;
 function dgStation(kind,dx,delay,hat,wreath){
   const m=dgMini(hat,wreath),RD=DGC.RD,OL=DGC.OL,steel="#7c8692",dl=`style="animation-delay:${delay}s"`;
@@ -2608,7 +2642,7 @@ function dgStation(kind,dx,delay,hat,wreath){
 }
 function dragonGym(day){
   if(!dragonOn()||!day||isCircuit(day))return "";
-  const k=(DG_DEMO&&DG_GYM_FORCE())||dgDayKind(day),h=dgHoliday(),hat=dgHatOn(h);
+  const k=(DG_DEMO&&DG_GYM_FORCE())||dgDayKind(day),h=dgHoliday(),hat=dgPartyOn(h)?"party":dgHatOn(h);
   if(h==="vac")return dgVacStrip();
   if(h==="sick")return dgSickStrip();
   const set=k==="upper"?["press","pull"]:k==="lower"?["squat","dead"]:["squat","press"];
