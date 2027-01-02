@@ -858,6 +858,7 @@ S.wnote=S.wnote||{};S.dnote=S.dnote||{};
    CACHE is the last program received from the server, kept up to date with what's been saved since. */
 let BLOCKED="",REFRESHING=false,CACHE=null;
 const T = k => STR[S.profile.lang][k];
+const repsWord = t => String(t).trim()==="1" ? "rep" : T("reps"); // "1 rep", "4–6 reps"
 
 /* ---------- dates & weeks ---------- */
 const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -1356,13 +1357,13 @@ function exCard(wn,dn,it,i){
       const pl=dropPlan(raw),part=pl?pl.reps:raw,upTo=pl&&(part.match(/^max\s*(\d+)$/i)||[])[1];
       return `${pl&&pl.secs?`<div class="droprest">${esc(dropRestTxt(pl))}</div>`:""}<div class="set drop ${v.done?"done":""}" data-k="${keyOf(wn,dn,i,si)}" data-di="${di}"${pl?` data-plan="${pl.secs}"`:""}>
       <span class="sn" aria-hidden="true">↳</span>
-      <div class="tg"><b>${upTo?`Max ${upTo} ${T("reps")}`:`${esc(repsTarget(part))} ${/^[\d–+\s]+$/.test(repsTarget(part))?T("reps"):""}`}</b><span>${pl?esc(pl.load||pl.how):T("dropLbl")}</span></div>
+      <div class="tg"><b>${upTo?`Max ${upTo} ${T("reps")}`:`${esc(repsTarget(part))} ${/^[\d–+\s]+$/.test(repsTarget(part))?repsWord(repsTarget(part)):""}`}</b><span>${pl?esc(pl.load||pl.how):T("dropLbl")}</span></div>
       ${noWt?`<span class="nowt" aria-hidden="true">—</span>`:`<input id="dw-${wn}-${dn.slice(-1)}-${i}-${si}-${di}" inputmode="decimal" aria-label="Drop weight set ${si+1}" placeholder="${esc(dropWt(pl)||(pd.wt?String(pd.wt):T("lb")))}" value="${esc(dv.wt||"")}" data-f="dwt" data-di="${di}">`}
       <input id="dr-${wn}-${dn.slice(-1)}-${i}-${si}-${di}" inputmode="numeric" aria-label="Drop reps set ${si+1}" ${repsRange(part)?'class="rng"':""} placeholder="${esc(repsPick({reps:part}))}" value="${esc(dv.reps||"")}" data-f="dreps" data-di="${di}">
       <span></span></div>`}).join(""):"";
     return `<div class="set ${v.done?"done":""} ${drop?"hasdrop":""}" data-k="${keyOf(wn,dn,i,si)}" data-rest="${ss||!/super/i.test(it.rest)?restSecs(it.rest):90}">
       <span class="sn">${si+1}</span>
-      <div class="tg"><b>${esc(repsTarget(sr.reps))} ${/^[\d–+\s]+$/.test(repsTarget(sr.reps))?T("reps"):""}</b><span>${loadTxt}${drop&&!dropPlan(parts[1])?`${loadTxt?" · ":""}${T("dropSet")}`:""}</span> ${sug}</div>
+      <div class="tg"><b>${esc(repsTarget(sr.reps))} ${/^[\d–+\s]+$/.test(repsTarget(sr.reps))?repsWord(repsTarget(sr.reps)):""}</b><span>${loadTxt}${drop&&!dropPlan(parts[1])?`${loadTxt?" · ":""}${T("dropSet")}`:""}</span> ${sug}</div>
       ${noWt?`<span class="nowt" aria-hidden="true">—</span>`:`<input id="wt-${wn}-${dn.slice(-1)}-${i}-${si}" ${/^BW\b/i.test(s.load||"")?'class="bw"':""} inputmode="decimal" aria-label="Weight set ${si+1}" placeholder="${esc(wtPick(s,p,rm,prevSet))}" value="${esc(v.wt||"")}" data-f="wt">`}
       <input id="rp-${wn}-${dn.slice(-1)}-${i}-${si}" inputmode="numeric" aria-label="Reps set ${si+1}" ${repsRange(sr.reps)?'class="rng"':""} placeholder="${esc(repsPick(sr))}" value="${esc(v.reps||"")}" data-f="reps">
       <button class="chk" aria-label="Complete set ${si+1}" data-check>${I.check}</button></div>${dropRows}`}).join("");
