@@ -892,7 +892,9 @@ function dayTitle(d){
   if(isCircuit(d))return T("dayNames").circuit;
   if(isPaddleDay(d)){const s=String(d.summary||"").split(" · ")[0].trim();return s||T(paddleKind(d.items[0])==="perg"?"ergSession":"ocSession")}
   const types=d.items.map(i=>i.type);const legs=types.filter(t=>t==="Legs").length,ub=types.filter(t=>t==="Push"||t==="Pull").length;
-  const k=legs>=ub?"lower":legs>=2?"full":"upper";return T("dayNames")[k];
+  /* A day that opens with a leg lift (deadlift, squat) before its push and pull work is full body, even with one leg lift. */
+  const opensLegs=types.find(t=>t==="Legs"||t==="Push"||t==="Pull")==="Legs";
+  const k=legs>=ub?"lower":legs>=2||opensLegs?"full":"upper";return T("dayNames")[k];
 }
 /* Coach's day note (Martin, Nov 24): the Day row text (column D) on gym days. Before, it showed only on circuit and
    paddling days (and fed the "Optional" check), so tips, swaps and Option B written there never reached athletes.
